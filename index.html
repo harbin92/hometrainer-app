@@ -55,7 +55,21 @@ main { flex: 1; display: grid; gap: 18px; align-content: space-between; }
 #keil i { display: block; width: 100%; background: var(--linie); border-radius: 3px; transition: background .15s; }
 #keil .an i { background: var(--kraft); }
 #keil .ziel i { background: var(--text); }
-#beenden { width: 100%; }
+.aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.aktionen button { padding: 0 8px; }
+
+#intervall { margin-top: 14px; }
+#intervall .kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+#phase { font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
+#restzeit { font-size: 3.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+#danach { color: var(--leise); line-height: 1.4; padding-top: 6px; }
+.profil { display: block; width: 100%; height: 56px; margin-top: 10px; }
+.profil rect { fill: #6f8fc4; }
+.profil .belastung { fill: var(--kraft); }
+.profil .vorbei { opacity: .35; }
+.profil line { stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mitIntervall #verlauf, .mitIntervall .skala { display: none; }
+.mitIntervall .leistung > p > .zahl { font-size: clamp(4rem, 20vw, 7rem); }
 
 #fahrten ul { list-style: none; padding: 0; margin-top: 14px; }
 #fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linie); }
@@ -67,6 +81,21 @@ dialog dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 1
 dialog dt { color: var(--leise); } dialog dd { font-weight: 700; }
 dialog button { width: 100%; margin-top: 10px; background: var(--linie); }
 dialog .haupt { background: var(--kraft); }
+fieldset { border: 0; padding: 0; min-width: 0; margin-top: 16px; }
+legend { color: var(--leise); padding: 0 0 8px; }
+#programme { display: grid; gap: 8px; }
+#programme label, #haerte label { display: block; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+#programme label:has(:checked), #haerte label:has(:checked) { border-color: var(--kraft); }
+#programme label:focus-within, #haerte label:focus-within { outline: 3px solid var(--text); outline-offset: 2px; }
+#programme input, #haerte input { position: absolute; opacity: 0; pointer-events: none; }
+#programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+#programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.35; margin-top: 2px; }
+#programme .profil { height: 26px; margin-top: 8px; }
+#haerte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#haerte legend { grid-column: 1 / -1; }
+#haerte label { text-align: center; font-weight: 600; }
+.tonwahl { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px; cursor: pointer; }
+.tonwahl input { width: 22px; height: 22px; accent-color: var(--kraft); }
 
 @media (orientation: landscape) and (min-width: 640px) {
   main { grid-template-columns: 1.15fr 1fr; column-gap: 40px; align-content: center; }
@@ -77,6 +106,7 @@ dialog .haupt { background: var(--kraft); }
 @media (orientation: landscape) and (max-height: 480px) {
   .werte .gross .zahl { font-size: 2.3rem; } .werte .zahl { font-size: 1.35rem; }
   .regler > button, #keil { height: 58px; } main { row-gap: 10px; } .werte { gap: 8px 12px; }
+  .mitIntervall .leistung > p > .zahl { font-size: 4rem; } #intervall { margin-top: 8px; } .profil { height: 40px; } #restzeit { font-size: 2.6rem; }
 }
 @media (orientation: portrait) and (max-height: 720px) {
   #verlauf { height: 48px; } main { gap: 12px; } .regler > button, #keil { height: 70px; }
@@ -101,6 +131,14 @@ dialog .haupt { background: var(--kraft); }
     <p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p>
     <svg id="verlauf" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Leistung der letzten fünf Minuten"><path d=""/></svg>
     <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
+    <div id="intervall" hidden>
+      <div class="kopf">
+        <div><p class="name" id="runde"></p><p id="phase" aria-live="polite"></p></div>
+        <p id="restzeit" role="timer" aria-label="Restzeit des Abschnitts"></p>
+      </div>
+      <svg class="profil" id="ablauf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p id="danach"></p>
+    </div>
   </section>
   <section class="werte">
     <div class="gross"><p class="zahl" id="rpm">0</p><p class="name">Umdrehungen/min</p></div>
@@ -118,7 +156,10 @@ dialog .haupt { background: var(--kraft); }
       <button id="plus" aria-label="Widerstand erhöhen">+</button>
     </div>
   </section>
-  <button id="beenden" disabled>Fahrt beenden</button>
+  <div class="aktionen">
+    <button id="intervallKnopf">Intervalle wählen</button>
+    <button id="beenden" disabled>Fahrt beenden</button>
+  </div>
 </main>
 
 <section id="fahrten" hidden>
@@ -133,6 +174,15 @@ dialog .haupt { background: var(--kraft); }
   <button class="haupt" id="speichern">Fahrt speichern</button>
   <button id="weiter">Weiterfahren</button>
   <button id="verwerfen">Fahrt verwerfen</button>
+</dialog>
+
+<dialog id="auswahl" aria-labelledby="auswahlTitel">
+  <h2 id="auswahlTitel">Intervalltraining</h2>
+  <fieldset id="programme"><legend>Programm</legend></fieldset>
+  <fieldset id="haerte"><legend>Belastung</legend></fieldset>
+  <label class="tonwahl"><input type="checkbox" id="ton"> Ton vor jedem Wechsel</label>
+  <button class="haupt" id="intervallStart">Training übernehmen</button>
+  <button id="auswahlZu">Abbrechen</button>
 </dialog>
 
 <script>
@@ -257,6 +307,7 @@ const neueFahrt = () => ({ start: null, sek: 0, meter: 0, kcal: 0, wattSek: 0, m
 let fahrt = neueFahrt(), verlauf = [], quelle = null, istDemo = false;
 let letzte = null, letztesPaket = 0, letzterTritt = -1e9, kmhAnzeige = 0, jetztWatt = 0;
 let stufe = null, ziel = null, zielUhr = 0;
+let gesetzt = -1, versuche = 0, letzterPiep = 0;   // Intervall: Abschnitt, dessen Stufe gesendet wurde
 
 function aufDaten(v) {
   let w;
@@ -285,6 +336,7 @@ function aufDaten(v) {
     if (stufe === ziel) ziel = null;
     zeigeStufe();
   }
+  if (tritt) intervallTakt(dt);
   $("watt").textContent = jetztWatt;
   $("rpm").textContent = Math.round(w.rpm || 0);
   $("kmh").textContent = kmhAnzeige.toFixed(1);
@@ -309,6 +361,7 @@ function zeichneVerlauf() {
   $("skalaMax").textContent = "Skala bis " + hoch + " W";
 }
 setInterval(() => {
+  zeigeIntervall();
   if (!quelle) return;
   if (performance.now() - letztesPaket > 3000 && letzte) {
     jetztWatt = kmhAnzeige = 0;
@@ -338,37 +391,189 @@ function zeigeStufe() {
   $("minus").disabled = z === null || z <= MIN;
   $("plus").disabled = z === null || z >= MAX;
 }
-function waehleStufe(s) {
+function waehleStufe(s, automatisch) {
   if (!quelle || stufe === null) return;
+  if (!automatisch) merkeKorrektur(Math.min(MAX, Math.max(MIN, s)));
   const wunsch = ziel = Math.min(MAX, Math.max(MIN, s));
   zeigeStufe();
   clearTimeout(zielUhr);                   // schnelles Tippen zusammenfassen
   zielUhr = setTimeout(async () => {
     try { await quelle.setzeStufe(wunsch); melde(""); }
-    catch (f) { melde(f.message); }
+    catch (f) {
+      melde(f.message);
+      if (automatisch && versuche++ < 1) { ziel = null; gesetzt = -1; }  // beim nächsten Paket nochmals senden
+    }
     // Meldet das Gerät die Stufe nicht, wieder den echten Wert zeigen.
     setTimeout(() => { if (ziel === wunsch) { ziel = null; zeigeStufe(); } }, 2500);
-  }, 250);
+  }, automatisch ? 0 : 250);
 }
 $("minus").onclick = () => waehleStufe((ziel ?? stufe) - 1);
 $("plus").onclick = () => waehleStufe((ziel ?? stufe) + 1);
+
+/* ---------- Intervalltraining ---------- */
+// Ein Abschnitt ist [Art, Sekunden, Stufe]. Die Stufen gelten für «Mittel».
+const ARTEN = { einfahren: "Einfahren", belastung: "Belastung", erholung: "Erholung", ausfahren: "Ausfahren" };
+const HAERTEN = [["Leicht", -2], ["Mittel", 0], ["Streng", 2]];
+const wiederhole = (n, ...teile) => Array.from({ length: n }, () => teile).flat().slice(0, -1);  // ohne letzte Erholung
+const PROGRAMME = [
+  { id: "einstieg", name: "Einstieg", text: "6 × 1 Minute zügig, dazwischen 2 Minuten locker",
+    teile: [["einfahren", 300, 3], ...wiederhole(6, ["belastung", 60, 7], ["erholung", 120, 3]), ["ausfahren", 240, 2]] },
+  { id: "3030", name: "30/30", text: "10 × 30 Sekunden schnell, 30 Sekunden locker",
+    teile: [["einfahren", 300, 3], ...wiederhole(10, ["belastung", 30, 9], ["erholung", 30, 3]), ["ausfahren", 300, 2]] },
+  { id: "pyramide", name: "Pyramide", text: "1, 2, 3, 2 und 1 Minute Belastung",
+    teile: [["einfahren", 300, 3], ["belastung", 60, 8], ["erholung", 60, 3], ["belastung", 120, 8], ["erholung", 120, 3],
+      ["belastung", 180, 8], ["erholung", 120, 3], ["belastung", 120, 8], ["erholung", 60, 3], ["belastung", 60, 8], ["ausfahren", 300, 2]] },
+  { id: "huegel", name: "Hügel", text: "3 Anstiege, der Widerstand steigt alle 2 Minuten",
+    teile: [["einfahren", 300, 3], ...wiederhole(3, ["belastung", 120, 6], ["belastung", 120, 8], ["belastung", 120, 10], ["erholung", 120, 3]), ["ausfahren", 300, 2]] },
+  { id: "4x4", name: "4 × 4", text: "4 × 4 Minuten kräftig, dazwischen 3 Minuten locker",
+    teile: [["einfahren", 480, 3], ...wiederhole(4, ["belastung", 240, 8], ["erholung", 180, 3]), ["ausfahren", 300, 2]] },
+];
+const dauer = p => p.teile.reduce((summe, t) => summe + t[1], 0);
+const programm = () => PROGRAMME.find(p => p.id === fahrt.intervall?.id);
+
+// Wo steht das Training? Gezählt wird nur die Zeit, in der getreten wird.
+function abschnitt() {
+  const p = programm();
+  if (!p) return null;
+  let ende = 0;
+  for (let i = 0; i < p.teile.length; i++) {
+    ende += p.teile[i][1];
+    if (fahrt.intervall.sek < ende) return { p, i, art: p.teile[i][0], rest: ende - fahrt.intervall.sek };
+  }
+  return { p, i: p.teile.length, fertig: true };
+}
+const stufeFuer = ([art, , s]) => Math.min(MAX, Math.max(MIN, s + (fahrt.intervall.korrektur[art] || 0)));
+
+function intervallTakt(dt) {
+  if (!programm() || abschnitt().fertig) return;
+  if (gesetzt >= 0 || fahrt.intervall.sek > 0) fahrt.intervall.sek += dt;
+  const a = abschnitt();
+  if (a.fertig) { fahrt.training = a.p.name; piep(990, .6); }
+  else {
+    if (gesetzt !== a.i && stufe !== null) {
+      if (gesetzt >= 0) { versuche = 0; piep(990, .35); }
+      gesetzt = a.i;
+      const s = stufeFuer(a.p.teile[a.i]);
+      if (s !== (ziel ?? stufe)) waehleStufe(s, true);
+    }
+    const r = Math.ceil(a.rest);
+    if (r <= 3 && r !== letzterPiep) piep(660, .1);
+    letzterPiep = r;
+  }
+  zeigeIntervall();
+}
+// Von Hand geändert: gilt auch für alle späteren Abschnitte derselben Art.
+function merkeKorrektur(s) {
+  const a = abschnitt();
+  if (!a || a.fertig || gesetzt !== a.i) return;
+  fahrt.intervall.korrektur[a.art] = s - a.p.teile[a.i][2];
+}
+
+function zeichneProfil(svg, teile, strich) {
+  const NS = "http://www.w3.org/2000/svg", gesamt = teile.reduce((summe, t) => summe + t[1], 0);
+  let x = 0;
+  svg.replaceChildren(...teile.map(([art, sek, s]) => {
+    const r = document.createElementNS(NS, "rect"), b = sek / gesamt * 100, h = 12 + 88 * s / MAX;
+    for (const [k, w] of Object.entries({ x, y: 100 - h, width: Math.max(.3, b - .5), height: h, class: art })) r.setAttribute(k, w);
+    x += b; return r;
+  }));
+  if (strich) svg.append(document.createElementNS(NS, "line"));
+}
+let gezeichnet = "", stoppFrage = 0;
+function zeigeIntervall() {
+  const a = abschnitt();
+  document.body.classList.toggle("mitIntervall", !!a);
+  $("intervall").hidden = !a;
+  $("intervallKnopf").textContent = !a ? "Intervalle wählen" : a.fertig ? "Intervalle schliessen"
+    : stoppFrage ? "Wirklich stoppen?" : "Intervalle stoppen";
+  if (!a) return;
+  const setze = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+  const teile = a.p.teile, plan = teile.map(t => [t[0], t[1], stufeFuer(t)]);
+  if (gezeichnet !== JSON.stringify(plan)) { gezeichnet = JSON.stringify(plan); zeichneProfil($("ablauf"), plan, true); }
+  [...$("ablauf").querySelectorAll("rect")].forEach((r, i) => r.classList.toggle("vorbei", i < a.i));
+  const x = Math.min(100, fahrt.intervall.sek / dauer(a.p) * 100), strich = $("ablauf").querySelector("line");
+  for (const [k, w] of Object.entries({ x1: x, x2: x, y1: 0, y2: 100 })) strich.setAttribute(k, w);
+  if (a.fertig) {
+    setze("runde", a.p.name); setze("phase", "Geschafft!"); setze("restzeit", "");
+    setze("danach", "Du kannst frei weiterfahren oder die Fahrt beenden.");
+    return;
+  }
+  const laeuft = quelle && performance.now() - letzterTritt < 3000;
+  const nummer = teile.slice(0, a.i + 1).filter(t => t[0] === "belastung").length, von = teile.filter(t => t[0] === "belastung").length;
+  setze("runde", a.p.name + (a.art === "belastung" ? ", " + nummer + " von " + von : ""));
+  setze("phase", laeuft ? ARTEN[a.art] : fahrt.intervall.sek ? "Pause" : "Bereit");
+  setze("restzeit", alsZeit(Math.ceil(a.rest)));
+  const n = plan[a.i + 1];
+  setze("danach", !quelle ? "Verbinde den Hometrainer, dann geht es los." : !laeuft ? "Tritt in die Pedale, dann läuft die Zeit."
+    : n ? "Danach " + ARTEN[n[0]] + ", " + alsZeit(n[1]) + " auf Stufe " + n[2] : "Letzter Abschnitt");
+}
+
+let klang = null;
+function tonBereit() {                     // der Browser erlaubt Ton erst nach einem Tippen
+  try { klang ??= new (window.AudioContext || window.webkitAudioContext)(); if (klang.state !== "running") klang.resume(); } catch { /* kein Ton */ }
+}
+document.addEventListener("click", () => { if (fahrt.intervall) tonBereit(); });
+function piep(hz, sek) {
+  if (!klang || !speicher.lies("ton", true)) return;
+  const o = klang.createOscillator(), g = klang.createGain(), t = klang.currentTime;
+  o.frequency.value = hz; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + sek);
+  o.connect(g).connect(klang.destination); o.start(t); o.stop(t + sek);
+}
+
+function radio(gruppe, wert, gewaehlt) {
+  const l = document.createElement("label"), i = document.createElement("input");
+  i.type = "radio"; i.name = gruppe; i.value = wert; i.checked = gewaehlt; l.append(i); return l;
+}
+const wahl = speicher.lies("intervallwahl", {});
+PROGRAMME.forEach((p, i) => {
+  const l = radio("programm", p.id, wahl.id ? wahl.id === p.id : i === 0);
+  const titel = document.createElement("span"), name = document.createElement("span"), min = document.createElement("span");
+  const text = document.createElement("small"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  titel.className = "titel"; name.textContent = p.name; min.textContent = Math.round(dauer(p) / 60) + " min"; titel.append(name, min);
+  text.textContent = p.text;
+  svg.setAttribute("class", "profil"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+  zeichneProfil(svg, p.teile);
+  l.append(titel, text, svg); $("programme").append(l);
+});
+HAERTEN.forEach(([name, wert]) => { const l = radio("haerte", wert, (wahl.haerte ?? 0) === wert); l.append(name); $("haerte").append(l); });
+$("ton").checked = speicher.lies("ton", true);
+$("ton").onchange = () => speicher.schreib("ton", $("ton").checked);
+
+$("intervallKnopf").onclick = () => {
+  if (!fahrt.intervall) return $("auswahl").showModal();
+  if (!abschnitt()?.fertig && !stoppFrage) {   // gegen versehentliches Tippen beim Fahren
+    stoppFrage = setTimeout(() => { stoppFrage = 0; zeigeIntervall(); }, 4000);
+    return zeigeIntervall();
+  }
+  clearTimeout(stoppFrage); stoppFrage = 0;
+  delete fahrt.intervall; gesetzt = -1; zeigeIntervall();
+};
+$("auswahlZu").onclick = () => $("auswahl").close();
+$("intervallStart").onclick = () => {
+  const id = document.querySelector("[name=programm]:checked").value, haerte = Number(document.querySelector("[name=haerte]:checked").value);
+  speicher.schreib("intervallwahl", { id, haerte });
+  fahrt.intervall = { id, name: PROGRAMME.find(p => p.id === id).name, sek: 0, korrektur: { belastung: haerte } };
+  gesetzt = -1; versuche = 0; letzterPiep = 0;
+  $("auswahl").close(); zeigeIntervall();
+};
 
 /* ---------- Verbindung ---------- */
 function melde(t) { $("meldung").textContent = t; $("meldung").hidden = !t; }
 function aufStatus(art, name) {
   if (art === "verbunden") {
+    gesetzt = -1; versuche = 0;            // Stufe des laufenden Intervalls neu senden
     $("status").textContent = name === "Demo" ? "Demo, ohne Hometrainer" : "Verbunden mit " + name;
     $("startknoepfe").hidden = name !== "Demo"; $("demo").hidden = true; bildschirmAn();
   } else if (art === "sucht") $("status").textContent = "Verbindung verloren, verbinde neu …";
   else trennen("Verbindung verloren. Tritt kurz in die Pedale und verbinde neu. Deine Fahrt bleibt erhalten.");
 }
 function trennen(text) {
-  quelle?.stopp?.(); quelle = null; letzte = null; letztesPaket = 0; stufe = ziel = null; zeigeStufe();
+  quelle?.stopp?.(); quelle = null; letzte = null; letztesPaket = 0; stufe = ziel = null; gesetzt = -1; zeigeStufe(); zeigeIntervall();
   $("status").textContent = "Nicht verbunden"; $("startknoepfe").hidden = false; $("demo").hidden = !!fahrt.start;
   melde(text || "");
 }
 function leeren() {
-  fahrt = neueFahrt(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
+  fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
 }
 $("verbinden").onclick = async () => {
   if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf dem iPhone die App Bluefy.");
@@ -416,7 +621,7 @@ function zeigeFahrten() {
   $("liste").replaceChildren(...alle.map((f, i) => {
     const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("strong"), p = document.createElement("p"), x = document.createElement("button");
     b.textContent = new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-    const z = bilanz(f); p.textContent = [z[0][1], z[1][1], "Ø " + z[2][1], z[5][1]].join(", ");
+    const z = bilanz(f); p.textContent = [f.training || (f.intervall && f.intervall.name + " (nicht beendet)"), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1]].filter(Boolean).join(", ");
     x.textContent = "Löschen";
     x.onclick = () => {
       if (x.dataset.sicher) { alle.splice(i, 1); speicher.schreib("fahrten", alle); zeigeFahrten(); }
@@ -439,6 +644,7 @@ if (entwurf?.start) {
   melde("Eine nicht beendete Fahrt wurde wiederhergestellt. Verbinde neu, um weiterzufahren, oder beende sie.");
 }
 zeigeStufe();
+zeigeIntervall();
 </script>
 </body>
 </html>
