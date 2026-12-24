@@ -1,0 +1,171 @@
+Gerät: Domyos-Bike-1226
+
+=== Dienste ===
+
+Dienst 0000180a-0000-1000-8000-00805f9b34fb  Device Information
+   00002a29-0000-1000-8000-00805f9b34fb  [read]  Manufacturer Name String
+   00002a24-0000-1000-8000-00805f9b34fb  [read]  Model Number String
+   00002a25-0000-1000-8000-00805f9b34fb  [read]  Serial Number String
+   00002a27-0000-1000-8000-00805f9b34fb  [read]  Hardware Revision String
+   00002a26-0000-1000-8000-00805f9b34fb  [read]  Firmware Revision String
+   00002a28-0000-1000-8000-00805f9b34fb  [read]  Software Revision String
+
+Dienst 0000181c-0000-1000-8000-00805f9b34fb  User Data
+   00002a80-0000-1000-8000-00805f9b34fb  [read, write]  Age
+   00002a8c-0000-1000-8000-00805f9b34fb  [read, write]  Gender
+   00002a98-0000-1000-8000-00805f9b34fb  [read, write]  Weight
+   00002a8e-0000-1000-8000-00805f9b34fb  [read, write]  Height
+   00002a99-0000-1000-8000-00805f9b34fb  [read, write]  Database Change Increment
+   00002a9a-0000-1000-8000-00805f9b34fb  [read]  User Index
+   00002a9f-0000-1000-8000-00805f9b34fb  [indicate, write]  User Control Point
+
+Dienst 00001826-0000-1000-8000-00805f9b34fb  Fitness Machine
+   00002acc-0000-1000-8000-00805f9b34fb  [read]  Fitness Machine Feature
+   00002ad2-0000-1000-8000-00805f9b34fb  [notify]  Indoor Bike Data
+   00002ad3-0000-1000-8000-00805f9b34fb  [notify, read]  Training Status
+   00002ad6-0000-1000-8000-00805f9b34fb  [read]  Supported Resistance Level Range
+   00002ad9-0000-1000-8000-00805f9b34fb  [indicate, write-without-response, write]  Fitness Machine Control Point
+   00002ada-0000-1000-8000-00805f9b34fb  [notify]  Fitness Machine Status
+
+Dienst 49535343-fe7d-4ae5-8fa9-9fafd205e455  Unknown
+   49535343-8841-43f4-a8d4-ecbe34729bb3  [write-without-response, write]  Unknown
+   49535343-1e4d-4bd9-ba61-23c647249616  [notify]  Unknown
+
+Dienst 02f00000-0000-0000-0000-00000000fe00  Unknown
+   02f00000-0000-0000-0000-00000000ff03  [read]  Unknown
+   02f00000-0000-0000-0000-00000000ff02  [notify, read]  Unknown
+   02f00000-0000-0000-0000-00000000ff00  [read]  Unknown
+   02f00000-0000-0000-0000-00000000ff01  [write-without-response, write]  Unknown
+
+ERGEBNIS: FTMS vorhanden (offener Standard).
+Funktionen (roh): 87 56 00 00 04 00 00 00
+   Widerstand steuerbar: ja
+   Zielleistung steuerbar: nein
+   Simulation Steigung steuerbar: nein
+Widerstandsbereich (roh): 0a 00 96 00 0a 00
+   1.0 bis 15.0, Schritt 1.0
+Steuerkanal vorhanden: ja
+
+=== Live-Daten, 30 Sekunden: jetzt treten! ===
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 0  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 0  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 0  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 0.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 49   | 76 0b 00 00 3e 03 00 00 06 00 00 01 00 00 00 00 00 00 00 00 00 31 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 49   | 76 0b 48 03 3e 03 3c 00 06 00 00 01 00 08 00 00 00 9e 00 02 00 31 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 49   | 76 0b 48 03 3e 03 3c 00 06 00 00 01 00 08 00 00 00 9e 00 02 00 31 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 49   | 76 0b 48 03 3e 03 3c 00 06 00 00 01 00 08 00 00 00 9e 00 02 00 31 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 6  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 50   | 76 0b 48 03 3e 03 3c 00 06 00 00 01 00 08 00 00 00 9e 00 02 00 32 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 50   | 76 0b 48 03 3e 03 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 32 00
+Tempo km/h: 8.4  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 50   | 76 0b 48 03 3e 03 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 32 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 50   | 76 0b 00 00 3e 03 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 32 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.3  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 51   | 76 0b 00 00 3e 03 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 33 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.6  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 51   | 76 0b 48 03 94 02 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 33 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.6  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 51   | 76 0b 48 03 94 02 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 33 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.6  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 51   | 76 0b 48 03 94 02 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 33 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.6  Trittfrequenz: 30.0  Distanz m: 9  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 52   | 76 0b 48 03 94 02 3c 00 09 00 00 01 00 08 00 00 00 9e 00 02 00 34 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.9  Trittfrequenz: 30.0  Distanz m: 11  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 52   | 76 0b 48 03 b2 02 3c 00 0b 00 00 01 00 08 00 00 00 9e 00 02 00 34 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.9  Trittfrequenz: 30.0  Distanz m: 11  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 52   | 76 0b 48 03 b2 02 3c 00 0b 00 00 01 00 08 00 00 00 9e 00 02 00 34 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.9  Trittfrequenz: 35.0  Distanz m: 11  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 52   | 76 0b 48 03 b2 02 46 00 0b 00 00 01 00 08 00 00 00 9e 00 02 00 34 00
+Tempo km/h: 8.4  Ø Tempo km/h: 6.9  Trittfrequenz: 35.0  Distanz m: 11  Widerstand (roh): 1  Leistung W: 8  Energie kcal: 0  kcal/h: 158  kcal/min: 2  Puls: 0  Zeit s: 53   | 76 0b 48 03 b2 02 46 00 0b 00 00 01 00 08 00 00 00 9e 00 02 00 35 00
+Tempo km/h: 9.5  Ø Tempo km/h: 7.1  Trittfrequenz: 35.0  Distanz m: 13  Widerstand (roh): 1  Leistung W: 12  Energie kcal: 0  kcal/h: 171  kcal/min: 2  Puls: 0  Zeit s: 53   | 76 0b b6 03 c6 02 46 00 0d 00 00 01 00 0c 00 00 00 ab 00 02 00 35 00
+Tempo km/h: 9.5  Ø Tempo km/h: 7.1  Trittfrequenz: 35.0  Distanz m: 13  Widerstand (roh): 1  Leistung W: 12  Energie kcal: 0  kcal/h: 171  kcal/min: 2  Puls: 0  Zeit s: 53   | 76 0b b6 03 c6 02 46 00 0d 00 00 01 00 0c 00 00 00 ab 00 02 00 35 00
+Tempo km/h: 9.5  Ø Tempo km/h: 7.1  Trittfrequenz: 35.0  Distanz m: 13  Widerstand (roh): 1  Leistung W: 12  Energie kcal: 0  kcal/h: 171  kcal/min: 2  Puls: 0  Zeit s: 53   | 76 0b b6 03 c6 02 46 00 0d 00 00 01 00 0c 00 00 00 ab 00 02 00 35 00
+Tempo km/h: 9.5  Ø Tempo km/h: 7.1  Trittfrequenz: 35.0  Distanz m: 13  Widerstand (roh): 1  Leistung W: 12  Energie kcal: 0  kcal/h: 171  kcal/min: 2  Puls: 0  Zeit s: 54   | 76 0b b6 03 c6 02 46 00 0d 00 00 01 00 0c 00 00 00 ab 00 02 00 36 00
+Tempo km/h: 11.0  Ø Tempo km/h: 7.4  Trittfrequenz: 42.0  Distanz m: 16  Widerstand (roh): 1  Leistung W: 17  Energie kcal: 0  kcal/h: 188  kcal/min: 3  Puls: 0  Zeit s: 54   | 76 0b 4c 04 e4 02 54 00 10 00 00 01 00 11 00 00 00 bc 00 03 00 36 00
+Tempo km/h: 11.0  Ø Tempo km/h: 7.4  Trittfrequenz: 42.0  Distanz m: 16  Widerstand (roh): 1  Leistung W: 17  Energie kcal: 0  kcal/h: 188  kcal/min: 3  Puls: 0  Zeit s: 54   | 76 0b 4c 04 e4 02 54 00 10 00 00 01 00 11 00 00 00 bc 00 03 00 36 00
+Tempo km/h: 11.0  Ø Tempo km/h: 7.4  Trittfrequenz: 42.0  Distanz m: 16  Widerstand (roh): 1  Leistung W: 17  Energie kcal: 0  kcal/h: 188  kcal/min: 3  Puls: 0  Zeit s: 54   | 76 0b 4c 04 e4 02 54 00 10 00 00 01 00 11 00 00 00 bc 00 03 00 36 00
+Tempo km/h: 11.0  Ø Tempo km/h: 7.4  Trittfrequenz: 42.0  Distanz m: 16  Widerstand (roh): 1  Leistung W: 17  Energie kcal: 0  kcal/h: 188  kcal/min: 3  Puls: 0  Zeit s: 55   | 76 0b 4c 04 e4 02 54 00 10 00 00 01 00 11 00 00 00 bc 00 03 00 37 00
+Tempo km/h: 12.1  Ø Tempo km/h: 7.8  Trittfrequenz: 47.0  Distanz m: 19  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 55   | 76 0b ba 04 0c 03 5e 00 13 00 00 01 00 15 00 00 00 c9 00 03 00 37 00
+Tempo km/h: 12.1  Ø Tempo km/h: 7.8  Trittfrequenz: 47.0  Distanz m: 19  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 55   | 76 0b ba 04 0c 03 5e 00 13 00 00 01 00 15 00 00 00 c9 00 03 00 37 00
+Tempo km/h: 12.1  Ø Tempo km/h: 7.8  Trittfrequenz: 47.0  Distanz m: 19  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 55   | 76 0b ba 04 0c 03 5e 00 13 00 00 01 00 15 00 00 00 c9 00 03 00 37 00
+Tempo km/h: 12.1  Ø Tempo km/h: 7.8  Trittfrequenz: 47.0  Distanz m: 19  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 56   | 76 0b ba 04 0c 03 5e 00 13 00 00 01 00 15 00 00 00 c9 00 03 00 38 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.2  Trittfrequenz: 47.0  Distanz m: 23  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 56   | 76 0b ba 04 34 03 5e 00 17 00 00 01 00 15 00 00 00 c9 00 03 00 38 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.2  Trittfrequenz: 47.0  Distanz m: 23  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 56   | 76 0b ba 04 34 03 5e 00 17 00 00 01 00 15 00 00 00 c9 00 03 00 38 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.2  Trittfrequenz: 47.0  Distanz m: 23  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 56   | 76 0b ba 04 34 03 5e 00 17 00 00 01 00 15 00 00 00 c9 00 03 00 38 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.2  Trittfrequenz: 47.0  Distanz m: 23  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 57   | 76 0b ba 04 34 03 5e 00 17 00 00 01 00 15 00 00 00 c9 00 03 00 39 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.6  Trittfrequenz: 47.0  Distanz m: 26  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 57   | 76 0b ba 04 5c 03 5e 00 1a 00 00 01 00 15 00 00 00 c9 00 03 00 39 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.6  Trittfrequenz: 47.0  Distanz m: 26  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 57   | 76 0b ba 04 5c 03 5e 00 1a 00 00 01 00 15 00 00 00 c9 00 03 00 39 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.6  Trittfrequenz: 48.0  Distanz m: 26  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 57   | 76 0b ba 04 5c 03 60 00 1a 00 00 01 00 15 00 00 00 c9 00 03 00 39 00
+Tempo km/h: 12.1  Ø Tempo km/h: 8.6  Trittfrequenz: 48.0  Distanz m: 26  Widerstand (roh): 1  Leistung W: 21  Energie kcal: 0  kcal/h: 201  kcal/min: 3  Puls: 0  Zeit s: 58   | 76 0b ba 04 5c 03 60 00 1a 00 00 01 00 15 00 00 00 c9 00 03 00 3a 00
+Tempo km/h: 12.3  Ø Tempo km/h: 8.9  Trittfrequenz: 48.0  Distanz m: 29  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 58   | 76 0b ce 04 7a 03 60 00 1d 00 00 01 00 16 00 00 00 cc 00 03 00 3a 00
+Tempo km/h: 12.3  Ø Tempo km/h: 8.9  Trittfrequenz: 48.0  Distanz m: 29  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 58   | 76 0b ce 04 7a 03 60 00 1d 00 00 01 00 16 00 00 00 cc 00 03 00 3a 00
+Tempo km/h: 12.3  Ø Tempo km/h: 8.9  Trittfrequenz: 48.0  Distanz m: 29  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 58   | 76 0b ce 04 7a 03 60 00 1d 00 00 01 00 16 00 00 00 cc 00 03 00 3a 00
+Tempo km/h: 12.3  Ø Tempo km/h: 8.9  Trittfrequenz: 48.0  Distanz m: 29  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 59   | 76 0b ce 04 7a 03 60 00 1d 00 00 01 00 16 00 00 00 cc 00 03 00 3b 00
+Tempo km/h: 12.3  Ø Tempo km/h: 9.1  Trittfrequenz: 48.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 59   | 76 0b ce 04 8e 03 60 00 21 00 00 01 00 16 00 00 00 cc 00 03 00 3b 00
+Tempo km/h: 12.3  Ø Tempo km/h: 9.1  Trittfrequenz: 48.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 59   | 76 0b ce 04 8e 03 60 00 21 00 00 01 00 16 00 00 00 cc 00 03 00 3b 00
+Tempo km/h: 0.0  Ø Tempo km/h: 9.1  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 59   | 76 0b 00 00 8e 03 00 00 21 00 00 01 00 16 00 00 00 cc 00 03 00 3b 00
+Tempo km/h: 0.0  Ø Tempo km/h: 9.1  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 22  Energie kcal: 0  kcal/h: 204  kcal/min: 3  Puls: 0  Zeit s: 60   | 76 0b 00 00 8e 03 00 00 21 00 00 01 00 16 00 00 00 cc 00 03 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+Tempo km/h: 0.0  Ø Tempo km/h: 8.5  Trittfrequenz: 0.0  Distanz m: 33  Widerstand (roh): 1  Leistung W: 0  Energie kcal: 0  kcal/h: 0  kcal/min: 0  Puls: 0  Zeit s: 60   | 76 0b 00 00 52 03 00 00 21 00 00 01 00 00 00 00 00 00 00 00 00 3c 00
+
+120 Datenpakete empfangen.

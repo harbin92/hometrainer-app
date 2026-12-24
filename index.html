@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213a">
+<title>Hometrainer</title>
+<style>
+:root {
+  --grund: #14213a; --flaeche: #1e2f50; --linie: #34486f;
+  --text: #f5f1e6; --leise: #a9b8d3; --kraft: #ff9447; --fehler: #ffb4a8;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--grund); }
+body {
+  color: var(--text); font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; min-height: 100dvh; max-width: 1100px; margin: auto;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit; font-weight: 600; color: var(--text); background: var(--flaeche);
+  border: 0; border-radius: 12px; min-height: 46px; padding: 0 18px; cursor: pointer; touch-action: manipulation;
+}
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+.haupt { background: var(--kraft); color: #24140a; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#status { color: var(--leise); line-height: 1.3; }
+#meldung { color: var(--fehler); line-height: 1.4; }
+.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+
+main { flex: 1; display: grid; gap: 18px; align-content: space-between; }
+.name { color: var(--leise); font-size: 1rem; }
+.leistung .zahl { font-size: clamp(6.5rem, 34vw, 13rem); font-weight: 800; line-height: .86; letter-spacing: -.045em; }
+.leistung .einheit { font-size: 2rem; font-weight: 700; color: var(--kraft); }
+#verlauf { display: block; width: 100%; height: 84px; margin-top: 12px; border-bottom: 1px solid var(--linie); }
+#verlauf path { fill: var(--kraft); }
+.skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 5px; }
+.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px 12px; }
+.werte > div { grid-column: span 2; }
+.werte > .gross { grid-column: span 3; }
+.werte .zahl { font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
+.werte .gross .zahl { font-size: 3.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+
+.widerstand .kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+#stufe { font-size: 1.75rem; font-weight: 800; }
+.regler { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; align-items: end; }
+.regler > button { height: 84px; font-size: 2.2rem; padding: 0; }
+#keil { display: flex; align-items: stretch; height: 84px; }
+#keil button { flex: 1; min-width: 0; min-height: 0; padding: 0 1.5px; background: none; border-radius: 4px; display: flex; align-items: flex-end; }
+#keil i { display: block; width: 100%; background: var(--linie); border-radius: 3px; transition: background .15s; }
+#keil .an i { background: var(--kraft); }
+#keil .ziel i { background: var(--text); }
+#beenden { width: 100%; }
+
+#fahrten ul { list-style: none; padding: 0; margin-top: 14px; }
+#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linie); }
+#fahrten li p { color: var(--leise); margin-top: 3px; line-height: 1.4; }
+h2 { font-size: 1.6rem; }
+dialog { margin: auto; width: min(420px, calc(100% - 32px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 18px; padding: 24px; }
+dialog::backdrop { background: rgb(8 14 28 / .75); }
+dialog dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 18px 0 22px; }
+dialog dt { color: var(--leise); } dialog dd { font-weight: 700; }
+dialog button { width: 100%; margin-top: 10px; background: var(--linie); }
+dialog .haupt { background: var(--kraft); }
+
+@media (orientation: landscape) and (min-width: 640px) {
+  main { grid-template-columns: 1.15fr 1fr; column-gap: 40px; align-content: center; }
+  .leistung { grid-row: span 3; align-self: center; }
+  .leistung .zahl { font-size: clamp(6rem, 21vw, 14rem); }
+  #verlauf { height: clamp(60px, 20vh, 150px); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .werte .gross .zahl { font-size: 2.3rem; } .werte .zahl { font-size: 1.35rem; }
+  .regler > button, #keil { height: 58px; } main { row-gap: 10px; } .werte { gap: 8px 12px; }
+}
+@media (orientation: portrait) and (max-height: 720px) {
+  #verlauf { height: 48px; } main { gap: 12px; } .regler > button, #keil { height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <p id="status" role="status">Nicht verbunden</p>
+  <button id="zuFahrten">Fahrten</button>
+</header>
+<p id="meldung" role="alert" hidden></p>
+<div class="knoepfe" id="startknoepfe">
+  <button class="haupt" id="verbinden">Hometrainer verbinden</button>
+  <button id="demo">Demo ansehen</button>
+</div>
+
+<main id="training">
+  <section class="leistung">
+    <p class="name">Leistung</p>
+    <p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p>
+    <svg id="verlauf" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Leistung der letzten fünf Minuten"><path d=""/></svg>
+    <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
+  </section>
+  <section class="werte">
+    <div class="gross"><p class="zahl" id="rpm">0</p><p class="name">Umdrehungen/min</p></div>
+    <div class="gross"><p class="zahl" id="kmh">0.0</p><p class="name">km/h</p></div>
+    <div><p class="zahl" id="zeit">0:00</p><p class="name">Fahrzeit</p></div>
+    <div><p class="zahl" id="km">0.00</p><p class="name">km</p></div>
+    <div><p class="zahl" id="kcal">0</p><p class="name">kcal</p></div>
+    <div id="pulsfeld" hidden><p class="zahl" id="puls">0</p><p class="name">Puls</p></div>
+  </section>
+  <section class="widerstand">
+    <div class="kopf"><p class="name">Widerstand</p><p id="stufe">–</p></div>
+    <div class="regler">
+      <button id="minus" aria-label="Widerstand verringern">−</button>
+      <div id="keil" role="group" aria-label="Widerstandsstufe wählen"></div>
+      <button id="plus" aria-label="Widerstand erhöhen">+</button>
+    </div>
+  </section>
+  <button id="beenden" disabled>Fahrt beenden</button>
+</main>
+
+<section id="fahrten" hidden>
+  <h2>Fahrten</h2>
+  <p class="name" id="leer">Noch keine Fahrten gespeichert.</p>
+  <ul id="liste"></ul>
+</section>
+
+<dialog id="abschluss" aria-labelledby="abschlussTitel">
+  <h2 id="abschlussTitel">Fahrt beenden?</h2>
+  <dl id="bilanz"></dl>
+  <button class="haupt" id="speichern">Fahrt speichern</button>
+  <button id="weiter">Weiterfahren</button>
+  <button id="verwerfen">Fahrt verwerfen</button>
+</dialog>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MIN = 1, MAX = 15;
+
+/* ---------- Protokoll (FTMS) ---------- */
+// Zerlegt ein Paket «Indoor Bike Data» (0x2AD2).
+function leseVelodaten(v) {
+  const flags = v.getUint16(0, true), w = {};
+  let p = 2;
+  const u16 = () => { const x = v.getUint16(p, true); p += 2; return x; };
+  const s16 = () => { const x = v.getInt16(p, true); p += 2; return x; };
+  const u8 = () => v.getUint8(p++);
+  const hat = b => flags & (1 << b);
+  if (!hat(0)) w.kmh = u16() / 100;        // Bit 0 ist umgekehrt
+  if (hat(1)) p += 2;                      // Ø Tempo
+  if (hat(2)) w.rpm = u16() / 2;
+  if (hat(3)) p += 2;                      // Ø Trittfrequenz
+  if (hat(4)) w.meter = u16() + u8() * 65536;
+  if (hat(5)) w.stufe = s16();
+  if (hat(6)) w.watt = s16();
+  if (hat(7)) p += 2;                      // Ø Leistung
+  if (hat(8)) { w.kcal = u16(); p += 3; }
+  if (hat(9)) w.puls = u8();
+  return w;
+}
+
+class Hometrainer {
+  constructor(aufDaten, aufStatus) {
+    this.aufDaten = aufDaten; this.aufStatus = aufStatus; this.warte = null; this.kette = Promise.resolve();
+  }
+  async verbinden() {
+    this.geraet = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: "Domyos" }, { services: [0x1826] }], optionalServices: [0x1826],
+    });
+    this.gewollt = true;
+    this.geraet.addEventListener("gattserverdisconnected", () => this.getrennt());
+    await this.aufbauen();
+  }
+  async aufbauen() {
+    const server = await this.geraet.gatt.connect();
+    const dienst = await server.getPrimaryService(0x1826);
+    const daten = await dienst.getCharacteristic(0x2ad2);
+    this.steuerung = await dienst.getCharacteristic(0x2ad9);
+    daten.addEventListener("characteristicvaluechanged", e => this.aufDaten(e.target.value));
+    this.steuerung.addEventListener("characteristicvaluechanged", e => {
+      const v = e.target.value;
+      if (this.warte && v.byteLength >= 3 && v.getUint8(0) === 0x80 && v.getUint8(1) === this.warte.op) this.warte.fertig(v.getUint8(2));
+    });
+    await daten.startNotifications();
+    await this.steuerung.startNotifications();
+    if (await this.befehl([0x00]) !== 1) throw new Error("Der Hometrainer hat die Steuerung nicht freigegeben.");
+    this.aufStatus("verbunden", this.geraet.name || "Hometrainer");
+  }
+  async getrennt() {
+    if (!this.gewollt || this.verbindetNeu) return;
+    this.verbindetNeu = true;
+    this.aufStatus("sucht");
+    for (let i = 0; i < 5; i++) {
+      await new Promise(r => setTimeout(r, 1500));
+      try { await this.aufbauen(); this.verbindetNeu = false; return; } catch { /* nächster Versuch */ }
+    }
+    this.verbindetNeu = false; this.gewollt = false;
+    this.aufStatus("getrennt");
+  }
+  // Immer nur ein Befehl gleichzeitig. Ergebnis 1 = OK.
+  befehl(bytes) {
+    const lauf = this.kette.then(async () => {
+      let uhr;
+      const antwort = new Promise((ok, nein) => {
+        this.warte = { op: bytes[0], fertig: ok };
+        uhr = setTimeout(() => nein(new Error("Der Hometrainer antwortet nicht.")), 3000);
+      });
+      antwort.catch(() => {});
+      try {
+        const b = new Uint8Array(bytes);
+        await (this.steuerung.writeValueWithResponse ? this.steuerung.writeValueWithResponse(b) : this.steuerung.writeValue(b));
+        return await antwort;
+      } finally { clearTimeout(uhr); this.warte = null; }
+    });
+    this.kette = lauf.catch(() => {});
+    return lauf;
+  }
+  async setzeStufe(s) {
+    const b = [0x04, s * 10];              // EB520: Stufe x 10, ein Byte
+    let code = await this.befehl(b);
+    if (code === 5) { await this.befehl([0x00]); code = await this.befehl(b); }
+    if (code !== 1) throw new Error("Der Hometrainer hat Stufe " + s + " abgelehnt.");
+  }
+}
+
+// Demo: erzeugt dieselben Datenpakete wie das echte Gerät.
+class Demo {
+  constructor(aufDaten, aufStatus) { this.aufDaten = aufDaten; this.aufStatus = aufStatus; this.stufe = 4; this.m = 0; this.t = 0; }
+  async verbinden() {
+    this.aufStatus("verbunden", "Demo");
+    this.uhr = setInterval(() => {
+      this.t += .25;
+      const rpm = Math.round(78 + 8 * Math.sin(this.t / 9)), kmh = rpm * .26;
+      this.m += kmh / 3.6 / 4;
+      const v = new DataView(new ArrayBuffer(23));
+      v.setUint16(0, 0x0b76, true); v.setUint16(2, kmh * 100, true); v.setUint16(6, rpm * 2, true);
+      v.setUint16(8, this.m, true); v.setInt16(11, this.stufe, true);
+      v.setInt16(13, rpm * (.35 + this.stufe * .24), true); v.setUint16(15, this.t / 6, true);
+      this.aufDaten(v);
+    }, 250);
+  }
+  async setzeStufe(s) { this.stufe = s; }
+  stopp() { clearInterval(this.uhr); }
+}
+
+/* ---------- Speicher ---------- */
+const speicher = {
+  lies(k, sonst) { try { return JSON.parse(localStorage.getItem(k)) ?? sonst; } catch { return sonst; } },
+  schreib(k, w) { try { localStorage.setItem(k, JSON.stringify(w)); return true; } catch { return false; } },
+};
+
+/* ---------- Fahrt ---------- */
+const neueFahrt = () => ({ start: null, sek: 0, meter: 0, kcal: 0, wattSek: 0, maxWatt: 0, umdrehungen: 0 });
+let fahrt = neueFahrt(), verlauf = [], quelle = null, istDemo = false;
+let letzte = null, letztesPaket = 0, letzterTritt = -1e9, kmhAnzeige = 0, jetztWatt = 0;
+let stufe = null, ziel = null, zielUhr = 0;
+
+function aufDaten(v) {
+  let w;
+  try { w = leseVelodaten(v); } catch { return; }
+  const nun = performance.now(), dt = letztesPaket ? Math.min((nun - letztesPaket) / 1000, 2) : 0;
+  letztesPaket = nun;
+  const tritt = w.rpm > 0;
+  if (tritt) letzterTritt = nun;
+  // Das Gerät meldet beim Treten vereinzelt Tempo 0: dann den letzten Wert halten.
+  if (!tritt) kmhAnzeige = 0; else if (w.kmh > 0) kmhAnzeige = w.kmh;
+  jetztWatt = tritt ? Math.max(0, w.watt || 0) : 0;
+
+  if (tritt) {
+    if (!fahrt.start) { fahrt.start = Date.now(); $("beenden").disabled = false; }
+    fahrt.sek += dt; fahrt.wattSek += jetztWatt * dt; fahrt.umdrehungen += w.rpm / 60 * dt;
+    fahrt.maxWatt = Math.max(fahrt.maxWatt, jetztWatt);
+  }
+  // Zähler des Geräts laufen weiter: nur Zuwachs während der Fahrt übernehmen.
+  if (letzte && fahrt.start && nun - letzterTritt < 3000) {
+    fahrt.meter += Math.max(0, w.meter - letzte.meter) || 0;
+    fahrt.kcal += Math.max(0, w.kcal - letzte.kcal) || 0;
+  }
+  letzte = w;
+  if (w.stufe !== undefined) {
+    stufe = w.stufe;
+    if (stufe === ziel) ziel = null;
+    zeigeStufe();
+  }
+  $("watt").textContent = jetztWatt;
+  $("rpm").textContent = Math.round(w.rpm || 0);
+  $("kmh").textContent = kmhAnzeige.toFixed(1);
+  $("pulsfeld").hidden = !w.puls;
+  $("puls").textContent = w.puls || 0;
+  zeigeSummen();
+}
+const alsZeit = s => {
+  s = Math.floor(s);
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = String(s % 60).padStart(2, "0");
+  return h ? h + ":" + String(m).padStart(2, "0") + ":" + r : m + ":" + r;
+};
+function zeigeSummen() {
+  $("zeit").textContent = alsZeit(fahrt.sek);
+  $("km").textContent = (fahrt.meter / 1000).toFixed(2);
+  $("kcal").textContent = fahrt.kcal;
+}
+function zeichneVerlauf() {
+  const hoch = Math.max(100, Math.ceil(Math.max(0, ...verlauf) / 50) * 50), x0 = 300 - verlauf.length;
+  $("verlauf").firstElementChild.setAttribute("d", verlauf.length
+    ? "M" + x0 + " 100" + verlauf.map((w, i) => { const y = (100 - w / hoch * 100).toFixed(1); return "L" + (x0 + i) + " " + y + "H" + (x0 + i + 1); }).join("") + "V100Z" : "");
+  $("skalaMax").textContent = "Skala bis " + hoch + " W";
+}
+setInterval(() => {
+  if (!quelle) return;
+  if (performance.now() - letztesPaket > 3000 && letzte) {
+    jetztWatt = kmhAnzeige = 0;
+    $("watt").textContent = $("rpm").textContent = "0"; $("kmh").textContent = "0.0";
+  }
+  if (!fahrt.start) return;
+  verlauf.push(jetztWatt); if (verlauf.length > 300) verlauf.shift();
+  zeichneVerlauf();
+  if (!istDemo && Math.floor(fahrt.sek) % 5 === 0) speicher.schreib("entwurf", fahrt);
+}, 1000);
+
+/* ---------- Widerstand ---------- */
+for (let s = MIN; s <= MAX; s++) {
+  const b = document.createElement("button"), i = document.createElement("i");
+  i.style.height = 18 + 82 * s / MAX + "%";
+  b.setAttribute("aria-label", "Stufe " + s);
+  b.append(i); b.onclick = () => waehleStufe(s); $("keil").append(b);
+}
+function zeigeStufe() {
+  const z = ziel ?? stufe;
+  $("stufe").textContent = z ?? "–";
+  [...$("keil").children].forEach((b, i) => {
+    b.className = ziel !== null && i + 1 === ziel ? "ziel" : i + 1 <= (stufe ?? 0) ? "an" : "";
+    b.setAttribute("aria-pressed", i + 1 === z);
+    b.disabled = stufe === null;
+  });
+  $("minus").disabled = z === null || z <= MIN;
+  $("plus").disabled = z === null || z >= MAX;
+}
+function waehleStufe(s) {
+  if (!quelle || stufe === null) return;
+  const wunsch = ziel = Math.min(MAX, Math.max(MIN, s));
+  zeigeStufe();
+  clearTimeout(zielUhr);                   // schnelles Tippen zusammenfassen
+  zielUhr = setTimeout(async () => {
+    try { await quelle.setzeStufe(wunsch); melde(""); }
+    catch (f) { melde(f.message); }
+    // Meldet das Gerät die Stufe nicht, wieder den echten Wert zeigen.
+    setTimeout(() => { if (ziel === wunsch) { ziel = null; zeigeStufe(); } }, 2500);
+  }, 250);
+}
+$("minus").onclick = () => waehleStufe((ziel ?? stufe) - 1);
+$("plus").onclick = () => waehleStufe((ziel ?? stufe) + 1);
+
+/* ---------- Verbindung ---------- */
+function melde(t) { $("meldung").textContent = t; $("meldung").hidden = !t; }
+function aufStatus(art, name) {
+  if (art === "verbunden") {
+    $("status").textContent = name === "Demo" ? "Demo, ohne Hometrainer" : "Verbunden mit " + name;
+    $("startknoepfe").hidden = name !== "Demo"; $("demo").hidden = true; bildschirmAn();
+  } else if (art === "sucht") $("status").textContent = "Verbindung verloren, verbinde neu …";
+  else trennen("Verbindung verloren. Tritt kurz in die Pedale und verbinde neu. Deine Fahrt bleibt erhalten.");
+}
+function trennen(text) {
+  quelle?.stopp?.(); quelle = null; letzte = null; letztesPaket = 0; stufe = ziel = null; zeigeStufe();
+  $("status").textContent = "Nicht verbunden"; $("startknoepfe").hidden = false; $("demo").hidden = !!fahrt.start;
+  melde(text || "");
+}
+function leeren() {
+  fahrt = neueFahrt(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
+}
+$("verbinden").onclick = async () => {
+  if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf dem iPhone die App Bluefy.");
+  if (istDemo) { trennen(); leeren(); istDemo = false; }
+  melde(""); $("verbinden").disabled = true; $("status").textContent = "Verbinde …";
+  const neu = new Hometrainer(aufDaten, aufStatus);
+  quelle = neu;
+  try { await neu.verbinden(); }
+  catch (f) {
+    neu.gewollt = false; try { neu.geraet?.gatt.disconnect(); } catch { /* schon getrennt */ }
+    trennen(f.name === "NotFoundError" ? "" : "Verbinden hat nicht geklappt: " + f.message);
+  }
+  $("verbinden").disabled = false;
+};
+$("demo").onclick = () => { istDemo = true; quelle = new Demo(aufDaten, aufStatus); quelle.verbinden(); };
+
+let sperre = null;
+async function bildschirmAn() { try { sperre = await navigator.wakeLock?.request("screen"); } catch { /* nicht unterstützt */ } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && quelle) bildschirmAn(); });
+
+/* ---------- Abschluss und Liste ---------- */
+const bilanz = f => [
+  ["Fahrzeit", alsZeit(f.sek)], ["Distanz", (f.meter / 1000).toFixed(2) + " km"],
+  ["Ø Leistung", Math.round(f.sek ? f.wattSek / f.sek : 0) + " W"], ["Höchste Leistung", f.maxWatt + " W"],
+  ["Ø Trittfrequenz", Math.round(f.sek ? f.umdrehungen / f.sek * 60 : 0) + "/min"], ["Energie", f.kcal + " kcal"],
+];
+$("beenden").onclick = () => {
+  $("bilanz").replaceChildren(...bilanz(fahrt).flatMap(([n, w]) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = n; dd.textContent = w; return [dt, dd];
+  }));
+  $("speichern").hidden = istDemo;
+  $("abschluss").showModal();
+};
+$("weiter").onclick = () => $("abschluss").close();
+$("verwerfen").onclick = () => { $("abschluss").close(); if (!istDemo) speicher.schreib("entwurf", null); leeren(); };
+$("speichern").onclick = () => {
+  $("abschluss").close();
+  if (!speicher.schreib("fahrten", [fahrt, ...speicher.lies("fahrten", [])])) return melde("Die Fahrt konnte nicht gespeichert werden. Der Browser erlaubt keinen Speicher.");
+  speicher.schreib("entwurf", null); leeren();
+};
+function zeigeFahrten() {
+  const alle = speicher.lies("fahrten", []);
+  $("leer").hidden = alle.length > 0;
+  $("liste").replaceChildren(...alle.map((f, i) => {
+    const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("strong"), p = document.createElement("p"), x = document.createElement("button");
+    b.textContent = new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    const z = bilanz(f); p.textContent = [z[0][1], z[1][1], "Ø " + z[2][1], z[5][1]].join(", ");
+    x.textContent = "Löschen";
+    x.onclick = () => {
+      if (x.dataset.sicher) { alle.splice(i, 1); speicher.schreib("fahrten", alle); zeigeFahrten(); }
+      else { x.dataset.sicher = 1; x.textContent = "Wirklich löschen?"; }
+    };
+    d.append(b, p); li.append(d, x); return li;
+  }));
+}
+$("zuFahrten").onclick = () => {
+  const offen = $("fahrten").hidden;
+  $("fahrten").hidden = !offen; $("training").hidden = offen;
+  $("zuFahrten").textContent = offen ? "Zum Training" : "Fahrten";
+  if (offen) zeigeFahrten();
+};
+
+// Wurde die Seite mitten in der Fahrt geschlossen, die Fahrt fortsetzen.
+const entwurf = speicher.lies("entwurf", null);
+if (entwurf?.start) {
+  fahrt = entwurf; $("beenden").disabled = false; $("demo").hidden = true; zeigeSummen();
+  melde("Eine nicht beendete Fahrt wurde wiederhergestellt. Verbinde neu, um weiterzufahren, oder beende sie.");
+}
+zeigeStufe();
+</script>
+</body>
+</html>

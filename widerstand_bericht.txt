@@ -1,0 +1,42 @@
+Gerät: Domyos-Bike-1226
+Aktuelle Stufe: 1
+
+Kontrolle anfordern
+   Kontrolle [00] -> OK [80 00 01]
+
+Versuch «Stufe direkt, 1 Byte», Ziel Stufe 3
+   Widerstand [04 03] -> ungültiger Wert [80 04 03]
+   Hometrainer meldet weiterhin Stufe 1.
+
+Versuch «Stufe x 10, 1 Byte», Ziel Stufe 3
+   Widerstand [04 1e] -> OK [80 04 01]
+   Funktioniert, der Hometrainer meldet Stufe 3.
+
+ERGEBNIS: Steuerung funktioniert mit «Stufe x 10, 1 Byte».
+
+Gewünscht: Stufe 3
+   Widerstand [04 1e] -> OK [80 04 01]
+   Hometrainer meldet Stufe 3.
+
+Gewünscht: Stufe 5
+   Widerstand [04 32] -> OK [80 04 01]
+   Hometrainer meldet Stufe 5.
+
+Gewünscht: Stufe 7
+   Widerstand [04 46] -> OK [80 04 01]
+   Hometrainer meldet Stufe 7.
+
+Gewünscht: Stufe 3
+   Widerstand [04 1e] -> OK [80 04 01]
+   Hometrainer meldet Stufe 3.
+
+Gewünscht: Stufe 13
+   Widerstand [04 82] -> OK [80 04 01]
+   Hometrainer meldet Stufe 13.
+
+Gewünscht: Stufe 1
+   Widerstand [04 0a] -> OK [80 04 01]
+   Hometrainer meldet Stufe 1.
+
+Zurück auf Stufe 1
+   Widerstand [04 0a] -> OK [80 04 01]
