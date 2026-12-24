@@ -45,14 +45,14 @@ button {
 button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 button:disabled { opacity: .4; cursor: default; }
 .haupt, dialog .haupt { background: var(--text); color: var(--grund); }
-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#status { color: var(--leise); font-size: .95rem; line-height: 1.3; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 12px; }
+#status { flex: 1; color: var(--leise); font-size: .95rem; line-height: 1.3; }
 #meldung { color: var(--fehler); line-height: 1.45; }
-.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; order: 1; width: 100%; }
 
 main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 .name { color: var(--leise); font-size: .95rem; }
-.leistung .zahl { font-size: clamp(7rem, 38vw, 14rem); line-height: .8; }
+.leistung .zahl { font-size: clamp(7rem, min(38vw, 18vh), 14rem); line-height: .8; }
 .leistung .einheit { font-size: 1.5rem; color: var(--leise); }
 /* Punktraster: jede Säule besteht aus runden Punkten. */
 .punkte { display: block; width: 100%; height: auto; }
@@ -65,7 +65,8 @@ main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 .skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 8px; }
 .werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px 12px; }
 .werte > div { grid-column: span 2; }
-.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: 28px; padding: 20px; }
+.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: 28px; padding: 20px 18px; }
+.werte .name { white-space: nowrap; }
 .werte:has(#pulsfeld:not([hidden])) > div { grid-column: span 3; }
 .werte .zahl { font-size: 1.65rem; line-height: 1.15; }
 .werte .gross .zahl { font-size: 3.3rem; line-height: 1; }
@@ -98,11 +99,12 @@ main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 #fahrten li p { color: var(--leise); margin-top: 4px; line-height: 1.45; }
 #fahrten li button { background: var(--grund); flex: none; max-width: 45%; }
 h2 { font-size: clamp(1.3rem, 7vw, 1.9rem); line-height: 1.15; }
-dialog { margin: auto; width: min(440px, calc(100% - 24px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 32px; padding: 26px 22px; }
+dialog { margin: auto; width: min(440px, calc(100% - 24px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 32px; padding: 26px 22px 0; }
 dialog::backdrop { background: rgb(0 0 0 / .6); }
 dialog dl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 14px; margin: 22px 0 26px; }
 dialog dt { color: var(--leise); } dialog dd { font-size: 1.3rem; text-align: right; }
-dialog button { width: 100%; margin-top: 10px; background: var(--grund); }
+dialog button { background: var(--grund); }
+.unten { position: sticky; bottom: 0; display: grid; gap: 10px; padding: 12px 0 22px; background: var(--flaeche); }
 fieldset { border: 0; padding: 0; min-width: 0; margin-top: 20px; }
 legend { color: var(--leise); padding: 0 0 10px; }
 #programme { display: grid; gap: 10px; }
@@ -120,19 +122,57 @@ legend { color: var(--leise); padding: 0 0 10px; }
 .tonwahl { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; min-height: 44px; cursor: pointer; }
 .tonwahl input { width: 22px; height: 22px; accent-color: var(--text); }
 
+/* Querformat: links die Leistung, rechts Werte und Bedienung. */
 @media (orientation: landscape) and (min-width: 640px) {
-  main { grid-template-columns: 1.15fr 1fr; column-gap: 48px; align-content: center; }
-  .leistung { grid-row: span 3; align-self: center; }
-  .leistung .zahl { font-size: clamp(6rem, 20vw, 14rem); }
+  header { flex-wrap: nowrap; } .knoepfe { order: 0; width: auto; flex-wrap: nowrap; }
+  main { grid-template-columns: 1.15fr 1fr; column-gap: 48px; }
+  .leistung { grid-row: span 3; display: flex; flex-direction: column; }
+  .leistung .zahl { font-size: clamp(6rem, 20vw, 17rem); }
+  #verlauf, #intervall { margin-top: auto; }
+  dialog { width: min(47rem, calc(100% - 24px)); }
+  .unten { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  #programme { grid-template-columns: 1fr 1fr; }
+  #programme label { display: flex; flex-direction: column; } #programme .punkte { margin-top: auto; padding-top: 12px; }
+  dialog dl { grid-template-columns: 1fr auto 1fr auto; column-gap: 28px; }
 }
+/* iPhone quer */
 @media (orientation: landscape) and (max-height: 480px) {
-  body { gap: 8px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-  button { min-height: 44px; } main { row-gap: 10px; }
-  .werte { gap: 8px 12px; } .werte .zahl { font-size: 1.35rem; }
-  .werte > .gross { padding: 8px 16px; border-radius: 20px; } .werte .gross .zahl { font-size: 2rem; }
-  .widerstand { padding: 8px 12px; border-radius: 20px; } .regler > button { height: 48px; } #stufe { font-size: 2rem; }
-  #keil { margin-top: 0; } #keil button { min-height: 32px; }
-  .mitIntervall .leistung > p > .zahl { font-size: 5rem; } #intervall { margin-top: 12px; } #restzeit { font-size: 2.6rem; }
+  body { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  button { min-height: 44px; } main { row-gap: 8px; column-gap: 32px; }
+  .leistung .zahl { font-size: clamp(5rem, min(20vw, 34vh), 10rem); }
+  .werte { gap: 6px 12px; } .werte .zahl { font-size: 1.35rem; } .werte .name { font-size: .85rem; }
+  .werte > .gross { padding: 8px 14px; border-radius: 20px; } .werte .gross .zahl { font-size: 2rem; }
+  .widerstand { padding: 8px 12px 2px; border-radius: 20px; } .regler > button { height: 44px; } #stufe { font-size: 1.8rem; }
+  #keil { margin-top: 0; } #keil button { min-height: 34px; }
+  .mitIntervall .leistung > p > .zahl { font-size: clamp(4rem, 24vh, 6rem); } #restzeit { font-size: 2.6rem; } #danach { padding-top: 6px; }
+  dialog { border-radius: 24px; padding: 18px 20px 0; } dialog dl { gap: 10px 28px; margin: 14px 0 8px; } .unten { padding: 8px 0 14px; }
+}
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 800px) {
+  .werte:has(#pulsfeld:not([hidden])) { grid-template-columns: repeat(12, 1fr); }
+  .werte:has(#pulsfeld:not([hidden])) > .gross { grid-column: span 6; }
+  .werte:has(#pulsfeld:not([hidden])) .zahl { font-size: 1.05rem; } .werte:has(#pulsfeld:not([hidden])) .gross .zahl { font-size: 2rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 799px) { .werte .gross .name { font-size: .75rem; } }
+/* iPad und Computer: alles wächst mit, damit man es vom Velo aus gut liest. */
+@media (min-width: 700px) and (min-height: 640px) {
+  html { font-size: clamp(18px, 2.5vmin, 24px); }
+  body { max-width: 1500px; gap: 1.4rem; padding: max(28px, env(safe-area-inset-top)) max(36px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(36px, env(safe-area-inset-left)); }
+  button { min-height: 3rem; }
+  .werte > .gross { padding: 1.3rem 1.4rem; } .werte .gross .zahl { font-size: 3.2rem; } .werte .zahl { font-size: 1.8rem; }
+  .widerstand { padding: 1.3rem; } #stufe { font-size: 3.6rem; }
+  .regler { grid-template-columns: 5rem 1fr 5rem; } .regler > button { width: 5rem; height: 5rem; font-size: 2.6rem; }
+  #keil { margin-top: .8rem; } #keil button { min-height: 3rem; } #keil i { max-width: 1.6rem; }
+  #phase { font-size: 2.4rem; } #restzeit { font-size: 4.4rem; }
+  .tonwahl input { width: 1.4rem; height: 1.4rem; }
+}
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 640px) {
+  .mitIntervall .leistung > p > .zahl { font-size: min(18vw, 30vh); }
+}
+@media (orientation: portrait) and (min-width: 700px) and (min-height: 640px) {
+  .leistung .zahl { font-size: min(38vw, 17vh); } dialog { width: 28rem; }
+  .mitIntervall .leistung > p > .zahl { font-size: 13vh; }
+  .werte:has(#pulsfeld:not([hidden])) { grid-template-columns: repeat(12, 1fr); }
+  .werte:has(#pulsfeld:not([hidden])) > .gross { grid-column: span 6; }
 }
 @media (orientation: portrait) and (max-height: 800px) {
   body { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); } button { min-height: 46px; } main { gap: 11px; }
@@ -148,13 +188,13 @@ legend { color: var(--leise); padding: 0 0 10px; }
 <body>
 <header>
   <p id="status" role="status">Nicht verbunden</p>
+  <div class="knoepfe" id="startknoepfe">
+    <button class="haupt" id="verbinden">Hometrainer verbinden</button>
+    <button id="demo">Demo ansehen</button>
+  </div>
   <button id="zuFahrten">Fahrten</button>
 </header>
 <p id="meldung" role="alert" hidden></p>
-<div class="knoepfe" id="startknoepfe">
-  <button class="haupt" id="verbinden">Hometrainer verbinden</button>
-  <button id="demo">Demo ansehen</button>
-</div>
 
 <main id="training">
   <section class="leistung">
@@ -202,9 +242,11 @@ legend { color: var(--leise); padding: 0 0 10px; }
 <dialog id="abschluss" aria-labelledby="abschlussTitel">
   <h2 id="abschlussTitel">Fahrt beenden?</h2>
   <dl id="bilanz"></dl>
-  <button class="haupt" id="speichern">Fahrt speichern</button>
-  <button id="weiter">Weiterfahren</button>
-  <button id="verwerfen">Fahrt verwerfen</button>
+  <div class="unten">
+    <button class="haupt" id="speichern">Fahrt speichern</button>
+    <button id="weiter">Weiterfahren</button>
+    <button id="verwerfen">Fahrt verwerfen</button>
+  </div>
 </dialog>
 
 <dialog id="auswahl" aria-labelledby="auswahlTitel">
@@ -212,8 +254,10 @@ legend { color: var(--leise); padding: 0 0 10px; }
   <fieldset id="programme"><legend>Programm</legend></fieldset>
   <fieldset id="haerte"><legend>Belastung</legend></fieldset>
   <label class="tonwahl"><input type="checkbox" id="ton"> Ton vor jedem Wechsel</label>
-  <button class="haupt" id="intervallStart">Training übernehmen</button>
-  <button id="auswahlZu">Abbrechen</button>
+  <div class="unten">
+    <button class="haupt" id="intervallStart">Training übernehmen</button>
+    <button id="auswahlZu">Abbrechen</button>
+  </div>
 </dialog>
 
 <script>
@@ -622,7 +666,7 @@ function leeren() {
   fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
 }
 $("verbinden").onclick = async () => {
-  if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf dem iPhone die App Bluefy.");
+  if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf iPhone und iPad die App Bluefy.");
   if (istDemo) { trennen(); leeren(); istDemo = false; }
   melde(""); $("verbinden").disabled = true; $("status").textContent = "Verbinde …";
   const neu = new Hometrainer(aufDaten, aufStatus);
