@@ -3,115 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14213a">
+<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f1f1f3" media="(prefers-color-scheme: light)">
 <title>Hometrainer</title>
 <style>
+/* Schrift Doto, Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto),
+   SIL Open Font License 1.1, siehe LIZENZ-DOTO.txt.
+   Eingebettet, damit die App ohne Internet läuft. Angepasst: nur ein Schnitt, Punkt und Doppelpunkt vereinfacht. */
+@font-face { font-family: Doto; font-weight: 900; src: url(data:font/woff2;base64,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) format("woff2"); }
+/* Alle Farben stehen nur hier: zuerst dunkel, darunter hell. */
 :root {
-  --grund: #14213a; --flaeche: #1e2f50; --linie: #34486f;
-  --text: #f5f1e6; --leise: #a9b8d3; --kraft: #ff9447; --fehler: #ffb4a8;
+  color-scheme: dark;
+  --grund: #000; --flaeche: #1a1a1c; --linie: #3a3a3e;
+  --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --fehler: #ff7a7a;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --grund: #f1f1f3; --flaeche: #fff; --linie: #cfcfd4;
+    --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --fehler: #b3121a;
+  }
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { background: var(--grund); }
 body {
-  color: var(--text); font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums; min-height: 100dvh; max-width: 1100px; margin: auto;
-  display: flex; flex-direction: column; gap: 14px;
-  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
-           max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  color: var(--text); font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh; max-width: 1100px; margin: auto;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+           max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   -webkit-tap-highlight-color: transparent;
 }
-button {
-  font: inherit; font-weight: 600; color: var(--text); background: var(--flaeche);
-  border: 0; border-radius: 12px; min-height: 46px; padding: 0 18px; cursor: pointer; touch-action: manipulation;
+.zahl, #stufe, #phase, #restzeit, h2, dd, .regler > button {
+  font-family: Doto, ui-monospace, monospace; font-weight: 900;
 }
-button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+button {
+  font: inherit; font-weight: 500; color: var(--text); background: var(--flaeche);
+  border: 0; border-radius: 99px; min-height: 50px; padding: 0 22px; cursor: pointer; touch-action: manipulation;
+}
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 button:disabled { opacity: .4; cursor: default; }
-.haupt { background: var(--kraft); color: #24140a; }
+.haupt, dialog .haupt { background: var(--text); color: var(--grund); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#status { color: var(--leise); line-height: 1.3; }
-#meldung { color: var(--fehler); line-height: 1.4; }
+#status { color: var(--leise); font-size: .95rem; line-height: 1.3; }
+#meldung { color: var(--fehler); line-height: 1.45; }
 .knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
 
-main { flex: 1; display: grid; gap: 18px; align-content: space-between; }
-.name { color: var(--leise); font-size: 1rem; }
-.leistung .zahl { font-size: clamp(6.5rem, 34vw, 13rem); font-weight: 800; line-height: .86; letter-spacing: -.045em; }
-.leistung .einheit { font-size: 2rem; font-weight: 700; color: var(--kraft); }
-#verlauf { display: block; width: 100%; height: 84px; margin-top: 12px; border-bottom: 1px solid var(--linie); }
-#verlauf path { fill: var(--kraft); }
-.skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 5px; }
-.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px 12px; }
+main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
+.name { color: var(--leise); font-size: .95rem; }
+.leistung .zahl { font-size: clamp(7rem, 38vw, 14rem); line-height: .8; }
+.leistung .einheit { font-size: 1.5rem; color: var(--leise); }
+/* Punktraster: jede Säule besteht aus runden Punkten. */
+.punkte { display: block; width: 100%; height: auto; }
+.punkte path { fill: none; stroke: var(--text); stroke-width: .66; stroke-linecap: round; }
+.punkte .leer { stroke: var(--linie); stroke-width: .4; }
+.punkte .erholung, .punkte .einfahren, .punkte .ausfahren { stroke: var(--leise); }
+.punkte .vorbei { stroke: var(--linie); }
+.punkte .jetzt { stroke: var(--akzent); }
+#verlauf { margin-top: 18px; }
+.skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 8px; }
+.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px 12px; }
 .werte > div { grid-column: span 2; }
-.werte > .gross { grid-column: span 3; }
-.werte .zahl { font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
-.werte .gross .zahl { font-size: 3.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: 28px; padding: 20px; }
+.werte:has(#pulsfeld:not([hidden])) > div { grid-column: span 3; }
+.werte .zahl { font-size: 1.65rem; line-height: 1.15; }
+.werte .gross .zahl { font-size: 3.3rem; line-height: 1; }
 
-.widerstand .kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-#stufe { font-size: 1.75rem; font-weight: 800; }
-.regler { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; align-items: end; }
-.regler > button { height: 84px; font-size: 2.2rem; padding: 0; }
-#keil { display: flex; align-items: stretch; height: 84px; }
-#keil button { flex: 1; min-width: 0; min-height: 0; padding: 0 1.5px; background: none; border-radius: 4px; display: flex; align-items: flex-end; }
-#keil i { display: block; width: 100%; background: var(--linie); border-radius: 3px; transition: background .15s; }
-#keil .an i { background: var(--kraft); }
-#keil .ziel i { background: var(--text); }
+.widerstand { background: var(--flaeche); border-radius: 28px; padding: 16px; }
+.regler { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; text-align: center; }
+.regler > button { width: 64px; height: 64px; font-size: 2rem; padding: 0; background: var(--grund); }
+#stufe { font-size: 3rem; line-height: 1; }
+#keil { display: flex; margin-top: 8px; }
+#keil button { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border-radius: 8px; display: grid; place-items: center; }
+#keil i { display: block; width: 62%; max-width: 18px; aspect-ratio: 1; background: var(--linie); border-radius: 50%; transition: background .15s; }
+#keil .an i { background: var(--text); }
+#keil [aria-pressed=true] i { background: var(--akzent); }
+#keil .ziel i { background: none; box-shadow: inset 0 0 0 3px var(--akzent); }
 .aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .aktionen button { padding: 0 8px; }
 
-#intervall { margin-top: 14px; }
+#intervall { margin-top: 24px; }
 #intervall .kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-#phase { font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
-#restzeit { font-size: 3.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-#danach { color: var(--leise); line-height: 1.4; padding-top: 6px; }
-.profil { display: block; width: 100%; height: 56px; margin-top: 10px; }
-.profil rect { fill: #6f8fc4; }
-.profil .belastung { fill: var(--kraft); }
-.profil .vorbei { opacity: .35; }
-.profil line { stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#phase { font-size: clamp(1.5rem, 8vw, 1.9rem); line-height: 1.2; }
+#restzeit { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .9; }
+#ablauf { margin-top: 14px; }
+#danach { color: var(--leise); line-height: 1.4; padding-top: 10px; }
 .mitIntervall #verlauf, .mitIntervall .skala { display: none; }
-.mitIntervall .leistung > p > .zahl { font-size: clamp(4rem, 20vw, 7rem); }
+.mitIntervall .leistung > p > .zahl { font-size: clamp(5rem, 26vw, 8rem); }
 
-#fahrten ul { list-style: none; padding: 0; margin-top: 14px; }
-#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linie); }
-#fahrten li p { color: var(--leise); margin-top: 3px; line-height: 1.4; }
-h2 { font-size: 1.6rem; }
-dialog { margin: auto; width: min(420px, calc(100% - 32px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 18px; padding: 24px; }
-dialog::backdrop { background: rgb(8 14 28 / .75); }
-dialog dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 18px 0 22px; }
-dialog dt { color: var(--leise); } dialog dd { font-weight: 700; }
-dialog button { width: 100%; margin-top: 10px; background: var(--linie); }
-dialog .haupt { background: var(--kraft); }
-fieldset { border: 0; padding: 0; min-width: 0; margin-top: 16px; }
-legend { color: var(--leise); padding: 0 0 8px; }
-#programme { display: grid; gap: 8px; }
-#programme label, #haerte label { display: block; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
-#programme label:has(:checked), #haerte label:has(:checked) { border-color: var(--kraft); }
-#programme label:focus-within, #haerte label:focus-within { outline: 3px solid var(--text); outline-offset: 2px; }
+#fahrten ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 12px; }
+#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: 28px; }
+#fahrten li strong { font-weight: 600; }
+#fahrten li p { color: var(--leise); margin-top: 4px; line-height: 1.45; }
+#fahrten li button { background: var(--grund); flex: none; max-width: 45%; }
+h2 { font-size: clamp(1.3rem, 7vw, 1.9rem); line-height: 1.15; }
+dialog { margin: auto; width: min(440px, calc(100% - 24px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 32px; padding: 26px 22px; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog dl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 14px; margin: 22px 0 26px; }
+dialog dt { color: var(--leise); } dialog dd { font-size: 1.3rem; text-align: right; }
+dialog button { width: 100%; margin-top: 10px; background: var(--grund); }
+fieldset { border: 0; padding: 0; min-width: 0; margin-top: 20px; }
+legend { color: var(--leise); padding: 0 0 10px; }
+#programme { display: grid; gap: 10px; }
+#programme label, #haerte label { display: block; background: var(--grund); border: 2px solid transparent; border-radius: 22px; padding: 14px 16px; cursor: pointer; }
+#programme label:has(:checked) { border-color: var(--text); }
+#haerte label:has(:checked) { background: var(--text); color: var(--grund); }
+#programme label:has(:focus-visible), #haerte label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
 #programme input, #haerte input { position: absolute; opacity: 0; pointer-events: none; }
-#programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
-#programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.35; margin-top: 2px; }
-#programme .profil { height: 26px; margin-top: 8px; }
+#programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+#programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.4; margin-top: 3px; }
+#programme .punkte { margin-top: 12px; }
 #haerte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 #haerte legend { grid-column: 1 / -1; }
-#haerte label { text-align: center; font-weight: 600; }
-.tonwahl { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px; cursor: pointer; }
-.tonwahl input { width: 22px; height: 22px; accent-color: var(--kraft); }
+#haerte label { text-align: center; font-weight: 500; border-radius: 99px; padding: 11px 8px; }
+.tonwahl { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; min-height: 44px; cursor: pointer; }
+.tonwahl input { width: 22px; height: 22px; accent-color: var(--text); }
 
 @media (orientation: landscape) and (min-width: 640px) {
-  main { grid-template-columns: 1.15fr 1fr; column-gap: 40px; align-content: center; }
+  main { grid-template-columns: 1.15fr 1fr; column-gap: 48px; align-content: center; }
   .leistung { grid-row: span 3; align-self: center; }
-  .leistung .zahl { font-size: clamp(6rem, 21vw, 14rem); }
-  #verlauf { height: clamp(60px, 20vh, 150px); }
+  .leistung .zahl { font-size: clamp(6rem, 20vw, 14rem); }
 }
 @media (orientation: landscape) and (max-height: 480px) {
-  .werte .gross .zahl { font-size: 2.3rem; } .werte .zahl { font-size: 1.35rem; }
-  .regler > button, #keil { height: 58px; } main { row-gap: 10px; } .werte { gap: 8px 12px; }
-  .mitIntervall .leistung > p > .zahl { font-size: 4rem; } #intervall { margin-top: 8px; } .profil { height: 40px; } #restzeit { font-size: 2.6rem; }
+  body { gap: 8px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  button { min-height: 44px; } main { row-gap: 10px; }
+  .werte { gap: 8px 12px; } .werte .zahl { font-size: 1.35rem; }
+  .werte > .gross { padding: 8px 16px; border-radius: 20px; } .werte .gross .zahl { font-size: 2rem; }
+  .widerstand { padding: 8px 12px; border-radius: 20px; } .regler > button { height: 48px; } #stufe { font-size: 2rem; }
+  #keil { margin-top: 0; } #keil button { min-height: 32px; }
+  .mitIntervall .leistung > p > .zahl { font-size: 5rem; } #intervall { margin-top: 12px; } #restzeit { font-size: 2.6rem; }
 }
-@media (orientation: portrait) and (max-height: 720px) {
-  #verlauf { height: 48px; } main { gap: 12px; } .regler > button, #keil { height: 70px; }
+@media (orientation: portrait) and (max-height: 800px) {
+  body { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); } button { min-height: 46px; } main { gap: 11px; }
+  .leistung .zahl { font-size: clamp(5.5rem, 28vw, 14rem); } #verlauf { margin-top: 10px; } #intervall { margin-top: 12px; } #ablauf { margin-top: 10px; } #danach { padding-top: 6px; }
+  .werte { row-gap: 9px; } .werte > .gross { padding: 10px 18px; border-radius: 24px; } .werte .gross .zahl { font-size: 2.5rem; }
+  .widerstand { padding: 10px 14px 6px; } .regler > button { height: 56px; width: 56px; } .regler { grid-template-columns: 56px 1fr 56px; } #stufe { font-size: 2.4rem; }
+  #keil { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 360px) { .werte > .gross { padding-inline: 12px; } .werte .gross .name { font-size: .78rem; } }
 </style>
 </head>
 <body>
@@ -129,14 +160,14 @@ legend { color: var(--leise); padding: 0 0 8px; }
   <section class="leistung">
     <p class="name">Leistung</p>
     <p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p>
-    <svg id="verlauf" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Leistung der letzten fünf Minuten"><path d=""/></svg>
+    <svg class="punkte" id="verlauf" role="img" aria-label="Leistung der letzten fünf Minuten"></svg>
     <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
     <div id="intervall" hidden>
       <div class="kopf">
         <div><p class="name" id="runde"></p><p id="phase" aria-live="polite"></p></div>
         <p id="restzeit" role="timer" aria-label="Restzeit des Abschnitts"></p>
       </div>
-      <svg class="profil" id="ablauf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg class="punkte" id="ablauf" aria-hidden="true"></svg>
       <p id="danach"></p>
     </div>
   </section>
@@ -149,12 +180,12 @@ legend { color: var(--leise); padding: 0 0 8px; }
     <div id="pulsfeld" hidden><p class="zahl" id="puls">0</p><p class="name">Puls</p></div>
   </section>
   <section class="widerstand">
-    <div class="kopf"><p class="name">Widerstand</p><p id="stufe">–</p></div>
     <div class="regler">
       <button id="minus" aria-label="Widerstand verringern">−</button>
-      <div id="keil" role="group" aria-label="Widerstandsstufe wählen"></div>
+      <div><p id="stufe">–</p><p class="name">Widerstand</p></div>
       <button id="plus" aria-label="Widerstand erhöhen">+</button>
     </div>
+    <div id="keil" role="group" aria-label="Widerstandsstufe wählen"></div>
   </section>
   <div class="aktionen">
     <button id="intervallKnopf">Intervalle wählen</button>
@@ -354,10 +385,30 @@ function zeigeSummen() {
   $("km").textContent = (fahrt.meter / 1000).toFixed(2);
   $("kcal").textContent = fahrt.kcal;
 }
+// Zeichnet Säulen aus Punkten. Eine Säule ist [Anzahl Punkte, CSS-Klasse].
+function zeichnePunkte(svg, saeulen, reihen, raster) {
+  const pfade = raster ? { leer: "" } : {};
+  saeulen.forEach(([hoehe, art], x) => {
+    for (let y = 0; y < reihen; y++) {
+      const klasse = y < hoehe ? art : "leer";
+      if (klasse !== "leer" || raster) pfade[klasse] = (pfade[klasse] || "") + "M" + (x + .5) + " " + (reihen - y - .5) + "h.01";
+    }
+  });
+  svg.setAttribute("viewBox", "0 0 " + saeulen.length + " " + reihen);
+  svg.replaceChildren(...Object.entries(pfade).map(([klasse, d]) => {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("class", klasse); p.setAttribute("d", d); return p;
+  }));
+}
+const SAEULEN = 50, SEK_JE_SAEULE = 6, REIHEN = 10;   // fünf Minuten
 function zeichneVerlauf() {
-  const hoch = Math.max(100, Math.ceil(Math.max(0, ...verlauf) / 50) * 50), x0 = 300 - verlauf.length;
-  $("verlauf").firstElementChild.setAttribute("d", verlauf.length
-    ? "M" + x0 + " 100" + verlauf.map((w, i) => { const y = (100 - w / hoch * 100).toFixed(1); return "L" + (x0 + i) + " " + y + "H" + (x0 + i + 1); }).join("") + "V100Z" : "");
+  const hoch = Math.max(100, Math.ceil(Math.max(0, ...verlauf) / 50) * 50), saeulen = [];
+  for (let i = 0; i < verlauf.length; i += SEK_JE_SAEULE) {
+    const teil = verlauf.slice(i, i + SEK_JE_SAEULE), watt = teil.reduce((a, b) => a + b, 0) / teil.length;
+    saeulen.push([watt ? Math.max(1, Math.round(watt / hoch * REIHEN)) : 0, i + SEK_JE_SAEULE >= verlauf.length ? "jetzt" : "an"]);
+  }
+  while (saeulen.length < SAEULEN) saeulen.unshift([0, "an"]);
+  zeichnePunkte($("verlauf"), saeulen, REIHEN, true);
   $("skalaMax").textContent = "Skala bis " + hoch + " W";
 }
 setInterval(() => {
@@ -368,7 +419,7 @@ setInterval(() => {
     $("watt").textContent = $("rpm").textContent = "0"; $("kmh").textContent = "0.0";
   }
   if (!fahrt.start) return;
-  verlauf.push(jetztWatt); if (verlauf.length > 300) verlauf.shift();
+  verlauf.push(jetztWatt); if (verlauf.length > SAEULEN * SEK_JE_SAEULE) verlauf.splice(0, SEK_JE_SAEULE);
   zeichneVerlauf();
   if (!istDemo && Math.floor(fahrt.sek) % 5 === 0) speicher.schreib("entwurf", fahrt);
 }, 1000);
@@ -376,7 +427,6 @@ setInterval(() => {
 /* ---------- Widerstand ---------- */
 for (let s = MIN; s <= MAX; s++) {
   const b = document.createElement("button"), i = document.createElement("i");
-  i.style.height = 18 + 82 * s / MAX + "%";
   b.setAttribute("aria-label", "Stufe " + s);
   b.append(i); b.onclick = () => waehleStufe(s); $("keil").append(b);
 }
@@ -469,15 +519,13 @@ function merkeKorrektur(s) {
   fahrt.intervall.korrektur[a.art] = s - a.p.teile[a.i][2];
 }
 
-function zeichneProfil(svg, teile, strich) {
-  const NS = "http://www.w3.org/2000/svg", gesamt = teile.reduce((summe, t) => summe + t[1], 0);
-  let x = 0;
-  svg.replaceChildren(...teile.map(([art, sek, s]) => {
-    const r = document.createElementNS(NS, "rect"), b = sek / gesamt * 100, h = 12 + 88 * s / MAX;
-    for (const [k, w] of Object.entries({ x, y: 100 - h, width: Math.max(.3, b - .5), height: h, class: art })) r.setAttribute(k, w);
-    x += b; return r;
-  }));
-  if (strich) svg.append(document.createElementNS(NS, "line"));
+// Eine Säule steht für 30 Sekunden, «jetzt» ist die laufende Säule.
+const SEK_JE_PUNKT = 30;
+function zeichneProfil(svg, teile, flach, jetzt = -1) {
+  const breite = teile.reduce((summe, t) => summe + t[1], 0) / SEK_JE_PUNKT, reihen = Math.round(breite / flach);
+  const hoch = Math.max(12, ...teile.map(t => t[2]));
+  const saeulen = teile.flatMap(([art, sek, s]) => Array(sek / SEK_JE_PUNKT).fill([Math.max(1, Math.round(s / hoch * reihen)), art]));
+  zeichnePunkte(svg, saeulen.map((s, i) => i === jetzt ? [reihen, "jetzt"] : i < jetzt ? [s[0], "vorbei"] : s), reihen);
 }
 let gezeichnet = "", stoppFrage = 0;
 function zeigeIntervall() {
@@ -489,10 +537,8 @@ function zeigeIntervall() {
   if (!a) return;
   const setze = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
   const teile = a.p.teile, plan = teile.map(t => [t[0], t[1], stufeFuer(t)]);
-  if (gezeichnet !== JSON.stringify(plan)) { gezeichnet = JSON.stringify(plan); zeichneProfil($("ablauf"), plan, true); }
-  [...$("ablauf").querySelectorAll("rect")].forEach((r, i) => r.classList.toggle("vorbei", i < a.i));
-  const x = Math.min(100, fahrt.intervall.sek / dauer(a.p) * 100), strich = $("ablauf").querySelector("line");
-  for (const [k, w] of Object.entries({ x1: x, x2: x, y1: 0, y2: 100 })) strich.setAttribute(k, w);
+  const jetzt = Math.floor(fahrt.intervall.sek / SEK_JE_PUNKT), stand = JSON.stringify([plan, jetzt]);
+  if (gezeichnet !== stand) { gezeichnet = stand; zeichneProfil($("ablauf"), plan, 7, jetzt); }
   if (a.fertig) {
     setze("runde", a.p.name); setze("phase", "Geschafft!"); setze("restzeit", "");
     setze("danach", "Du kannst frei weiterfahren oder die Fahrt beenden.");
@@ -531,8 +577,8 @@ PROGRAMME.forEach((p, i) => {
   const text = document.createElement("small"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   titel.className = "titel"; name.textContent = p.name; min.textContent = Math.round(dauer(p) / 60) + " min"; titel.append(name, min);
   text.textContent = p.text;
-  svg.setAttribute("class", "profil"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
-  zeichneProfil(svg, p.teile);
+  svg.setAttribute("class", "punkte"); svg.setAttribute("aria-hidden", "true");
+  zeichneProfil(svg, p.teile, 9);
   l.append(titel, text, svg); $("programme").append(l);
 });
 HAERTEN.forEach(([name, wert]) => { const l = radio("haerte", wert, (wahl.haerte ?? 0) === wert); l.append(name); $("haerte").append(l); });
@@ -644,6 +690,7 @@ if (entwurf?.start) {
   melde("Eine nicht beendete Fahrt wurde wiederhergestellt. Verbinde neu, um weiterzufahren, oder beende sie.");
 }
 zeigeStufe();
+zeichneVerlauf();
 zeigeIntervall();
 </script>
 </body>
