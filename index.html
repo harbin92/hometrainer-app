@@ -52,8 +52,17 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 12px; }
 
 main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 .name { color: var(--leise); font-size: .95rem; }
-.leistung .zahl { font-size: clamp(7rem, min(38vw, 18vh), 14rem); line-height: .8; }
+/* --watt ist die Schriftgrösse der Leistung, der Puls daneben richtet sich danach. */
+.leistung { --watt: clamp(7rem, min(38vw, 18vh), 14rem); }
+.leistung .zahl { font-size: var(--watt); line-height: .8; }
 .leistung .einheit { font-size: 1.5rem; color: var(--leise); }
+.spitze { display: flex; justify-content: space-between; align-items: flex-end; align-items: last baseline; gap: 12px; position: relative; }
+.spitze p { white-space: nowrap; }
+.leistung #watt { font-size: calc(var(--watt) * .85); }
+.mitPuls .leistung #watt { font-size: calc(var(--watt) * .7); }
+.leistung #puls { font-size: calc(var(--watt) * .45); }
+.mitPuls .leistung .einheit { font-size: 1.1rem; }
+#pulsKnopf { position: absolute; right: 0; top: -12px; min-height: 44px; padding: 0 16px; font-size: .95rem; }
 /* Punktraster: jede Säule besteht aus runden Punkten. */
 .punkte { display: block; width: 100%; height: auto; }
 .punkte path { fill: none; stroke: var(--text); stroke-width: .66; stroke-linecap: round; }
@@ -67,7 +76,6 @@ main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 .werte > div { grid-column: span 2; }
 .werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: 28px; padding: 20px 18px; }
 .werte .name { white-space: nowrap; }
-.werte:has(#pulsfeld:not([hidden])) > div { grid-column: span 3; }
 .werte .zahl { font-size: 1.65rem; line-height: 1.15; }
 .werte .gross .zahl { font-size: 3.3rem; line-height: 1; }
 
@@ -91,7 +99,7 @@ main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 #ablauf { margin-top: 14px; }
 #danach { color: var(--leise); line-height: 1.4; padding-top: 10px; }
 .mitIntervall #verlauf, .mitIntervall .skala { display: none; }
-.mitIntervall .leistung > p > .zahl { font-size: clamp(5rem, 26vw, 8rem); }
+.mitIntervall .leistung { --watt: clamp(5rem, 26vw, 8rem); }
 
 #fahrten ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 12px; }
 #fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: 28px; }
@@ -127,7 +135,7 @@ legend { color: var(--leise); padding: 0 0 10px; }
   header { flex-wrap: nowrap; } .knoepfe { order: 0; width: auto; flex-wrap: nowrap; }
   main { grid-template-columns: 1.15fr 1fr; column-gap: 48px; }
   .leistung { grid-row: span 3; display: flex; flex-direction: column; }
-  .leistung .zahl { font-size: clamp(6rem, 20vw, 17rem); }
+  .leistung { --watt: clamp(6rem, 20vw, 17rem); }
   #verlauf, #intervall { margin-top: auto; }
   dialog { width: min(47rem, calc(100% - 24px)); }
   .unten { grid-auto-flow: column; grid-auto-columns: 1fr; }
@@ -139,18 +147,13 @@ legend { color: var(--leise); padding: 0 0 10px; }
 @media (orientation: landscape) and (max-height: 480px) {
   body { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   button { min-height: 44px; } main { row-gap: 8px; column-gap: 32px; }
-  .leistung .zahl { font-size: clamp(5rem, min(20vw, 34vh), 10rem); }
+  .leistung { --watt: clamp(5rem, min(20vw, 34vh), 10rem); } #pulsKnopf { top: 0; }
   .werte { gap: 6px 12px; } .werte .zahl { font-size: 1.35rem; } .werte .name { font-size: .85rem; }
   .werte > .gross { padding: 8px 14px; border-radius: 20px; } .werte .gross .zahl { font-size: 2rem; }
   .widerstand { padding: 8px 12px 2px; border-radius: 20px; } .regler > button { height: 44px; } #stufe { font-size: 1.8rem; }
   #keil { margin-top: 0; } #keil button { min-height: 34px; }
-  .mitIntervall .leistung > p > .zahl { font-size: clamp(4rem, 24vh, 6rem); } #restzeit { font-size: 2.6rem; } #danach { padding-top: 6px; }
+  .mitIntervall .leistung { --watt: clamp(4rem, 24vh, 6rem); } #restzeit { font-size: 2.6rem; } #danach { padding-top: 6px; }
   dialog { border-radius: 24px; padding: 18px 20px 0; } dialog dl { gap: 10px 28px; margin: 14px 0 8px; } .unten { padding: 8px 0 14px; }
-}
-@media (orientation: landscape) and (max-height: 480px) and (min-width: 800px) {
-  .werte:has(#pulsfeld:not([hidden])) { grid-template-columns: repeat(12, 1fr); }
-  .werte:has(#pulsfeld:not([hidden])) > .gross { grid-column: span 6; }
-  .werte:has(#pulsfeld:not([hidden])) .zahl { font-size: 1.05rem; } .werte:has(#pulsfeld:not([hidden])) .gross .zahl { font-size: 2rem; }
 }
 @media (orientation: landscape) and (max-height: 480px) and (max-width: 799px) { .werte .gross .name { font-size: .75rem; } }
 /* iPad und Computer: alles wächst mit, damit man es vom Velo aus gut liest. */
@@ -166,17 +169,15 @@ legend { color: var(--leise); padding: 0 0 10px; }
   .tonwahl input { width: 1.4rem; height: 1.4rem; }
 }
 @media (orientation: landscape) and (min-width: 700px) and (min-height: 640px) {
-  .mitIntervall .leistung > p > .zahl { font-size: min(18vw, 30vh); }
+  .mitIntervall .leistung { --watt: min(18vw, 30vh); }
 }
 @media (orientation: portrait) and (min-width: 700px) and (min-height: 640px) {
-  .leistung .zahl { font-size: min(38vw, 17vh); } dialog { width: 28rem; }
-  .mitIntervall .leistung > p > .zahl { font-size: 13vh; }
-  .werte:has(#pulsfeld:not([hidden])) { grid-template-columns: repeat(12, 1fr); }
-  .werte:has(#pulsfeld:not([hidden])) > .gross { grid-column: span 6; }
+  .leistung { --watt: min(38vw, 17vh); } dialog { width: 28rem; }
+  .mitIntervall .leistung { --watt: 13vh; }
 }
 @media (orientation: portrait) and (max-height: 800px) {
   body { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); } button { min-height: 46px; } main { gap: 11px; }
-  .leistung .zahl { font-size: clamp(5.5rem, 28vw, 14rem); } #verlauf { margin-top: 10px; } #intervall { margin-top: 12px; } #ablauf { margin-top: 10px; } #danach { padding-top: 6px; }
+  .leistung { --watt: clamp(5.5rem, 28vw, 14rem); } #verlauf { margin-top: 10px; } #intervall { margin-top: 12px; } #ablauf { margin-top: 10px; } #danach { padding-top: 6px; }
   .werte { row-gap: 9px; } .werte > .gross { padding: 10px 18px; border-radius: 24px; } .werte .gross .zahl { font-size: 2.5rem; }
   .widerstand { padding: 10px 14px 6px; } .regler > button { height: 56px; width: 56px; } .regler { grid-template-columns: 56px 1fr 56px; } #stufe { font-size: 2.4rem; }
   #keil { margin-top: 0; }
@@ -199,8 +200,11 @@ legend { color: var(--leise); padding: 0 0 10px; }
 
 <main id="training">
   <section class="leistung">
-    <p class="name">Leistung</p>
-    <p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p>
+    <div class="spitze">
+      <div><p class="name">Leistung</p><p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p></div>
+      <div id="pulsfeld" hidden><p class="name">Puls</p><p><span class="zahl" id="puls">–</span> <span class="einheit">/min</span></p></div>
+      <button id="pulsKnopf">Puls verbinden</button>
+    </div>
     <svg class="punkte" id="verlauf" role="img" aria-label="Leistung der letzten fünf Minuten"></svg>
     <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
     <div id="intervall" hidden>
@@ -218,7 +222,6 @@ legend { color: var(--leise); padding: 0 0 10px; }
     <div><p class="zahl" id="zeit">0:00</p><p class="name">Fahrzeit</p></div>
     <div><p class="zahl" id="km">0.00</p><p class="name">km</p></div>
     <div><p class="zahl" id="kcal">0</p><p class="name">kcal</p></div>
-    <div id="pulsfeld" hidden><p class="zahl" id="puls">0</p><p class="name">Puls</p></div>
   </section>
   <section class="widerstand">
     <div class="regler">
@@ -291,6 +294,10 @@ function leseVelodaten(v) {
 // Ausgeschriebene Kennungen, weil Bluefy mit den Kurzformen (0x1826) Mühe haben kann.
 const uuid = kurz => "0000" + kurz + "-0000-1000-8000-00805f9b34fb";
 const FTMS = uuid("1826"), VELODATEN = uuid("2ad2"), STEUERUNG = uuid("2ad9");
+const PULSDIENST = uuid("180d"), PULSDATEN = uuid("2a37");
+
+// Zerlegt ein Paket «Heart Rate Measurement» (0x2A37). Bit 0: Puls mit zwei statt einem Byte.
+const lesePuls = v => v.getUint8(0) & 1 ? v.getUint16(1, true) : v.getUint8(1);
 
 // Bluefy meldet Fehler teils als blossen Text oder als Objekt ohne «message».
 function fehlertext(f) {
@@ -301,19 +308,54 @@ function fehlertext(f) {
   return "Der Browser nennt keinen Grund.";
 }
 
-class Hometrainer {
-  constructor(aufDaten, aufStatus) {
-    this.aufDaten = aufDaten; this.aufStatus = aufStatus; this.warte = null; this.kette = Promise.resolve();
-  }
+// Gemeinsam für Hometrainer und Pulsmesser: auswählen, verbinden, nach einem Unterbruch neu verbinden.
+class BluetoothGeraet {
+  constructor(aufDaten, aufStatus) { this.aufDaten = aufDaten; this.aufStatus = aufStatus; }
   async verbinden(alleGeraete) {
     this.schritt = "Gerätesuche";
     this.geraet = await navigator.bluetooth.requestDevice(alleGeraete
-      ? { acceptAllDevices: true, optionalServices: [FTMS] }
-      : { filters: [{ namePrefix: "Domyos" }, { services: [FTMS] }], optionalServices: [FTMS] });
+      ? { acceptAllDevices: true, optionalServices: [this.dienst] }
+      : { filters: this.filter, optionalServices: [this.dienst] });
     this.gewollt = true;
     this.geraet.addEventListener("gattserverdisconnected", () => this.getrennt());
     await this.aufbauen();
   }
+  async getrennt() {
+    if (!this.gewollt || this.verbindetNeu) return;
+    this.verbindetNeu = true;
+    this.aufStatus("sucht");
+    for (let i = 0; i < 5 && this.gewollt; i++) {
+      await new Promise(r => setTimeout(r, 1500));
+      if (!this.gewollt) break;
+      try { await this.aufbauen(); this.verbindetNeu = false; return; } catch { /* nächster Versuch */ }
+    }
+    this.verbindetNeu = false;
+    if (!this.gewollt) return;             // inzwischen aufgegeben oder ersetzt
+    this.gewollt = false;
+    this.aufStatus("getrennt");
+  }
+}
+
+class Pulsmesser extends BluetoothGeraet {
+  dienst = PULSDIENST;
+  filter = [{ services: [PULSDIENST] }];
+  async aufbauen() {
+    this.schritt = "Verbindungsaufbau";
+    const server = await this.geraet.gatt.connect();
+    this.schritt = "Pulsdienst";
+    const daten = await (await server.getPrimaryService(PULSDIENST)).getCharacteristic(PULSDATEN);
+    daten.addEventListener("characteristicvaluechanged", e => this.aufDaten(e.target.value));
+    this.schritt = "Live-Daten";
+    await daten.startNotifications();
+    this.aufStatus("verbunden");
+  }
+}
+
+class Hometrainer extends BluetoothGeraet {
+  dienst = FTMS;
+  filter = [{ namePrefix: "Domyos" }, { services: [FTMS] }];
+  warte = null;
+  kette = Promise.resolve();
   async aufbauen() {
     this.schritt = "Verbindungsaufbau";
     const server = await this.geraet.gatt.connect();
@@ -333,17 +375,6 @@ class Hometrainer {
     await this.steuerung.startNotifications();
     if (await this.befehl([0x00]) !== 1) throw new Error("Der Hometrainer hat die Steuerung nicht freigegeben.");
     this.aufStatus("verbunden", this.geraet.name || "Hometrainer");
-  }
-  async getrennt() {
-    if (!this.gewollt || this.verbindetNeu) return;
-    this.verbindetNeu = true;
-    this.aufStatus("sucht");
-    for (let i = 0; i < 5; i++) {
-      await new Promise(r => setTimeout(r, 1500));
-      try { await this.aufbauen(); this.verbindetNeu = false; return; } catch { /* nächster Versuch */ }
-    }
-    this.verbindetNeu = false; this.gewollt = false;
-    this.aufStatus("getrennt");
   }
   // Immer nur ein Befehl gleichzeitig. Ergebnis 1 = OK.
   befehl(bytes) {
@@ -384,6 +415,7 @@ class Demo {
       v.setUint16(0, 0x0b76, true); v.setUint16(2, kmh * 100, true); v.setUint16(6, rpm * 2, true);
       v.setUint16(8, this.m, true); v.setInt16(11, this.stufe, true);
       v.setInt16(13, rpm * (.35 + this.stufe * .24), true); v.setUint16(15, this.t / 6, true);
+      v.setUint8(20, 132 - 40 * Math.exp(-this.t / 60) + 4 * Math.sin(this.t / 14));
       this.aufDaten(v);
     }, 250);
   }
@@ -398,10 +430,11 @@ const speicher = {
 };
 
 /* ---------- Fahrt ---------- */
-const neueFahrt = () => ({ start: null, sek: 0, meter: 0, kcal: 0, wattSek: 0, maxWatt: 0, umdrehungen: 0 });
+const neueFahrt = () => ({ start: null, sek: 0, meter: 0, kcal: 0, wattSek: 0, maxWatt: 0, umdrehungen: 0, pulsSek: 0, pulsZeit: 0, maxPuls: 0 });
 let fahrt = neueFahrt(), verlauf = [], quelle = null, istDemo = false;
 let letzte = null, letztesPaket = 0, letzterTritt = -1e9, kmhAnzeige = 0, jetztWatt = 0;
 let stufe = null, ziel = null, zielUhr = 0;
+let pulsmesser = null, pulsWert = 0, pulsPaket = -1e9, veloPuls = 0;
 let gesetzt = -1, versuche = 0, letzterPiep = 0;   // Intervall: Abschnitt, dessen Stufe gesendet wurde
 
 function aufDaten(v) {
@@ -409,6 +442,7 @@ function aufDaten(v) {
   try { w = leseVelodaten(v); } catch { return; }
   const nun = performance.now(), dt = letztesPaket ? Math.min((nun - letztesPaket) / 1000, 2) : 0;
   letztesPaket = nun;
+  veloPuls = w.puls || 0;
   const tritt = w.rpm > 0;
   if (tritt) letzterTritt = nun;
   // Das Gerät meldet beim Treten vereinzelt Tempo 0: dann den letzten Wert halten.
@@ -419,6 +453,11 @@ function aufDaten(v) {
     if (!fahrt.start) { fahrt.start = Date.now(); $("beenden").disabled = false; }
     fahrt.sek += dt; fahrt.wattSek += jetztWatt * dt; fahrt.umdrehungen += w.rpm / 60 * dt;
     fahrt.maxWatt = Math.max(fahrt.maxWatt, jetztWatt);
+    const puls = jetztPuls();
+    if (puls) {                            // «|| 0» für Fahrten aus älteren Versionen
+      fahrt.pulsSek = (fahrt.pulsSek || 0) + puls * dt; fahrt.pulsZeit = (fahrt.pulsZeit || 0) + dt;
+      fahrt.maxPuls = Math.max(fahrt.maxPuls || 0, puls);
+    }
   }
   // Zähler des Geräts laufen weiter: nur Zuwachs während der Fahrt übernehmen.
   if (letzte && fahrt.start && nun - letzterTritt < 3000) {
@@ -435,8 +474,7 @@ function aufDaten(v) {
   $("watt").textContent = jetztWatt;
   $("rpm").textContent = Math.round(w.rpm || 0);
   $("kmh").textContent = kmhAnzeige.toFixed(1);
-  $("pulsfeld").hidden = !w.puls;
-  $("puls").textContent = w.puls || 0;
+  zeigePuls();
   zeigeSummen();
 }
 const alsZeit = s => {
@@ -476,7 +514,7 @@ function zeichneVerlauf() {
   $("skalaMax").textContent = "Skala bis " + hoch + " W";
 }
 setInterval(() => {
-  zeigeIntervall();
+  zeigeIntervall(); zeigePuls();
   if (!quelle) return;
   if (performance.now() - letztesPaket > 3000 && letzte) {
     jetztWatt = kmhAnzeige = 0;
@@ -487,6 +525,46 @@ setInterval(() => {
   zeichneVerlauf();
   if (!istDemo && Math.floor(fahrt.sek) % 5 === 0) speicher.schreib("entwurf", fahrt);
 }, 1000);
+
+/* ---------- Puls ---------- */
+// Der Pulsmesser geht vor. Ohne ihn gilt der Puls des Hometrainers, falls dieser einen meldet.
+function jetztPuls() {
+  const nun = performance.now();
+  if (pulsmesser?.bereit) return nun - pulsPaket < 5000 ? pulsWert : 0;
+  return quelle && nun - letztesPaket < 3000 ? veloPuls : 0;
+}
+function zeigePuls() {
+  const puls = jetztPuls(), da = !!pulsmesser?.bereit || puls > 0;
+  document.body.classList.toggle("mitPuls", da);
+  $("pulsfeld").hidden = !da; $("pulsKnopf").hidden = da;
+  $("puls").textContent = puls || "–";
+}
+let pulsAlle = false;
+$("pulsKnopf").onclick = async () => {
+  if (!navigator.bluetooth) return melde(KEIN_BLUETOOTH);
+  if (pulsmesser) pulsmesser.gewollt = false;
+  const knopf = $("pulsKnopf");
+  const neu = pulsmesser = new Pulsmesser(
+    v => { if (pulsmesser === neu) { pulsWert = lesePuls(v); pulsPaket = performance.now(); zeigePuls(); } },
+    art => {
+      if (pulsmesser !== neu) return;
+      neu.bereit = art === "verbunden";
+      knopf.textContent = art === "sucht" ? "Puls neu suchen" : "Puls verbinden";
+      if (art === "getrennt") { pulsmesser = null; melde("Der Pulsmesser ist nicht mehr verbunden. Die Fahrt läuft ohne Puls weiter."); }
+      zeigePuls();
+    });
+  melde(""); knopf.disabled = true; knopf.textContent = "Verbinde …";
+  try { await neu.verbinden(istApple || pulsAlle); }
+  catch (f) {
+    neu.gewollt = neu.bereit = false; pulsmesser = null; pulsAlle = true;   // nächstes Mal ohne Filter suchen
+    // Wurde aus Versehen der Hometrainer gewählt, bleibt dessen Verbindung bestehen.
+    if (neu.geraet && neu.geraet.id !== quelle?.geraet?.id) try { neu.geraet.gatt.disconnect(); } catch { /* schon getrennt */ }
+    knopf.textContent = "Puls verbinden"; zeigePuls();
+    melde(!neu.geraet ? "Kein Pulsmesser ausgewählt. Fehlt er in der Liste? Zieh den Brustgurt an oder schalte auf der Uhr «Herzfrequenz senden» ein und versuche es nochmals. (Grund: " + fehlertext(f) + ")"
+      : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt. Schritt «" + neu.schritt + "»: " + fehlertext(f));
+  }
+  knopf.disabled = false;
+};
 
 /* ---------- Widerstand ---------- */
 for (let s = MIN; s <= MAX; s++) {
@@ -668,6 +746,7 @@ $("intervallStart").onclick = () => {
 };
 
 /* ---------- Verbindung ---------- */
+const KEIN_BLUETOOTH = "Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf iPhone und iPad die App Bluefy.";
 function melde(t) { $("meldung").textContent = t; $("meldung").hidden = !t; }
 function aufStatus(art, name) {
   if (art === "verbunden") {
@@ -678,7 +757,7 @@ function aufStatus(art, name) {
   else trennen("Verbindung verloren. Tritt kurz in die Pedale und verbinde neu. Deine Fahrt bleibt erhalten.");
 }
 function trennen(text) {
-  quelle?.stopp?.(); quelle = null; letzte = null; letztesPaket = 0; stufe = ziel = null; gesetzt = -1; zeigeStufe(); zeigeIntervall();
+  quelle?.stopp?.(); quelle = null; letzte = null; veloPuls = 0; letztesPaket = 0; stufe = ziel = null; gesetzt = -1; zeigeStufe(); zeigeIntervall(); zeigePuls();
   $("status").textContent = "Nicht verbunden"; $("startknoepfe").hidden = false; $("demo").hidden = !!fahrt.start;
   melde(text || "");
 }
@@ -692,7 +771,7 @@ let alleGeraete = istApple;
 $("verbinden").onclick = () => verbinde();
 $("andereSuche").onclick = () => { alleGeraete = !alleGeraete; verbinde(); };
 async function verbinde() {
-  if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf iPhone und iPad die App Bluefy.");
+  if (!navigator.bluetooth) return melde(KEIN_BLUETOOTH);
   if (istDemo) { trennen(); leeren(); istDemo = false; }
   melde(""); $("verbinden").disabled = true; $("status").textContent = "Verbinde …";
   const neu = new Hometrainer(aufDaten, aufStatus);
@@ -719,6 +798,7 @@ const bilanz = f => [
   ["Fahrzeit", alsZeit(f.sek)], ["Distanz", (f.meter / 1000).toFixed(2) + " km"],
   ["Ø Leistung", Math.round(f.sek ? f.wattSek / f.sek : 0) + " W"], ["Höchste Leistung", f.maxWatt + " W"],
   ["Ø Trittfrequenz", Math.round(f.sek ? f.umdrehungen / f.sek * 60 : 0) + "/min"], ["Energie", f.kcal + " kcal"],
+  ...(f.pulsZeit ? [["Ø Puls", Math.round(f.pulsSek / f.pulsZeit) + "/min"], ["Höchster Puls", f.maxPuls + "/min"]] : []),
 ];
 $("beenden").onclick = () => {
   $("bilanz").replaceChildren(...bilanz(fahrt).flatMap(([n, w]) => {
@@ -741,7 +821,7 @@ function zeigeFahrten() {
   $("liste").replaceChildren(...alle.map((f, i) => {
     const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("strong"), p = document.createElement("p"), x = document.createElement("button");
     b.textContent = new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-    const z = bilanz(f); p.textContent = [f.training || (f.intervall && f.intervall.name + " (nicht beendet)"), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1]].filter(Boolean).join(", ");
+    const z = bilanz(f); p.textContent = [f.training || (f.intervall && f.intervall.name + " (nicht beendet)"), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1], z[6] && "Ø Puls " + z[6][1]].filter(Boolean).join(", ");
     x.textContent = "Löschen";
     x.onclick = () => {
       if (x.dataset.sicher) { alle.splice(i, 1); speicher.schreib("fahrten", alle); zeigeFahrten(); }
