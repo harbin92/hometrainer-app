@@ -190,6 +190,7 @@ legend { color: var(--leise); padding: 0 0 10px; }
   <p id="status" role="status">Nicht verbunden</p>
   <div class="knoepfe" id="startknoepfe">
     <button class="haupt" id="verbinden">Hometrainer verbinden</button>
+    <button id="andereSuche" hidden></button>
     <button id="demo">Demo ansehen</button>
   </div>
   <button id="zuFahrten">Fahrten</button>
@@ -287,23 +288,27 @@ function leseVelodaten(v) {
   return w;
 }
 
+// Ausgeschriebene Kennungen, weil Bluefy mit den Kurzformen (0x1826) Mühe haben kann.
+const uuid = kurz => "0000" + kurz + "-0000-1000-8000-00805f9b34fb";
+const FTMS = uuid("1826"), VELODATEN = uuid("2ad2"), STEUERUNG = uuid("2ad9");
+
 class Hometrainer {
   constructor(aufDaten, aufStatus) {
     this.aufDaten = aufDaten; this.aufStatus = aufStatus; this.warte = null; this.kette = Promise.resolve();
   }
-  async verbinden() {
-    this.geraet = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: "Domyos" }, { services: [0x1826] }], optionalServices: [0x1826],
-    });
+  async verbinden(alleGeraete) {
+    this.geraet = await navigator.bluetooth.requestDevice(alleGeraete
+      ? { acceptAllDevices: true, optionalServices: [FTMS] }
+      : { filters: [{ namePrefix: "Domyos" }, { services: [FTMS] }], optionalServices: [FTMS] });
     this.gewollt = true;
     this.geraet.addEventListener("gattserverdisconnected", () => this.getrennt());
     await this.aufbauen();
   }
   async aufbauen() {
     const server = await this.geraet.gatt.connect();
-    const dienst = await server.getPrimaryService(0x1826);
-    const daten = await dienst.getCharacteristic(0x2ad2);
-    this.steuerung = await dienst.getCharacteristic(0x2ad9);
+    const dienst = await server.getPrimaryService(FTMS);
+    const daten = await dienst.getCharacteristic(VELODATEN);
+    this.steuerung = await dienst.getCharacteristic(STEUERUNG);
     daten.addEventListener("characteristicvaluechanged", e => this.aufDaten(e.target.value));
     this.steuerung.addEventListener("characteristicvaluechanged", e => {
       const v = e.target.value;
@@ -653,7 +658,7 @@ function aufStatus(art, name) {
   if (art === "verbunden") {
     gesetzt = -1; versuche = 0;            // Stufe des laufenden Intervalls neu senden
     $("status").textContent = name === "Demo" ? "Demo, ohne Hometrainer" : "Verbunden mit " + name;
-    $("startknoepfe").hidden = name !== "Demo"; $("demo").hidden = true; bildschirmAn();
+    $("startknoepfe").hidden = name !== "Demo"; $("demo").hidden = $("andereSuche").hidden = true; bildschirmAn();
   } else if (art === "sucht") $("status").textContent = "Verbindung verloren, verbinde neu …";
   else trennen("Verbindung verloren. Tritt kurz in die Pedale und verbinde neu. Deine Fahrt bleibt erhalten.");
 }
@@ -665,19 +670,29 @@ function trennen(text) {
 function leeren() {
   fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
 }
-$("verbinden").onclick = async () => {
+// Bluefy zeigt mit Filter manche Geräte nicht an, darum auf iPhone und iPad zuerst alle auflisten.
+// Ein iPad gibt sich als Mac aus, hat aber einen Touchscreen.
+const istApple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let alleGeraete = istApple;
+$("verbinden").onclick = () => verbinde();
+$("andereSuche").onclick = () => { alleGeraete = !alleGeraete; verbinde(); };
+async function verbinde() {
   if (!navigator.bluetooth) return melde("Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf iPhone und iPad die App Bluefy.");
   if (istDemo) { trennen(); leeren(); istDemo = false; }
   melde(""); $("verbinden").disabled = true; $("status").textContent = "Verbinde …";
   const neu = new Hometrainer(aufDaten, aufStatus);
   quelle = neu;
-  try { await neu.verbinden(); }
+  $("andereSuche").disabled = true;
+  try { await neu.verbinden(alleGeraete); }
   catch (f) {
     neu.gewollt = false; try { neu.geraet?.gatt.disconnect(); } catch { /* schon getrennt */ }
-    trennen(f.name === "NotFoundError" ? "" : "Verbinden hat nicht geklappt: " + f.message);
+    trennen(!neu.geraet ? "Kein Hometrainer ausgewählt. Fehlt er in der Liste? Trenne ihn zuerst von anderen Geräten, zum Beispiel vom MacBook, und tritt ein paar Sekunden in die Pedale. Suche dann nochmals."
+      : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt: " + f.message);
+    $("andereSuche").textContent = alleGeraete ? "Nur Domyos suchen" : "Alle Geräte anzeigen";
+    $("andereSuche").hidden = false; $("demo").hidden = true;
   }
-  $("verbinden").disabled = false;
-};
+  $("verbinden").disabled = $("andereSuche").disabled = false;
+}
 $("demo").onclick = () => { istDemo = true; quelle = new Demo(aufDaten, aufStatus); quelle.verbinden(); };
 
 let sperre = null;
