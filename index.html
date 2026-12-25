@@ -292,11 +292,21 @@ function leseVelodaten(v) {
 const uuid = kurz => "0000" + kurz + "-0000-1000-8000-00805f9b34fb";
 const FTMS = uuid("1826"), VELODATEN = uuid("2ad2"), STEUERUNG = uuid("2ad9");
 
+// Bluefy meldet Fehler teils als blossen Text oder als Objekt ohne «message».
+function fehlertext(f) {
+  if (typeof f === "string" && f) return f;
+  const text = f?.message || f?.name || f?.code;
+  if (text) return String(text);
+  try { const j = JSON.stringify(f); if (j && j !== "{}") return j; } catch { /* nicht darstellbar */ }
+  return "Der Browser nennt keinen Grund.";
+}
+
 class Hometrainer {
   constructor(aufDaten, aufStatus) {
     this.aufDaten = aufDaten; this.aufStatus = aufStatus; this.warte = null; this.kette = Promise.resolve();
   }
   async verbinden(alleGeraete) {
+    this.schritt = "Gerätesuche";
     this.geraet = await navigator.bluetooth.requestDevice(alleGeraete
       ? { acceptAllDevices: true, optionalServices: [FTMS] }
       : { filters: [{ namePrefix: "Domyos" }, { services: [FTMS] }], optionalServices: [FTMS] });
@@ -305,8 +315,11 @@ class Hometrainer {
     await this.aufbauen();
   }
   async aufbauen() {
+    this.schritt = "Verbindungsaufbau";
     const server = await this.geraet.gatt.connect();
+    this.schritt = "Trainingsdienst";
     const dienst = await server.getPrimaryService(FTMS);
+    this.schritt = "Datenkanäle";
     const daten = await dienst.getCharacteristic(VELODATEN);
     this.steuerung = await dienst.getCharacteristic(STEUERUNG);
     daten.addEventListener("characteristicvaluechanged", e => this.aufDaten(e.target.value));
@@ -314,7 +327,9 @@ class Hometrainer {
       const v = e.target.value;
       if (this.warte && v.byteLength >= 3 && v.getUint8(0) === 0x80 && v.getUint8(1) === this.warte.op) this.warte.fertig(v.getUint8(2));
     });
+    this.schritt = "Live-Daten";
     await daten.startNotifications();
+    this.schritt = "Steuerung";
     await this.steuerung.startNotifications();
     if (await this.befehl([0x00]) !== 1) throw new Error("Der Hometrainer hat die Steuerung nicht freigegeben.");
     this.aufStatus("verbunden", this.geraet.name || "Hometrainer");
@@ -499,7 +514,7 @@ function waehleStufe(s, automatisch) {
   zielUhr = setTimeout(async () => {
     try { await quelle.setzeStufe(wunsch); melde(""); }
     catch (f) {
-      melde(f.message);
+      melde("Der Widerstand liess sich nicht ändern: " + fehlertext(f));
       if (automatisch && versuche++ < 1) { ziel = null; gesetzt = -1; }  // beim nächsten Paket nochmals senden
     }
     // Meldet das Gerät die Stufe nicht, wieder den echten Wert zeigen.
@@ -686,8 +701,8 @@ async function verbinde() {
   try { await neu.verbinden(alleGeraete); }
   catch (f) {
     neu.gewollt = false; try { neu.geraet?.gatt.disconnect(); } catch { /* schon getrennt */ }
-    trennen(!neu.geraet ? "Kein Hometrainer ausgewählt. Fehlt er in der Liste? Trenne ihn zuerst von anderen Geräten, zum Beispiel vom MacBook, und tritt ein paar Sekunden in die Pedale. Suche dann nochmals."
-      : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt: " + f.message);
+    trennen(!neu.geraet ? "Kein Hometrainer ausgewählt. Fehlt er in der Liste? Trenne ihn zuerst von anderen Geräten, zum Beispiel vom MacBook, und tritt ein paar Sekunden in die Pedale. Suche dann nochmals. (Grund: " + fehlertext(f) + ")"
+      : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt. Schritt «" + neu.schritt + "»: " + fehlertext(f));
     $("andereSuche").textContent = alleGeraete ? "Nur Domyos suchen" : "Alle Geräte anzeigen";
     $("andereSuche").hidden = false; $("demo").hidden = true;
   }
