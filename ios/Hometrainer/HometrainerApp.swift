@@ -22,6 +22,8 @@ final class WebseiteController: UIViewController, WKScriptMessageHandlerWithRepl
     private static let speicherName = "seitendaten"
     private let bluetooth = Bluetooth()
     private var web: WKWebView!
+    private var wartend: [[Any]] = []       // Bluetooth-Meldungen für die Seite
+    private var seiteBeschaeftigt = false
     /// Die Tab Bar von iOS. Ab iOS 26 zeichnet das System sie von selbst als Liquid Glass.
     private let leiste = UITabBar()
     /// Name in index.html, Beschriftung und Symbol.
@@ -49,7 +51,7 @@ final class WebseiteController: UIViewController, WKScriptMessageHandlerWithRepl
         baueLeiste()
 
         bluetooth.fenster = self
-        bluetooth.anSeite = { [weak self] funktion, werte in self?.rufe(funktion, werte) }
+        bluetooth.anSeite = { [weak self] funktion, werte in self?.melde(funktion, werte) }
         lade()
     }
 
@@ -126,6 +128,24 @@ final class WebseiteController: UIViewController, WKScriptMessageHandlerWithRepl
         web.evaluateJavaScript("window.eigeneApp?.\(funktion)(...\(alsJSON(werte)))", completionHandler: nil)
     }
 
+    /// Gibt Bluetooth-Meldungen mit ihrer Uhrzeit weiter, immer nur einen Stapel auf einmal.
+    /// Hält iOS die Seite im Hintergrund an, sammeln sie sich hier und die Seite holt die Fahrt danach auf.
+    private func melde(_ funktion: String, _ werte: [String]) {
+        wartend.append([Date().timeIntervalSince1970 * 1000, funktion] + werte)
+        sendeWartende()
+    }
+
+    private func sendeWartende() {
+        guard !seiteBeschaeftigt, !wartend.isEmpty else { return }
+        seiteBeschaeftigt = true
+        let stapel = alsJSON(wartend)
+        wartend = []
+        web.evaluateJavaScript("window.eigeneApp?.stapel(\(stapel))") { [weak self] _, _ in
+            self?.seiteBeschaeftigt = false
+            self?.sendeWartende()
+        }
+    }
+
     // MARK: Nachrichten der Seite
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
@@ -174,6 +194,8 @@ final class WebseiteController: UIViewController, WKScriptMessageHandlerWithRepl
         if argumente.contains("-demo") {
             webView.evaluateJavaScript("document.getElementById('demo').click()", completionHandler: nil)
         }
+        if argumente.contains("-insel") { bluetooth.insel.probe(mitPuls: true) }
+        if argumente.contains("-inselOhnePuls") { bluetooth.insel.probe(mitPuls: false) }
         if let i = argumente.firstIndex(of: "-reiter"), i + 1 < argumente.count { rufe("reiter", [argumente[i + 1]]) }
         #endif
     }

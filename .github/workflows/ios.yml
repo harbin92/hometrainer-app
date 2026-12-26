@@ -32,6 +32,13 @@ jobs:
               sleep 8
               xcrun simctl io "$id" screenshot "bilder/$2-$r.png"
             done
+            for a in insel inselOhnePuls; do
+              xcrun simctl launch --terminate-running-process "$id" io.github.harbin92.hometrainer -$a
+              sleep 6
+              xcrun simctl launch "$id" com.apple.Preferences   # die App geht in den Hintergrund
+              sleep 6
+              xcrun simctl io "$id" screenshot "bilder/$2-$a.png"
+            done
             xcrun simctl shutdown "$id"
           }
           foto "iPhone 17 Pro (" iphone dark
