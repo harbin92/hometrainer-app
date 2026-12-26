@@ -26,7 +26,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { background: var(--grund); }
+html { background: var(--grund); -webkit-text-size-adjust: 100%; }
 body {
   color: var(--text); font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   min-height: 100dvh; max-width: 1100px; margin: auto;
@@ -50,7 +50,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 12px; }
 #meldung { color: var(--fehler); line-height: 1.45; }
 .knoepfe { display: flex; gap: 10px; flex-wrap: wrap; order: 1; width: 100%; }
 
-main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: space-between; }
 .name { color: var(--leise); font-size: .95rem; }
 /* --watt ist die Schriftgrösse der Leistung, der Puls daneben richtet sich danach. */
 .leistung { --watt: clamp(7rem, min(38vw, 18vh), 14rem); }
@@ -62,6 +62,7 @@ main { flex: 1; display: grid; gap: 24px; align-content: space-between; }
 .mitPuls .leistung #watt { font-size: calc(var(--watt) * .7); }
 .leistung #puls { font-size: calc(var(--watt) * .45); }
 .mitPuls .leistung .einheit { font-size: 1.1rem; }
+@media (orientation: portrait) and (max-width: 699px) { .mitPuls .leistung { --watt: min(27vw, 18vh); } }
 #pulsKnopf { position: absolute; right: 0; top: -12px; min-height: 44px; padding: 0 16px; font-size: .95rem; }
 /* Punktraster: jede Säule besteht aus runden Punkten. */
 .punkte { display: block; width: 100%; height: auto; }
@@ -175,12 +176,16 @@ legend { color: var(--leise); padding: 0 0 10px; }
   .leistung { --watt: min(38vw, 17vh); } dialog { width: 28rem; }
   .mitIntervall .leistung { --watt: 13vh; }
 }
-@media (orientation: portrait) and (max-height: 800px) {
+@media (orientation: portrait) and (max-width: 699px) and (max-height: 920px) {
   body { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); } button { min-height: 46px; } main { gap: 11px; }
   .leistung { --watt: clamp(5.5rem, 28vw, 14rem); } #verlauf { margin-top: 10px; } #intervall { margin-top: 12px; } #ablauf { margin-top: 10px; } #danach { padding-top: 6px; }
   .werte { row-gap: 9px; } .werte > .gross { padding: 10px 18px; border-radius: 24px; } .werte .gross .zahl { font-size: 2.5rem; }
   .widerstand { padding: 10px 14px 6px; } .regler > button { height: 56px; width: 56px; } .regler { grid-template-columns: 56px 1fr 56px; } #stufe { font-size: 2.4rem; }
   #keil { margin-top: 0; }
+}
+/* iPhone mit etwas mehr Höhe: die wichtigen Zahlen wieder grösser. */
+@media (orientation: portrait) and (max-width: 699px) and (min-height: 801px) and (max-height: 920px) {
+  .werte > .gross { padding-block: 14px; } .werte .gross .zahl { font-size: 3.1rem; } #stufe { font-size: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 360px) { .werte > .gross { padding-inline: 12px; } .werte .gross .zahl { font-size: 2.5rem; } .werte .gross .name { font-size: .78rem; } }
