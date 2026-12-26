@@ -26,14 +26,16 @@ faerbe(); geraetHell.addEventListener("change", faerbe);
 :root {
   color-scheme: dark;
   --grund: #000; --flaeche: #1a1a1c; --linie: #3a3a3e;
-  --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --fehler: #ff7a7a;
+  --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --rotFlaeche: #d71921; --fehler: #ff7a7a;
   --glas: rgb(44 44 48 / .55); --linse: rgb(255 255 255 / .14); --kante: rgb(255 255 255 / .28); --schatten: rgb(0 0 0 / .5);
+  --kurveWatt: #3987e5; --kurveRpm: #c98500; --kurvePuls: #d55181;   /* auch bei Farbenblindheit unterscheidbar */
 }
 :root[data-farbe=hell] {
   color-scheme: light;
   --grund: #f1f1f3; --flaeche: #fff; --linie: #cfcfd4;
-  --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --fehler: #b3121a;
+  --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --rotFlaeche: #d71921; --fehler: #b3121a;
   --glas: rgb(255 255 255 / .55); --linse: rgb(0 0 0 / .08); --kante: rgb(255 255 255 / .95); --schatten: rgb(0 0 0 / .16);
+  --kurveWatt: #2a78d6; --kurveRpm: #b87a00; --kurvePuls: #d6397a;
 }
 /* --leiste: Platz, den die Tab Bar unten samt Abstand braucht. In der eigenen App meldet ihn iOS.
    --h: ein Hundertstel der Höhe darüber. Alle Grössen im Training hängen davon ab, darum passt es ohne Scrollen. */
@@ -160,10 +162,52 @@ legend { color: var(--leise); padding: 0 0 10px; }
 #summe .zahl { font-size: 1.75rem; line-height: 1.1; }
 #leer { margin-top: 14px; }
 #fahrten ul { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 12px; }
-#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: var(--rund); }
+#fahrten li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 16px; padding: 18px 20px; background: var(--flaeche); border-radius: var(--rund); }
+#fahrten li > div:first-child { flex: 1 1 15rem; }
 #fahrten li strong { font-weight: 600; }
 #fahrten li p { color: var(--leise); margin-top: 4px; line-height: 1.45; }
-#fahrten li button { background: var(--grund); flex: none; max-width: 45%; }
+.knoepfe { display: flex; gap: 10px; flex: 1 1 auto; }
+.knoepfe button { background: var(--grund); flex: 1; padding: 0 14px; white-space: nowrap; }
+.knoepfe .eimer { flex: none; width: 48px; padding: 0; display: grid; place-items: center; color: var(--akzent); }
+.eimer svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.knoepfe .sicher { background: var(--rotFlaeche); color: #fff; }
+#filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 18px; }
+#filter label { position: relative; flex: 1 1 8.5rem; min-width: 0; color: var(--leise); font-size: .95rem; }
+#filter input { appearance: none; -webkit-appearance: none; display: block; width: 100%; min-width: 0; height: 48px; margin-top: 6px; padding: 0 18px; font: inherit; font-size: 1rem; text-align: left; color: var(--text); background: var(--flaeche); border: 0; border-radius: 99px; }
+#filter input::-webkit-date-and-time-value { text-align: left; }
+#filter input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+/* iOS zeigt ein leeres Datumsfeld ohne Text an, darum steht dort ein eigener. */
+#filter label > span { position: absolute; left: 18px; bottom: 0; line-height: 48px; font-size: 1rem; color: var(--text); pointer-events: none; }
+#filter label:focus-within > span, #filter input:not(.offen) + span { display: none; }
+#filter label:not(:focus-within) .offen { color: transparent; }
+#filterWeg { flex: 1 1 100%; }
+
+/* Analyse einer Fahrt */
+#analyse .kopf { display: flex; align-items: center; gap: 14px; }
+#analyseZurueck { flex: none; width: 48px; padding: 0; display: grid; place-items: center; }
+#analyseZurueck svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#analyseTitel { font-family: inherit; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+#analyseTitel:focus { outline: none; }
+#kurveFeld { margin-top: 18px; padding: 16px 14px 12px; background: var(--flaeche); border-radius: var(--rund); }
+#kurveStelle { color: var(--leise); font-size: .95rem; margin: 0 4px 10px; }
+#kennzahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#kennzahlen button { min-width: 0; padding: 10px 6px 10px 12px; text-align: left; background: var(--grund); border-radius: 18px; border: 2px solid var(--farbe); }
+#kennzahlen [aria-pressed=false] { border-color: transparent; }
+#kennzahlen [aria-pressed=false] .zahl { color: var(--leise); }
+#kennzahlen .zahl { display: block; font-size: 1.7rem; line-height: 1.1; }
+#kennzahlen .name { display: flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 400; white-space: nowrap; }
+#kennzahlen i { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--farbe); }
+#kennzahlen [aria-pressed=true] i { background: var(--farbe); }
+#kurve { display: block; width: 100%; height: clamp(200px, 38 * var(--h), 420px); margin-top: 14px; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+#kurve:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+#kurve text { fill: var(--leise); font-size: clamp(12px, .72rem, 14px); font-variant-numeric: tabular-nums; }
+#kurve .gitter { stroke: var(--linie); stroke-width: 1; }
+#kurve .marke { stroke: var(--text); stroke-width: 1; }
+#kurve .linie { fill: none; stroke: var(--farbe); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#kurve circle { fill: var(--farbe); stroke: var(--flaeche); stroke-width: 2; }
+#kurveText { color: var(--leise); font-size: .85rem; line-height: 1.4; margin: 8px 4px 0; }
+#analyseBilanz { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px 14px; margin-top: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: var(--rund); }
+#analyseBilanz dt { color: var(--leise); } #analyseBilanz dd { font-size: 1.3rem; text-align: right; }
 
 /* ---------- Einstellungen ---------- */
 #einstellungen, #fahrten { width: 100%; max-width: 44rem; margin-inline: auto; }
@@ -237,6 +281,8 @@ dialog button { background: var(--grund); }
   #leiste { width: min(33rem, calc(100% - 32px)); } #leiste button { flex-direction: row; gap: 6px; font-size: 12px; } #leiste svg { width: 20px; height: 20px; }
   button { min-height: 44px; } .name, #status { font-size: .85rem; } .skala { font-size: .78rem; padding-top: 3px; }
   #danach { font-size: .9rem; }
+  #kurveFeld { margin-top: 10px; padding-block: 10px; } #kurveStelle { margin-bottom: 6px; } #kurve { height: max(130px, 45 * var(--h)); margin-top: 8px; }
+  #kennzahlen button { display: flex; align-items: center; gap: 10px; padding-block: 4px; } #kennzahlen .zahl { font-size: 1.4rem; }
   .werte { row-gap: 5px; } #keil button { min-height: 34px; } .widerstand { padding-block: 5px 2px; }
   dialog { width: min(47rem, calc(100% - 24px)); border-radius: 24px; padding: 16px 20px 14px; }
   dialog dl { grid-template-columns: 1fr auto 1fr auto; gap: 8px 28px; margin: 12px 0; }
@@ -244,7 +290,8 @@ dialog button { background: var(--grund); }
 @media (max-width: 360px), (orientation: landscape) and (max-height: 480px) and (max-width: 799px) {
   .werte > .gross { padding-inline: 12px; } .werte .gross .name { font-size: .76rem; }
 }
-@media (max-width: 360px) { .programm > label, .anpassen { padding-inline: 12px; } .feld { gap: 2px; } .feld > span:first-child { font-size: .88rem; } .feld output { width: 2.9rem; } }
+@media (max-width: 360px) { #fahrten li { padding: 16px; } .knoepfe { gap: 6px; } .knoepfe button { padding: 0 8px; font-size: .9rem; }
+  #kennzahlen { gap: 6px; } #kennzahlen button { padding-left: 8px; } #kennzahlen .name { font-size: .7rem; gap: 3px; } .programm > label, .anpassen { padding-inline: 12px; } .feld { gap: 2px; } .feld > span:first-child { font-size: .88rem; } .feld output { width: 2.9rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { #leiste { background: var(--flaeche); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>
@@ -301,14 +348,34 @@ dialog button { background: var(--grund); }
 </main>
 
 <main id="fahrten" hidden>
-  <h2>Fahrten</h2>
-  <p class="name" id="leer">Noch keine Fahrten gespeichert. Beende eine Fahrt im Training und speichere sie, dann erscheint sie hier.</p>
-  <div id="summe">
-    <div><p class="zahl" id="summeAnzahl"></p><p class="name">Fahrten</p></div>
-    <div><p class="zahl" id="summeKm"></p><p class="name">km</p></div>
-    <div><p class="zahl" id="summeZeit"></p><p class="name">Stunden</p></div>
+  <div id="uebersicht">
+    <h2>Fahrten</h2>
+    <p class="name" id="leer">Noch keine Fahrten gespeichert. Beende eine Fahrt im Training und speichere sie, dann erscheint sie hier.</p>
+    <div id="filter" role="group" aria-label="Fahrten nach Datum filtern">
+      <label>Von<input type="date" id="von"><span aria-hidden="true">Anfang</span></label>
+      <label>Bis<input type="date" id="bis"><span aria-hidden="true">Heute</span></label>
+      <button id="filterWeg" hidden>Alle Fahrten zeigen</button>
+    </div>
+    <div id="summe">
+      <div><p class="zahl" id="summeAnzahl"></p><p class="name">Fahrten</p></div>
+      <div><p class="zahl" id="summeKm"></p><p class="name">km</p></div>
+      <div><p class="zahl" id="summeZeit"></p><p class="name">Stunden</p></div>
+    </div>
+    <ul id="liste"></ul>
   </div>
-  <ul id="liste"></ul>
+  <div id="analyse" hidden>
+    <div class="kopf">
+      <button id="analyseZurueck" aria-label="Zurück zu den Fahrten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="analyseTitel" tabindex="-1"></h2>
+    </div>
+    <div id="kurveFeld">
+      <p id="kurveStelle"></p>
+      <div id="kennzahlen" role="group" aria-label="Kennzahlen ein- und ausblenden"></div>
+      <svg id="kurve" role="slider" tabindex="0" aria-label="Stelle in der Fahrt"></svg>
+      <p id="kurveText"></p>
+    </div>
+    <dl id="analyseBilanz"></dl>
+  </div>
 </main>
 
 <main id="einstellungen" hidden>
@@ -523,6 +590,25 @@ let stufe = null, ziel = null, zielUhr = 0;
 let pulsmesser = null, pulsWert = 0, pulsPaket = -1e9, veloPuls = 0;
 let gesetzt = -1, versuche = 0, letzterPiep = 0;   // Intervall: Abschnitt, dessen Stufe gesendet wurde
 
+// Verlauf einer Fahrt für die Analyse: alle 5 Sekunden Fahrzeit der Durchschnitt von Leistung, Trittfrequenz und Puls.
+// Jeder Wert belegt nur zwei Zeichen (Zahl zur Basis 36, «zz» = kein Wert). Eine Stunde braucht so rund 4 KB.
+const KURVE_SEK = 5, KEIN_WERT = "zz";
+let messung = {};                          // laufende 5 Sekunden: { watt: [Summe, Sekunden], … }
+function zeichneAuf(werte, dt) {
+  const k = fahrt.kurve ??= { watt: "", rpm: "", puls: "" };
+  for (const n in k) if (werte[n] !== null) { const m = messung[n] ??= [0, 0]; m[0] += werte[n] * dt; m[1] += dt; }
+  // Fehlt ein Stück, zum Beispiel nach einem Neustart, bleibt dort eine Lücke. So stimmt die Zeitachse immer.
+  for (const fertig = Math.floor(fahrt.sek / KURVE_SEK); k.watt.length / 2 < fertig;) {
+    const letztes = k.watt.length / 2 === fertig - 1;
+    for (const n in k) {
+      const m = letztes && messung[n];
+      k[n] += m && m[1] ? Math.min(1294, Math.round(m[0] / m[1])).toString(36).padStart(2, "0") : KEIN_WERT;
+    }
+    if (letztes) messung = {};
+  }
+}
+const leseKurve = text => (text.match(/../g) || []).map(z => z === KEIN_WERT ? null : parseInt(z, 36));
+
 function aufDaten(v) {
   let w;
   try { w = leseVelodaten(v); } catch { return; }
@@ -544,6 +630,7 @@ function aufDaten(v) {
       fahrt.pulsSek = (fahrt.pulsSek || 0) + puls * dt; fahrt.pulsZeit = (fahrt.pulsZeit || 0) + dt;
       fahrt.maxPuls = Math.max(fahrt.maxPuls || 0, puls);
     }
+    zeichneAuf({ watt: jetztWatt, rpm: w.rpm, puls: puls || null }, dt);
   }
   // Zähler des Geräts laufen weiter: nur Zuwachs während der Fahrt übernehmen.
   if (letzte && fahrt.start && nun - letzterTritt < 3000) {
@@ -973,7 +1060,7 @@ function trennen(text) {
   melde(text || "");
 }
 function leeren() {
-  fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; zeigeVerbindung(); zeigeSummen(); zeichneVerlauf();
+  fahrt = neueFahrt(); messung = {}; gesetzt = -1; zeigeIntervall(); verlauf = []; zeigeVerbindung(); zeigeSummen(); zeichneVerlauf();
 }
 // Bluefy zeigt mit Filter manche Geräte nicht an, darum auf iPhone und iPad zuerst alle auflisten.
 // Ein iPad gibt sich als Mac aus, hat aber einen Touchscreen.
@@ -1034,7 +1121,7 @@ function zeigeReiter(name) {
     if (r === name) { knopf.setAttribute("aria-current", "page"); $("leiste").style.setProperty("--nr", i); }
     else knopf.removeAttribute("aria-current");
   });
-  if (name === "fahrten") zeigeFahrten();
+  if (name === "fahrten") { schliesseAnalyse(); zeigeFahrten(); }
   if (name === "training") zeichneVerlauf();
   scrollTo(0, 0);
   window.eigeneApp?.sende({ art: "reiter", name });
@@ -1054,11 +1141,9 @@ const bilanz = f => [
   ["Ø Trittfrequenz", Math.round(f.sek ? f.umdrehungen / f.sek * 60 : 0) + "/min"], ["Energie", f.kcal + " kcal"],
   ...(f.pulsZeit ? [["Ø Puls", Math.round(f.pulsSek / f.pulsZeit) + "/min"], ["Höchster Puls", f.maxPuls + "/min"]] : []),
 ];
+const zeigeBilanz = (dl, f) => dl.replaceChildren(...bilanz(f).flatMap(([n, w]) => [element("dt", "", n), element("dd", "", w)]));
 $("beenden").onclick = () => {
-  $("bilanz").replaceChildren(...bilanz(fahrt).flatMap(([n, w]) => {
-    const dt = document.createElement("dt"), dd = document.createElement("dd");
-    dt.textContent = n; dd.textContent = w; return [dt, dd];
-  }));
+  zeigeBilanz($("bilanz"), fahrt);
   $("speichern").hidden = istDemo;
   $("abschluss").showModal();
   window.eigeneApp?.sende({ art: "leiste", sichtbar: false });
@@ -1068,27 +1153,202 @@ $("weiter").onclick = () => $("abschluss").close();
 $("verwerfen").onclick = () => { $("abschluss").close(); if (!istDemo) speicher.schreib("entwurf", null); leeren(); };
 $("speichern").onclick = () => {
   $("abschluss").close();
-  if (!speicher.schreib("fahrten", [fahrt, ...speicher.lies("fahrten", [])])) return melde("Die Fahrt konnte nicht gespeichert werden. Der Browser erlaubt keinen Speicher.");
+  const alle = speicher.lies("fahrten", []);
+  if (!speicher.schreib("fahrten", [fahrt, ...alle])) {
+    // Ist der Speicher voll, wenigstens die Summen behalten.
+    const { kurve, ...ohneKurve } = fahrt;
+    if (!speicher.schreib("fahrten", [ohneKurve, ...alle])) return melde("Die Fahrt konnte nicht gespeichert werden. Der Browser erlaubt keinen Speicher.");
+    melde("Der Speicher ist voll. Die Fahrt ist gespeichert, aber ohne Verlauf für die Analyse. Lösche alte Fahrten, um Platz zu schaffen.");
+  }
   speicher.schreib("entwurf", null); leeren(); zeigeReiter("fahrten");
 };
-function zeigeFahrten() {
-  const alle = speicher.lies("fahrten", []);
-  $("leer").hidden = alle.length > 0; $("summe").hidden = !alle.length;
-  $("summeAnzahl").textContent = alle.length;
-  $("summeKm").textContent = (alle.reduce((m, f) => m + f.meter, 0) / 1000).toFixed(1);
-  $("summeZeit").textContent = (alle.reduce((s, f) => s + f.sek, 0) / 3600).toFixed(1);
-  $("liste").replaceChildren(...alle.map((f, i) => {
-    const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("strong"), p = document.createElement("p"), x = document.createElement("button");
-    b.textContent = new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-    const z = bilanz(f); p.textContent = [f.training || (f.intervall && f.intervall.name + " (nicht beendet)"), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1], z[6] && "Ø Puls " + z[6][1]].filter(Boolean).join(", ");
-    x.textContent = "Löschen";
-    x.onclick = () => {
-      if (x.dataset.sicher) { alle.splice(i, 1); speicher.schreib("fahrten", alle); zeigeFahrten(); }
-      else { x.dataset.sicher = 1; x.textContent = "Wirklich löschen?"; }
-    };
-    d.append(b, p); li.append(d, x); return li;
-  }));
+const EIMER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg>';
+const wann = f => new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const trainingsname = f => f.training || (f.intervall?.name && f.intervall.name + " (nicht beendet)");
+// Datum in Ortszeit als JJJJ-MM-TT, gleich wie der Wert eines Datumsfelds.
+const alsDatum = zeit => { const d = new Date(zeit); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"); };
+function imZeitraum(f) {
+  let von = $("von").value, bis = $("bis").value;
+  if (von && bis && von > bis) [von, bis] = [bis, von];   // vertauscht eingegeben
+  const tag = alsDatum(f.start);
+  return (!von || tag >= von) && (!bis || tag <= bis);
 }
+$("von").oninput = $("bis").oninput = () => zeigeFahrten();
+$("filterWeg").onclick = () => { $("von").value = $("bis").value = ""; zeigeFahrten(); };
+function zeigeFahrten() {
+  const alle = speicher.lies("fahrten", []), gefiltert = !!($("von").value || $("bis").value), sichtbar = alle.filter(imZeitraum);
+  $("leer").hidden = alle.length > 0; $("filter").hidden = !alle.length;
+  for (const id of ["von", "bis"]) $(id).classList.toggle("offen", !$(id).value);
+  $("filterWeg").hidden = !gefiltert; $("summe").hidden = !alle.length;
+  $("summeAnzahl").textContent = sichtbar.length;
+  $("summeKm").textContent = (sichtbar.reduce((m, f) => m + f.meter, 0) / 1000).toFixed(1);
+  $("summeZeit").textContent = (sichtbar.reduce((s, f) => s + f.sek, 0) / 3600).toFixed(1);
+  $("liste").replaceChildren(...sichtbar.map(f => {
+    const li = element("li"), d = element("div"), knoepfe = element("div", "knoepfe"), auf = element("button", "", "Analysieren"), teilen = element("button", "", "Teilen"), x = element("button", "eimer");
+    const z = bilanz(f);
+    d.append(element("strong", "", wann(f)), element("p", "", [trainingsname(f), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1], z[6] && "Ø Puls " + z[6][1]].filter(Boolean).join(", ")));
+    auf.onclick = () => oeffneAnalyse(f);
+    teilen.onclick = () => teileFahrt(f, teilen);
+    x.innerHTML = EIMER; x.setAttribute("aria-label", "Fahrt löschen");
+    x.onclick = () => {                    // zuerst nachfragen; «Abbrechen» liegt dort, wo der Eimer war
+      const ja = element("button", "sicher", "Wirklich löschen?"), nein = element("button", "", "Abbrechen");
+      ja.onclick = () => { alle.splice(alle.indexOf(f), 1); speicher.schreib("fahrten", alle); zeigeFahrten(); };
+      nein.onclick = () => { knoepfe.replaceChildren(auf, teilen, x); x.focus(); };
+      knoepfe.replaceChildren(ja, nein); nein.focus();
+    };
+    knoepfe.append(auf, teilen, x); li.append(d, knoepfe); return li;
+  }));
+  if (alle.length && !sichtbar.length) $("liste").append(element("li", "", "In diesem Zeitraum gibt es keine Fahrten."));
+}
+
+/* ---------- Fahrt als CSV-Datei teilen ---------- */
+// Strichpunkt und die Kennung am Anfang (BOM), damit Excel mit Schweizer Einstellungen Spalten und Umlaute erkennt.
+function alsCSV(f) {
+  const lang = s => [s / 3600, s / 60 % 60, s % 60].map((n, i) => String(Math.floor(n)).padStart(i ? 2 : 1, "0")).join(":");
+  const schnitt = (summe, zeit) => zeit ? Math.round(summe / zeit) : "";
+  const zeilen = [
+    ["Datum", alsDatum(f.start)], ["Beginn", new Date(f.start).toTimeString().slice(0, 5)], ["Training", trainingsname(f) || "Freie Fahrt"],
+    ["Fahrzeit", lang(f.sek)], ["Distanz (km)", (f.meter / 1000).toFixed(2)], ["Energie (kcal)", f.kcal],
+    ["Durchschnitt Watt", schnitt(f.wattSek, f.sek)], ["Höchstwert Watt", f.maxWatt], ["Durchschnitt Umdrehungen/min", schnitt(f.umdrehungen * 60, f.sek)],
+    ["Durchschnitt Puls/min", schnitt(f.pulsSek, f.pulsZeit)], ["Höchstwert Puls/min", f.maxPuls || ""],
+  ];
+  if (f.kurve?.watt) {
+    const [watt, rpm, puls] = ["watt", "rpm", "puls"].map(k => leseKurve(f.kurve[k]));
+    zeilen.push([], ["Fahrzeit", "Watt", "Umdrehungen/min", "Puls/min"], ...watt.map((w, i) => [lang((i + 1) * KURVE_SEK), w ?? "", rpm[i] ?? "", puls[i] ?? ""]));
+  }
+  return "\ufeff" + zeilen.map(z => z.join(";")).join("\r\n") + "\r\n";
+}
+async function teileFahrt(f, knopf) {
+  const name = "Hometrainer " + alsDatum(f.start) + " " + new Date(f.start).toTimeString().slice(0, 5).replace(":", "-") + ".csv", text = alsCSV(f);
+  if (window.eigeneApp) {                  // die eigene App öffnet das Teilen-Menü von iOS, auf dem iPad beim Knopf
+    const { x, y, width: breite, height: hoehe } = knopf.getBoundingClientRect();
+    return window.eigeneApp.sende({ art: "teile", name, text, x, y, breite, hoehe });
+  }
+  const datei = new File([text], name, { type: "text/csv" });
+  if (navigator.canShare?.({ files: [datei] })) {
+    try { return await navigator.share({ files: [datei] }); }
+    catch (fehler) { if (fehler.name === "AbortError") return; }   // selbst abgebrochen; sonst herunterladen
+  }
+  const a = element("a"); a.href = URL.createObjectURL(datei); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+/* ---------- Analyse einer Fahrt ---------- */
+// Alle drei Kennzahlen liegen im ähnlichen Zahlenbereich und teilen sich darum eine Skala. Sie passt sich den sichtbaren an.
+const KENNZAHLEN = [["watt", "Watt", "--kurveWatt"], ["rpm", "Umdr./min", "--kurveRpm"], ["puls", "Puls/min", "--kurvePuls"]];
+const versteckt = new Set(speicher.lies("kurvenAus", []));
+let analyse = null, listenplatz = 0;       // analyse: { f, werte, stelle }
+for (const [k, name, farbe] of KENNZAHLEN) {
+  const b = element("button"), text = element("span", "name");
+  b.id = "kennzahl-" + k; b.style.setProperty("--farbe", "var(" + farbe + ")");
+  text.append(element("i"), name); b.append(element("span", "zahl"), text);
+  b.onclick = () => { if (!versteckt.delete(k)) versteckt.add(k); speicher.schreib("kurvenAus", [...versteckt]); zeichneAnalyse(); };
+  $("kennzahlen").append(b);
+}
+function oeffneAnalyse(f) {
+  const werte = {};
+  for (const [k] of KENNZAHLEN) werte[k] = leseKurve(f.kurve?.[k] || "");
+  analyse = { f, werte, stelle: null };
+  listenplatz = scrollY;
+  $("uebersicht").hidden = true; $("analyse").hidden = false;
+  $("analyseTitel").textContent = [wann(f), trainingsname(f)].filter(Boolean).join(", ");
+  zeigeBilanz($("analyseBilanz"), f);
+  scrollTo(0, 0); $("analyseTitel").focus({ preventScroll: true });
+  zeichneAnalyse();
+}
+function schliesseAnalyse() { analyse = null; $("analyse").hidden = true; $("uebersicht").hidden = false; }
+$("analyseZurueck").onclick = () => { schliesseAnalyse(); zeigeFahrten(); scrollTo(0, listenplatz); };
+
+const RAND = { links: 36, rechts: 8, oben: 8, unten: 24 };
+function zeichneAnalyse() {
+  const breite = $("kurve").clientWidth || $("kurveFeld").clientWidth - 28;
+  if (!analyse || breite <= 0) return;
+  const { f, werte } = analyse, anzahl = werte.watt.length, genug = anzahl > 1;
+  for (const id of ["kurveStelle", "kennzahlen", "kurve"]) $(id).toggleAttribute("hidden", !genug);
+  if (!genug) {
+    $("kurveText").textContent = f.kurve ? "Diese Fahrt ist zu kurz für eine Grafik."
+      : "Von dieser Fahrt gibt es keinen Verlauf, nur die Werte unten. Entweder stammt sie aus einer älteren Version der App oder der Speicher war voll.";
+    return;
+  }
+  // Lange Fahrten zusammenfassen: ein Punkt auf etwa drei Pixel, sonst sieht man nur Zacken.
+  const proPunkt = Math.max(1, Math.ceil(anzahl / (breite / 3))), punkte = {};
+  for (const [k] of KENNZAHLEN) {
+    punkte[k] = [];
+    for (let i = 0; i < anzahl; i += proPunkt) {
+      const teil = werte[k].slice(i, i + proPunkt).filter(x => x !== null);
+      punkte[k].push(teil.length ? teil.reduce((a, b) => a + b, 0) / teil.length : null);
+    }
+  }
+  const hoehe = $("kurve").clientHeight, letzter = punkte.watt.length - 1, ende = anzahl * KURVE_SEK;
+  const zeitBei = i => Math.min(ende, (i + .5) * proPunkt * KURVE_SEK);
+  const x = sek => RAND.links + sek / ende * (breite - RAND.links - RAND.rechts);
+  const da = KENNZAHLEN.filter(([k]) => punkte[k].some(w => w !== null)), sichtbar = da.filter(([k]) => !versteckt.has(k));
+  const zahlen = sichtbar.flatMap(([k]) => punkte[k].filter(w => w !== null));
+  const kleinste = zahlen.length ? Math.min(...zahlen) : 0, groesste = zahlen.length ? Math.max(...zahlen) : 100;
+  const schritt = [5, 10, 20, 25, 50, 100, 200].find(s => (groesste - kleinste) / s <= 5) || 400;
+  const von = Math.floor(kleinste / schritt) * schritt, bis = Math.max(von + schritt, Math.ceil(groesste / schritt) * schritt);
+  const y = w => hoehe - RAND.unten - (w - von) / (bis - von) * (hoehe - RAND.oben - RAND.unten);
+  const teile = [];
+  const neu = (art, werte, text) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", art);
+    for (const n in werte) e.setAttribute(n, werte[n]);
+    if (text !== undefined) e.textContent = text;
+    teile.push(e); return e;
+  };
+  for (let w = von; w <= bis; w += schritt) {
+    neu("line", { class: "gitter", x1: RAND.links, x2: breite - RAND.rechts, y1: y(w), y2: y(w) });
+    neu("text", { x: RAND.links - 8, y: y(w) + 4, "text-anchor": "end" }, w);
+  }
+  const zeitschritt = [15, 30, 60, 120, 300, 600, 900, 1800, 3600].find(s => ende / s <= breite / 75) || 7200;
+  for (let t = 0; t <= ende; t += zeitschritt)
+    neu("text", { x: x(t), y: hoehe - 5, "text-anchor": t === 0 ? "start" : x(t) > breite - 24 ? "end" : "middle" }, alsZeit(t));
+  for (const [k, , farbe] of sichtbar) {
+    let d = "", offen = false;
+    punkte[k].forEach((w, i) => {
+      if (w === null) { offen = false; return; }
+      d += (offen ? "L" : "M") + x(zeitBei(i)).toFixed(1) + " " + y(w).toFixed(1) + (offen ? "" : "h.01"); offen = true;
+    });
+    neu("path", { class: "linie", d }).style.setProperty("--farbe", "var(" + farbe + ")");
+  }
+  if (analyse.stelle > letzter) analyse.stelle = letzter;
+  const stelle = analyse.stelle;
+  if (stelle !== null) {
+    const xs = x(zeitBei(stelle));
+    neu("line", { class: "marke", x1: xs, x2: xs, y1: RAND.oben, y2: hoehe - RAND.unten });
+    for (const [k, , farbe] of sichtbar) if (punkte[k][stelle] !== null)
+      neu("circle", { cx: xs, cy: y(punkte[k][stelle]), r: 5 }).style.setProperty("--farbe", "var(" + farbe + ")");
+  }
+  const svg = $("kurve");
+  svg.setAttribute("viewBox", "0 0 " + breite + " " + hoehe);
+  svg.replaceChildren(...teile);
+  // Die Knöpfe sind zugleich Legende und Anzeige der Werte.
+  const schnitt = { watt: f.wattSek / f.sek, rpm: f.umdrehungen / f.sek * 60, puls: f.pulsZeit ? f.pulsSek / f.pulsZeit : null };
+  const ort = stelle === null ? "Durchschnitt der Fahrt" : "Bei " + alsZeit(zeitBei(stelle));
+  $("kurveStelle").textContent = ort;
+  const gelesen = KENNZAHLEN.map(([k, name]) => {
+    const w = stelle === null ? schnitt[k] : punkte[k][stelle], b = $("kennzahl-" + k), text = w === null ? "–" : String(Math.round(w));
+    b.firstChild.textContent = text; b.disabled = !da.some(d => d[0] === k);
+    b.setAttribute("aria-pressed", !b.disabled && !versteckt.has(k));
+    return text + " " + name;
+  });
+  $("kurveText").textContent = !sichtbar.length ? "Alle Kennzahlen sind ausgeblendet. Tippe oben auf eine, um sie zu zeigen."
+    : "Fahr mit dem Finger über die Grafik, um einzelne Werte zu lesen. Tippe auf eine Kennzahl, um sie auszublenden."
+      + (da.length < 3 ? " Bei dieser Fahrt war kein Pulsmesser verbunden." : "");
+  svg.setAttribute("aria-valuemin", 0); svg.setAttribute("aria-valuemax", letzter); svg.setAttribute("aria-valuenow", stelle ?? 0);
+  svg.setAttribute("aria-valuetext", ort + ": " + gelesen.join(", "));
+  analyse.letzter = letzter;
+  analyse.stelleBei = px => Math.min(letzter, Math.max(0, Math.floor((px - RAND.links) / (breite - RAND.links - RAND.rechts) * ende / KURVE_SEK / proPunkt)));
+}
+function setzeStelle(stelle) { if (analyse && stelle !== analyse.stelle) { analyse.stelle = stelle; zeichneAnalyse(); } }
+$("kurve").onpointerdown = $("kurve").onpointermove = e => setzeStelle(analyse.stelleBei(e.clientX - $("kurve").getBoundingClientRect().left));
+$("kurve").onpointerleave = e => { if (e.pointerType === "mouse") setzeStelle(null); };   // mit dem Finger bleibt die Stelle stehen
+$("kurve").onkeydown = e => {
+  const s = analyse.stelle, neu = { ArrowLeft: (s ?? 1) - 1, ArrowRight: (s ?? -1) + 1, Home: 0, End: analyse.letzter, Escape: null }[e.key];
+  if (neu === undefined) return;
+  e.preventDefault(); setzeStelle(neu === null ? null : Math.min(analyse.letzter, Math.max(0, neu)));
+};
+new ResizeObserver(() => zeichneAnalyse()).observe($("kurveFeld"));
+
 // Wurde die Seite mitten in der Fahrt geschlossen, die Fahrt fortsetzen.
 const entwurf = speicher.lies("entwurf", null);
 if (entwurf?.start) {

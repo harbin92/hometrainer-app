@@ -168,12 +168,29 @@ final class WebseiteController: UIViewController, WKScriptMessageHandlerWithRepl
             UIView.animate(withDuration: 0.2) { self.leiste.alpha = sichtbar ? 1 : 0 }
             return replyHandler(true, nil)
         }
+        if art == "teile", let name = auftrag["name"] as? String, let text = auftrag["text"] as? String {
+            func zahl(_ schluessel: String) -> Double { (auftrag[schluessel] as? NSNumber)?.doubleValue ?? 0 }
+            do {
+                try teile(name, text, bei: CGRect(x: zahl("x"), y: zahl("y"), width: zahl("breite"), height: zahl("hoehe")))
+                return replyHandler(true, nil)
+            } catch { return replyHandler(nil, error.localizedDescription) }
+        }
         bluetooth.erledige(art, auftrag) { ergebnis in
             switch ergebnis {
             case .success(let wert): replyHandler(wert, nil)
             case .failure(let fehler): replyHandler(nil, fehler.localizedDescription)
             }
         }
+    }
+
+    /// Öffnet das Teilen-Menü von iOS mit einer Datei. Auf dem iPad zeigt es auf den Knopf der Seite.
+    private func teile(_ name: String, _ text: String, bei knopf: CGRect) throws {
+        let datei = FileManager.default.temporaryDirectory.appendingPathComponent((name as NSString).lastPathComponent)
+        try Data(text.utf8).write(to: datei, options: .atomic)
+        let menue = UIActivityViewController(activityItems: [datei], applicationActivities: nil)
+        menue.popoverPresentationController?.sourceView = web
+        menue.popoverPresentationController?.sourceRect = knopf
+        present(menue, animated: true)
     }
 
     // MARK: Navigation
