@@ -2,7 +2,8 @@
 name: iOS-App prüfen
 on:
   pull_request:
-    paths: ["ios/**", "index.html", ".github/workflows/ios.yml"]
+    paths: ["ios/**"]
+  workflow_dispatch:   # von Hand starten, zum Beispiel nach grösseren Änderungen an index.html
 permissions:
   contents: read
 jobs:
