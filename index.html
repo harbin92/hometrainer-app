@@ -55,7 +55,7 @@ body {
            var(--leiste) max(20px, env(safe-area-inset-left));
   -webkit-tap-highlight-color: transparent;
 }
-.zahl, #stufe, #phase, #restzeit, h2, dd, .regler > button {
+.zahl, #stufe, #phase, #restzeit, h2, dd {
   font-family: Doto, ui-monospace, monospace; font-weight: 900;
 }
 button {
@@ -87,6 +87,8 @@ h3 { font-size: .95rem; font-weight: 400; color: var(--leise); margin: 26px 0 10
 .leistung .zahl { line-height: .8; }
 #watt { font-size: var(--watt); }
 #puls { font-size: calc(var(--watt) * .55); }
+#pulsEinheit { display: inline-block; }
+#herz { display: block; width: calc(var(--watt) * .27); margin: 0 auto calc(var(--watt) * .05); overflow: visible; fill: none; stroke: var(--akzent); stroke-width: .86; stroke-linecap: round; }
 .spitze { display: flex; justify-content: space-between; align-items: flex-end; align-items: last baseline; gap: 12px; }
 .spitze p { white-space: nowrap; }
 /* Punktraster: jede Säule besteht aus runden Punkten. */
@@ -100,16 +102,22 @@ h3 { font-size: .95rem; font-weight: 400; color: var(--leise); margin: 26px 0 10
 #verlaufFeld { flex: 1; min-height: 30px; margin-top: var(--luft); position: relative; }
 #verlauf { position: absolute; bottom: 0; }
 .skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 6px; }
-.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--luft) 12px; }
-.werte > div { grid-column: span 2; min-width: 0; }
-.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: var(--rund); padding: calc(1.9 * var(--h)) 18px; }
+.werte { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luft) 12px; text-align: center; }
+.werte > .gross { min-width: 0; background: var(--flaeche); border-radius: var(--rund); padding: calc(1.9 * var(--h)) 8px; }
+/* Fahrzeit, km und kcal: ein Band so breit wie die Karten, die drei Felder trennt eine Punktlinie. */
+.summen { grid-column: span 2; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--flaeche); border-radius: var(--rund); padding: calc(1.2 * var(--h)) 0; }
+.summen > div { min-width: 0; }
+#zeit.lang { font-size: .8em; }           /* ab einer Stunde, damit Abstand zur Punktlinie bleibt */
+.summen > div + div { background: radial-gradient(circle, var(--linie) 1.5px, transparent 2px) left center / 4px 7px repeat-y; }
 .werte .name { white-space: nowrap; }
 .werte .zahl { font-size: min(1.55rem, 4 * var(--h)); line-height: 1.1; }
 .werte .gross .zahl { font-size: min(3.3rem, 7.4 * var(--h)); line-height: 1; }
 
 .widerstand { --knopf: clamp(44px, 9.5 * var(--h), 5rem); background: var(--flaeche); border-radius: var(--rund); padding: min(1.1rem, 1.7 * var(--h)) 14px; }
 .regler { display: grid; grid-template-columns: var(--knopf) 1fr var(--knopf); align-items: center; text-align: center; }
-.regler > button { width: var(--knopf); height: var(--knopf); min-height: 0; font-size: calc(var(--knopf) / 2); padding: 0; background: var(--grund); }
+.regler > button { width: var(--knopf); height: var(--knopf); min-height: 0; padding: 0; display: grid; place-items: center; background: var(--grund); }
+/* Aus Punkten gezeichnet statt geschrieben: Schriftzeichen sitzen nie genau in der Mitte. */
+.regler svg { width: calc(var(--knopf) * .34); fill: none; stroke: var(--text); stroke-width: .84; stroke-linecap: round; }
 #stufe { font-size: min(3.4rem, 6.6 * var(--h)); line-height: 1; }
 #keil { display: flex; }
 #keil button { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border-radius: 8px; display: grid; place-items: center; }
@@ -260,7 +268,7 @@ dialog button { background: var(--grund); }
 @media (orientation: portrait) and (max-height: 820px) {
   .mitIntervall #status { display: none; }
   .mitIntervall .leistung { --watt: min(20vw, 11 * var(--h)); }
-  .mitIntervall .werte > .gross { padding-block: 1.1vh; }
+  .mitIntervall .werte > .gross { padding-block: .9vh; } .mitIntervall .summen { padding-block: .4vh; }
 }
 /* Querformat: links die Leistung, rechts Werte und Bedienung. */
 @media (orientation: landscape) and (min-width: 560px) {
@@ -283,7 +291,8 @@ dialog button { background: var(--grund); }
   #danach { font-size: .9rem; }
   #kurveFeld { margin-top: 10px; padding-block: 10px; } #kurveStelle { margin-bottom: 6px; } #kurve { height: max(130px, 45 * var(--h)); margin-top: 8px; }
   #kennzahlen button { display: flex; align-items: center; gap: 10px; padding-block: 4px; } #kennzahlen .zahl { font-size: 1.4rem; }
-  .werte { row-gap: 5px; } #keil button { min-height: 34px; } .widerstand { padding-block: 5px 2px; }
+  .leistung { --watt: min(12.4vw, 34 * var(--h)); } .mitIntervall .leistung { --watt: min(12.4vw, 25 * var(--h)); }
+  .werte { row-gap: 5px; } .summen { padding-block: 2px; } #keil button { min-height: 34px; } .widerstand { padding-block: 5px 2px; }
   dialog { width: min(47rem, calc(100% - 24px)); border-radius: 24px; padding: 16px 20px 14px; }
   dialog dl { grid-template-columns: 1fr auto 1fr auto; gap: 8px 28px; margin: 12px 0; }
 }
@@ -304,7 +313,7 @@ dialog button { background: var(--grund); }
     <p id="status" role="status">Nicht verbunden</p>
     <div class="spitze">
       <div><p class="name">Leistung</p><p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p></div>
-      <div><p class="name">Puls</p><p><span class="zahl" id="puls">&lt;3</span> <span class="einheit" id="pulsEinheit" hidden>/min</span></p></div>
+      <div><p class="name">Puls</p><p><span class="zahl" id="puls">&lt;3</span> <span class="einheit" id="pulsEinheit" hidden><svg id="herz" viewBox="0 0 7 6" aria-hidden="true"><path d="M1.5.5h.01M2.5.5h.01M4.5.5h.01M5.5.5h.01M.5 1.5h.01M1.5 1.5h.01M2.5 1.5h.01M3.5 1.5h.01M4.5 1.5h.01M5.5 1.5h.01M6.5 1.5h.01M.5 2.5h.01M1.5 2.5h.01M2.5 2.5h.01M3.5 2.5h.01M4.5 2.5h.01M5.5 2.5h.01M6.5 2.5h.01M1.5 3.5h.01M2.5 3.5h.01M3.5 3.5h.01M4.5 3.5h.01M5.5 3.5h.01M2.5 4.5h.01M3.5 4.5h.01M4.5 4.5h.01M3.5 5.5h.01"/></svg>/min</span></p></div>
     </div>
     <div id="verlaufFeld"><svg class="punkte" id="verlauf" role="img" aria-label="Leistung der letzten fünf Minuten"></svg></div>
     <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
@@ -320,15 +329,17 @@ dialog button { background: var(--grund); }
   <section class="werte">
     <div class="gross"><p class="zahl" id="rpm">0</p><p class="name">Umdrehungen/min</p></div>
     <div class="gross"><p class="zahl" id="kmh">0.0</p><p class="name">km/h</p></div>
-    <div><p class="zahl" id="zeit">0:00</p><p class="name">Fahrzeit</p></div>
-    <div><p class="zahl" id="km">0.00</p><p class="name">km</p></div>
-    <div><p class="zahl" id="kcal">0</p><p class="name">kcal</p></div>
+    <div class="summen">
+      <div><p class="zahl"><span id="zeit">0:00</span></p><p class="name">Fahrzeit</p></div>
+      <div><p class="zahl" id="km">0.00</p><p class="name">km</p></div>
+      <div><p class="zahl" id="kcal">0</p><p class="name">kcal</p></div>
+    </div>
   </section>
   <section class="widerstand">
     <div class="regler">
-      <button id="minus" aria-label="Widerstand verringern">−</button>
+      <button id="minus" aria-label="Widerstand verringern"><svg viewBox="0 0 5 5" aria-hidden="true"><path d="M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0"/></svg></button>
       <div><p id="stufe">–</p><p class="name">Widerstand</p></div>
-      <button id="plus" aria-label="Widerstand erhöhen">+</button>
+      <button id="plus" aria-label="Widerstand erhöhen"><svg viewBox="0 0 5 5" aria-hidden="true"><path d="M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M2.5 0.5h0M2.5 1.5h0M2.5 3.5h0M2.5 4.5h0"/></svg></button>
     </div>
     <div id="keil" role="group" aria-label="Widerstandsstufe wählen"></div>
   </section>
@@ -662,7 +673,7 @@ const alsZeit = s => {
   return h ? h + ":" + String(m).padStart(2, "0") + ":" + r : m + ":" + r;
 };
 function zeigeSummen() {
-  $("zeit").textContent = alsZeit(fahrt.sek);
+  $("zeit").textContent = alsZeit(fahrt.sek); $("zeit").classList.toggle("lang", fahrt.sek >= 3600);
   $("km").textContent = (fahrt.meter / 1000).toFixed(2);
   $("kcal").textContent = fahrt.kcal;
 }
@@ -715,8 +726,23 @@ function jetztPuls() {
   if (pulsmesser?.bereit) return nun - pulsPaket < 5000 ? pulsWert : 0;
   return quelle && nun - letztesPaket < 3000 ? veloPuls : 0;
 }
+// Das Herz schlägt im gemessenen Takt. Mit «Bewegung reduzieren» wird es nur heller und dunkler.
+const herzschlag = $("herz").animate(matchMedia("(prefers-reduced-motion: reduce)").matches
+  ? [{ opacity: 1 }, { opacity: .45, offset: .5 }, { opacity: 1 }]
+  : [{ transform: "scale(1)" }, { transform: "scale(1.28)", offset: .14 }, { transform: "scale(.96)", offset: .34 }, { transform: "scale(1)", offset: .5 }, { transform: "scale(1)" }],
+  { duration: 60000, iterations: Infinity });          // eine Minute je Schlag, das Tempo ist also der Puls
+herzschlag.pause();
+let herzTakt = 0;
+function zeigeHerz(puls) {
+  if (puls === herzTakt) return;
+  if (!puls) herzschlag.pause();
+  else if (herzTakt) herzschlag.updatePlaybackRate(puls);   // Takt ändern, ohne dass das Herz springt
+  else { herzschlag.playbackRate = puls; herzschlag.play(); }
+  herzTakt = puls;
+}
 function zeigePuls() {
   const puls = jetztPuls();
+  zeigeHerz(puls);
   $("puls").textContent = puls || "<3";    // kein Puls erkennbar
   $("pulsEinheit").hidden = !puls;
 }
