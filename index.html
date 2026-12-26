@@ -26,14 +26,14 @@ faerbe(); geraetHell.addEventListener("change", faerbe);
 :root {
   color-scheme: dark;
   --grund: #000; --flaeche: #1a1a1c; --linie: #3a3a3e;
-  --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --fehler: #ff7a7a;
+  --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --rotFlaeche: #d71921; --fehler: #ff7a7a;
   --glas: rgb(44 44 48 / .55); --linse: rgb(255 255 255 / .14); --kante: rgb(255 255 255 / .28); --schatten: rgb(0 0 0 / .5);
   --kurveWatt: #3987e5; --kurveRpm: #c98500; --kurvePuls: #d55181;   /* auch bei Farbenblindheit unterscheidbar */
 }
 :root[data-farbe=hell] {
   color-scheme: light;
   --grund: #f1f1f3; --flaeche: #fff; --linie: #cfcfd4;
-  --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --fehler: #b3121a;
+  --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --rotFlaeche: #d71921; --fehler: #b3121a;
   --glas: rgb(255 255 255 / .55); --linse: rgb(0 0 0 / .08); --kante: rgb(255 255 255 / .95); --schatten: rgb(0 0 0 / .16);
   --kurveWatt: #2a78d6; --kurveRpm: #b87a00; --kurvePuls: #d6397a;
 }
@@ -167,7 +167,10 @@ legend { color: var(--leise); padding: 0 0 10px; }
 #fahrten li strong { font-weight: 600; }
 #fahrten li p { color: var(--leise); margin-top: 4px; line-height: 1.45; }
 .knoepfe { display: flex; gap: 10px; flex: 1 1 auto; }
-.knoepfe button { background: var(--grund); flex: 1; padding: 0 16px; white-space: nowrap; }
+.knoepfe button { background: var(--grund); flex: 1; padding: 0 14px; white-space: nowrap; }
+.knoepfe .eimer { flex: none; width: 48px; padding: 0; display: grid; place-items: center; color: var(--akzent); }
+.eimer svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.knoepfe .sicher { background: var(--rotFlaeche); color: #fff; }
 #filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 18px; }
 #filter label { position: relative; flex: 1 1 8.5rem; min-width: 0; color: var(--leise); font-size: .95rem; }
 #filter input { appearance: none; -webkit-appearance: none; display: block; width: 100%; min-width: 0; height: 48px; margin-top: 6px; padding: 0 18px; font: inherit; font-size: 1rem; text-align: left; color: var(--text); background: var(--flaeche); border: 0; border-radius: 99px; }
@@ -287,7 +290,8 @@ dialog button { background: var(--grund); }
 @media (max-width: 360px), (orientation: landscape) and (max-height: 480px) and (max-width: 799px) {
   .werte > .gross { padding-inline: 12px; } .werte .gross .name { font-size: .76rem; }
 }
-@media (max-width: 360px) { #kennzahlen { gap: 6px; } #kennzahlen button { padding-left: 8px; } #kennzahlen .name { font-size: .7rem; gap: 3px; } .programm > label, .anpassen { padding-inline: 12px; } .feld { gap: 2px; } .feld > span:first-child { font-size: .88rem; } .feld output { width: 2.9rem; } }
+@media (max-width: 360px) { #fahrten li { padding: 16px; } .knoepfe { gap: 6px; } .knoepfe button { padding: 0 8px; font-size: .9rem; }
+  #kennzahlen { gap: 6px; } #kennzahlen button { padding-left: 8px; } #kennzahlen .name { font-size: .7rem; gap: 3px; } .programm > label, .anpassen { padding-inline: 12px; } .feld { gap: 2px; } .feld > span:first-child { font-size: .88rem; } .feld output { width: 2.9rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { #leiste { background: var(--flaeche); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>
@@ -1158,6 +1162,7 @@ $("speichern").onclick = () => {
   }
   speicher.schreib("entwurf", null); leeren(); zeigeReiter("fahrten");
 };
+const EIMER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg>';
 const wann = f => new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const trainingsname = f => f.training || (f.intervall?.name && f.intervall.name + " (nicht beendet)");
 // Datum in Ortszeit als JJJJ-MM-TT, gleich wie der Wert eines Datumsfelds.
@@ -1179,17 +1184,53 @@ function zeigeFahrten() {
   $("summeKm").textContent = (sichtbar.reduce((m, f) => m + f.meter, 0) / 1000).toFixed(1);
   $("summeZeit").textContent = (sichtbar.reduce((s, f) => s + f.sek, 0) / 3600).toFixed(1);
   $("liste").replaceChildren(...sichtbar.map(f => {
-    const li = element("li"), d = element("div"), knoepfe = element("div", "knoepfe"), auf = element("button", "", "Analysieren"), x = element("button", "", "Löschen");
+    const li = element("li"), d = element("div"), knoepfe = element("div", "knoepfe"), auf = element("button", "", "Analysieren"), teilen = element("button", "", "Teilen"), x = element("button", "eimer");
     const z = bilanz(f);
     d.append(element("strong", "", wann(f)), element("p", "", [trainingsname(f), z[0][1], z[1][1], "Ø " + z[2][1], z[5][1], z[6] && "Ø Puls " + z[6][1]].filter(Boolean).join(", ")));
     auf.onclick = () => oeffneAnalyse(f);
-    x.onclick = () => {
-      if (x.dataset.sicher) { alle.splice(alle.indexOf(f), 1); speicher.schreib("fahrten", alle); zeigeFahrten(); }
-      else { x.dataset.sicher = 1; x.textContent = "Wirklich löschen?"; }
+    teilen.onclick = () => teileFahrt(f, teilen);
+    x.innerHTML = EIMER; x.setAttribute("aria-label", "Fahrt löschen");
+    x.onclick = () => {                    // zuerst nachfragen; «Abbrechen» liegt dort, wo der Eimer war
+      const ja = element("button", "sicher", "Wirklich löschen?"), nein = element("button", "", "Abbrechen");
+      ja.onclick = () => { alle.splice(alle.indexOf(f), 1); speicher.schreib("fahrten", alle); zeigeFahrten(); };
+      nein.onclick = () => { knoepfe.replaceChildren(auf, teilen, x); x.focus(); };
+      knoepfe.replaceChildren(ja, nein); nein.focus();
     };
-    knoepfe.append(auf, x); li.append(d, knoepfe); return li;
+    knoepfe.append(auf, teilen, x); li.append(d, knoepfe); return li;
   }));
   if (alle.length && !sichtbar.length) $("liste").append(element("li", "", "In diesem Zeitraum gibt es keine Fahrten."));
+}
+
+/* ---------- Fahrt als CSV-Datei teilen ---------- */
+// Strichpunkt und die Kennung am Anfang (BOM), damit Excel mit Schweizer Einstellungen Spalten und Umlaute erkennt.
+function alsCSV(f) {
+  const lang = s => [s / 3600, s / 60 % 60, s % 60].map((n, i) => String(Math.floor(n)).padStart(i ? 2 : 1, "0")).join(":");
+  const schnitt = (summe, zeit) => zeit ? Math.round(summe / zeit) : "";
+  const zeilen = [
+    ["Datum", alsDatum(f.start)], ["Beginn", new Date(f.start).toTimeString().slice(0, 5)], ["Training", trainingsname(f) || "Freie Fahrt"],
+    ["Fahrzeit", lang(f.sek)], ["Distanz (km)", (f.meter / 1000).toFixed(2)], ["Energie (kcal)", f.kcal],
+    ["Durchschnitt Watt", schnitt(f.wattSek, f.sek)], ["Höchstwert Watt", f.maxWatt], ["Durchschnitt Umdrehungen/min", schnitt(f.umdrehungen * 60, f.sek)],
+    ["Durchschnitt Puls/min", schnitt(f.pulsSek, f.pulsZeit)], ["Höchstwert Puls/min", f.maxPuls || ""],
+  ];
+  if (f.kurve?.watt) {
+    const [watt, rpm, puls] = ["watt", "rpm", "puls"].map(k => leseKurve(f.kurve[k]));
+    zeilen.push([], ["Fahrzeit", "Watt", "Umdrehungen/min", "Puls/min"], ...watt.map((w, i) => [lang((i + 1) * KURVE_SEK), w ?? "", rpm[i] ?? "", puls[i] ?? ""]));
+  }
+  return "\ufeff" + zeilen.map(z => z.join(";")).join("\r\n") + "\r\n";
+}
+async function teileFahrt(f, knopf) {
+  const name = "Hometrainer " + alsDatum(f.start) + " " + new Date(f.start).toTimeString().slice(0, 5).replace(":", "-") + ".csv", text = alsCSV(f);
+  if (window.eigeneApp) {                  // die eigene App öffnet das Teilen-Menü von iOS, auf dem iPad beim Knopf
+    const { x, y, width: breite, height: hoehe } = knopf.getBoundingClientRect();
+    return window.eigeneApp.sende({ art: "teile", name, text, x, y, breite, hoehe });
+  }
+  const datei = new File([text], name, { type: "text/csv" });
+  if (navigator.canShare?.({ files: [datei] })) {
+    try { return await navigator.share({ files: [datei] }); }
+    catch (fehler) { if (fehler.name === "AbortError") return; }   // selbst abgebrochen; sonst herunterladen
+  }
+  const a = element("a"); a.href = URL.createObjectURL(datei); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
 /* ---------- Analyse einer Fahrt ---------- */
