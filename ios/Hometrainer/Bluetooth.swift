@@ -13,6 +13,7 @@ final class Bluetooth: NSObject {
 
     weak var fenster: UIViewController?
     var anSeite: ((String, [String]) -> Void)?
+    let insel = Insel()
 
     private var zentrale: CBCentralManager?
     private var wartetAufBluetooth: [(Error?) -> Void] = []
@@ -152,6 +153,7 @@ final class Bluetooth: NSObject {
             beende(schluessel, fehler ?? Meldung("Die Verbindung wurde getrennt."))
         }
         bildschirmAnlassen()
+        insel.getrennt(id)
         anSeite?("getrennt", [id])
     }
 
@@ -214,7 +216,9 @@ extension Bluetooth: CBPeripheralDelegate {
 
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
         guard error == nil, let wert = characteristic.value else { return }
-        anSeite?("wert", [peripheral.identifier.uuidString, characteristic.uuid.uuidString.lowercased(), wert.base64EncodedString()])
+        let id = peripheral.identifier.uuidString, merkmal = characteristic.uuid.uuidString.lowercased()
+        insel.paket(id, merkmal, wert)
+        anSeite?("wert", [id, merkmal, wert.base64EncodedString()])
     }
 }
 

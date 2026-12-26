@@ -54,12 +54,23 @@
 
   // Wird von Bluetooth.swift aufgerufen.
   window.eigeneApp = {
+    // Nachricht der Seite an die App, zum Beispiel ein Wechsel des Reiters.
+    sende(nachricht) { sende(nachricht).catch(() => {}); },
     wert(id, merkmal, daten) {
       const m = merkmale.get(id + "|" + merkmal);
       if (!m) return;
       m.value = new DataView(ausBase64(daten).buffer);
       m.dispatchEvent(new Event("characteristicvaluechanged"));
     },
+    // Meldungen von Bluetooth, jede mit ihrer Uhrzeit: [Zeit, Funktion, ...Werte]. Nach einer Pause im Hintergrund sind es viele.
+    stapel(meldungen) {
+      for (const [zeit, funktion, ...werte] of meldungen) {
+        this.zeit = zeit;
+        try { this[funktion](...werte); } catch (f) { console.error(f); }
+      }
+      this.zeit = null;
+    },
+    zeit: null,
     getrennt(id) { geraete.get(id)?.dispatchEvent(new Event("gattserverdisconnected")); },
   };
 
