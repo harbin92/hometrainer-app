@@ -31,6 +31,13 @@ jobs:
           }
           foto "iPhone 17 Pro (" iphone dark
           foto "iPad Pro 11" ipad light
+      # Claude kann die Bilddateien nicht herunterladen, das Protokoll aber lesen.
+      - name: Bilder klein ins Protokoll schreiben
+        run: |
+          for b in iphone ipad; do
+            sips -Z 1300 -s format jpeg -s formatOptions 60 "bilder/$b.png" --out "$RUNNER_TEMP/$b.jpg" > /dev/null
+            base64 -i "$RUNNER_TEMP/$b.jpg" | fold -w 4000 | sed "s/^/BILD $b /"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bilder
