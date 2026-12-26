@@ -52,7 +52,11 @@ final class Insel {
 
     private func zeige(sofort: Bool) {
         guard let velo else { return }
-        let werte = Fahrtanzeige.ContentState(watt: velo.watt, puls: puls), nun = Date()
+        // iOS erlaubt hier keine endlose Animation. Darum bewegt sich das Herz mit jeder Meldung einmal.
+        let schlag = gesendet?.werte.schlag ?? false, nun = Date()
+        var werte = Fahrtanzeige.ContentState(watt: velo.watt, puls: puls, schlag: schlag)
+        let gleich = werte == gesendet?.werte
+        werte.schlag.toggle()
         // Bleiben Pakete aus, gelten die Werte nach 15 Sekunden als veraltet.
         let inhalt = ActivityContent(state: werte, staleDate: nun.addingTimeInterval(15))
         let zustand = UIApplication.shared.applicationState
@@ -62,7 +66,7 @@ final class Insel {
             guard sofort || zustand != .active else { return }
             if !sofort, let gesendet {
                 let alter = nun.timeIntervalSince(gesendet.zeit)
-                guard alter >= (werte == gesendet.werte ? 5 : 1) else { return }
+                guard alter >= (gleich && werte.puls == nil ? 5 : 1) else { return }
             }
             gesendet = (werte, nun)
             Task { await aktivitaet.update(inhalt) }
