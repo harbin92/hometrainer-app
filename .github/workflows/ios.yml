@@ -27,6 +27,11 @@ jobs:
             xcrun simctl launch "$id" io.github.harbin92.hometrainer -demo
             sleep 25
             xcrun simctl io "$id" screenshot "bilder/$2.png"
+            for r in intervalle einstellungen; do
+              xcrun simctl launch --terminate-running-process "$id" io.github.harbin92.hometrainer -demo -reiter $r
+              sleep 8
+              xcrun simctl io "$id" screenshot "bilder/$2-$r.png"
+            done
             xcrun simctl shutdown "$id"
           }
           foto "iPhone 17 Pro (" iphone dark
@@ -34,8 +39,8 @@ jobs:
       # Claude kann die Bilddateien nicht herunterladen, das Protokoll aber lesen.
       - name: Bilder klein ins Protokoll schreiben
         run: |
-          for b in iphone ipad; do
-            sips -Z 1300 -s format jpeg -s formatOptions 60 "bilder/$b.png" --out "$RUNNER_TEMP/$b.jpg" > /dev/null
+          for b in $(ls bilder | sed "s/.png//"); do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "bilder/$b.png" --out "$RUNNER_TEMP/$b.jpg" > /dev/null
             base64 -i "$RUNNER_TEMP/$b.jpg" | fold -w 4000 | sed "s/^/BILD $b /"
           done
       - uses: actions/upload-artifact@v4

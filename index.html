@@ -4,35 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="theme-color" content="#f1f1f3" media="(prefers-color-scheme: light)">
 <title>Hometrainer</title>
+<script>
+// Darstellung: «auto» folgt dem Gerät. Steht hier oben, damit beim Laden nichts aufblitzt.
+const geraetHell = matchMedia("(prefers-color-scheme: light)");
+function faerbe() {
+  let wahl = "auto";
+  try { wahl = JSON.parse(localStorage.getItem("farbe")) || wahl; } catch { /* kein Speicher */ }
+  const hell = wahl === "hell" || (wahl === "auto" && geraetHell.matches);
+  document.documentElement.dataset.farbe = hell ? "hell" : "dunkel";
+  document.querySelector("[name=theme-color]").content = hell ? "#f1f1f3" : "#000000";
+}
+faerbe(); geraetHell.addEventListener("change", faerbe);
+</script>
 <style>
 /* Schrift Doto, Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto),
    SIL Open Font License 1.1, siehe LIZENZ-DOTO.txt.
    Eingebettet, damit die App ohne Internet läuft. Angepasst: nur ein Schnitt, Punkt und Doppelpunkt vereinfacht. */
 @font-face { font-family: Doto; font-weight: 900; src: url(data:font/woff2;base64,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) format("woff2"); }
-/* Alle Farben stehen nur hier: zuerst dunkel, darunter hell. */
+/* Alle Farben stehen nur hier: zuerst dunkel, darunter hell. Welche gelten, bestimmt data-farbe (siehe «Darstellung»). */
 :root {
   color-scheme: dark;
   --grund: #000; --flaeche: #1a1a1c; --linie: #3a3a3e;
   --text: #fff; --leise: #a0a0a6; --akzent: #f0343c; --fehler: #ff7a7a;
+  --glas: rgb(44 44 48 / .55); --linse: rgb(255 255 255 / .14); --kante: rgb(255 255 255 / .28); --schatten: rgb(0 0 0 / .5);
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --grund: #f1f1f3; --flaeche: #fff; --linie: #cfcfd4;
-    --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --fehler: #b3121a;
-  }
+:root[data-farbe=hell] {
+  color-scheme: light;
+  --grund: #f1f1f3; --flaeche: #fff; --linie: #cfcfd4;
+  --text: #0b0b0c; --leise: #5e5e64; --akzent: #d71921; --fehler: #b3121a;
+  --glas: rgb(255 255 255 / .55); --linse: rgb(0 0 0 / .08); --kante: rgb(255 255 255 / .95); --schatten: rgb(0 0 0 / .16);
+}
+/* --leiste: Platz, den die Tab Bar unten samt Abstand braucht. In der eigenen App meldet ihn iOS.
+   --h: ein Hundertstel der Höhe darüber. Alle Grössen im Training hängen davon ab, darum passt es ohne Scrollen. */
+:root {
+  --leisteHoehe: 60px; --leisteUnten: max(10px, env(safe-area-inset-bottom) - 12px);
+  --leiste: calc(var(--leisteHoehe) + var(--leisteUnten) + 12px);
+  --h: calc((100dvh - var(--leiste)) / 100);
+  --rund: 28px; --luft: min(1.1rem, 1.9 * var(--h));
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { background: var(--grund); -webkit-text-size-adjust: 100%; }
 body {
   color: var(--text); font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  min-height: 100dvh; max-width: 1100px; margin: auto;
-  display: flex; flex-direction: column; gap: 18px;
-  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
-           max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  min-height: 100dvh; max-width: 1500px; margin: auto; display: flex; flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+           var(--leiste) max(20px, env(safe-area-inset-left));
   -webkit-tap-highlight-color: transparent;
 }
 .zahl, #stufe, #phase, #restzeit, h2, dd, .regler > button {
@@ -40,30 +58,37 @@ body {
 }
 button {
   font: inherit; font-weight: 500; color: var(--text); background: var(--flaeche);
-  border: 0; border-radius: 99px; min-height: 50px; padding: 0 22px; cursor: pointer; touch-action: manipulation;
+  border: 0; border-radius: 99px; min-height: 48px; padding: 0 22px; cursor: pointer; touch-action: manipulation;
 }
 button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 button:disabled { opacity: .4; cursor: default; }
 .haupt, dialog .haupt { background: var(--text); color: var(--grund); }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 12px; }
-#status { flex: 1; color: var(--leise); font-size: .95rem; line-height: 1.3; }
-#meldung { color: var(--fehler); line-height: 1.45; }
-.knoepfe { display: flex; gap: 10px; flex-wrap: wrap; order: 1; width: 100%; }
-
-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: space-between; }
 .name { color: var(--leise); font-size: .95rem; }
+h2 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.15; }
+h3 { font-size: .95rem; font-weight: 400; color: var(--leise); margin: 26px 0 10px; }
+
+/* Meldung: liegt über der Seite, damit sie im Training nichts verschiebt. */
+#meldung {
+  position: fixed; z-index: 5; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: auto;
+  width: min(34rem, calc(100% - 24px)); display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 20px;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--rund); box-shadow: 0 10px 30px var(--schatten);
+}
+#meldungText { flex: 1; color: var(--fehler); line-height: 1.45; padding: 10px 0; }
+#meldungZu { flex: none; min-height: 44px; padding: 0 16px; background: var(--grund); }
+
+/* ---------- Training ---------- */
+#training { flex: 1; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); grid-auto-rows: auto; gap: var(--luft); }
+#status { color: var(--leise); font-size: .95rem; line-height: 1.3; margin-bottom: calc(var(--luft) * .8); }
 /* --watt ist die Schriftgrösse der Leistung, der Puls daneben richtet sich danach. */
-.leistung { --watt: clamp(7rem, min(38vw, 18vh), 14rem); }
-.leistung .zahl { font-size: var(--watt); line-height: .8; }
+.leistung { --watt: min(34vw, 18 * var(--h)); display: flex; flex-direction: column; min-width: 0; }
 .leistung .einheit { font-size: 1.5rem; color: var(--leise); }
-.spitze { display: flex; justify-content: space-between; align-items: flex-end; align-items: last baseline; gap: 12px; position: relative; }
-.spitze p { white-space: nowrap; }
-.leistung #watt { font-size: calc(var(--watt) * .85); }
-.mitPuls .leistung #watt { font-size: calc(var(--watt) * .7); }
-.leistung #puls { font-size: calc(var(--watt) * .45); }
+.leistung .zahl { line-height: .8; }
+#watt { font-size: var(--watt); }
+#puls { font-size: calc(var(--watt) * .55); }
+.mitPuls .leistung { --watt: min(24vw, 18 * var(--h)); }
 .mitPuls .leistung .einheit { font-size: 1.1rem; }
-@media (orientation: portrait) and (max-width: 699px) { .mitPuls .leistung { --watt: min(27vw, 18vh); } }
-#pulsKnopf { position: absolute; right: 0; top: -12px; min-height: 44px; padding: 0 16px; font-size: .95rem; }
+.spitze { display: flex; justify-content: space-between; align-items: flex-end; align-items: last baseline; gap: 12px; }
+.spitze p { white-space: nowrap; }
 /* Punktraster: jede Säule besteht aus runden Punkten. */
 .punkte { display: block; width: 100%; height: auto; }
 .punkte path { fill: none; stroke: var(--text); stroke-width: .66; stroke-linecap: round; }
@@ -71,146 +96,165 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
 .punkte .erholung, .punkte .einfahren, .punkte .ausfahren { stroke: var(--leise); }
 .punkte .vorbei { stroke: var(--linie); }
 .punkte .jetzt { stroke: var(--akzent); }
-#verlauf { margin-top: 18px; }
-.skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 8px; }
-.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px 12px; }
-.werte > div { grid-column: span 2; }
-.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: 28px; padding: 20px 18px; }
+/* Der Verlauf füllt die übrige Höhe, die Zahl der Punktreihen passt sich an. */
+#verlaufFeld { flex: 1; min-height: 30px; margin-top: var(--luft); position: relative; }
+#verlauf { position: absolute; bottom: 0; }
+.skala { display: flex; justify-content: space-between; color: var(--leise); font-size: .85rem; padding-top: 6px; }
+.werte { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--luft) 12px; }
+.werte > div { grid-column: span 2; min-width: 0; }
+.werte > .gross { grid-column: span 3; background: var(--flaeche); border-radius: var(--rund); padding: calc(1.9 * var(--h)) 18px; }
 .werte .name { white-space: nowrap; }
-.werte .zahl { font-size: 1.65rem; line-height: 1.15; }
-.werte .gross .zahl { font-size: 3.3rem; line-height: 1; }
+.werte .zahl { font-size: min(1.55rem, 4 * var(--h)); line-height: 1.1; }
+.werte .gross .zahl { font-size: min(3.3rem, 7.4 * var(--h)); line-height: 1; }
 
-.widerstand { background: var(--flaeche); border-radius: 28px; padding: 16px; }
-.regler { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; text-align: center; }
-.regler > button { width: 64px; height: 64px; font-size: 2rem; padding: 0; background: var(--grund); }
-#stufe { font-size: 3rem; line-height: 1; }
-#keil { display: flex; margin-top: 8px; }
+.widerstand { --knopf: clamp(44px, 9.5 * var(--h), 5rem); background: var(--flaeche); border-radius: var(--rund); padding: min(1.1rem, 1.7 * var(--h)) 14px; }
+.regler { display: grid; grid-template-columns: var(--knopf) 1fr var(--knopf); align-items: center; text-align: center; }
+.regler > button { width: var(--knopf); height: var(--knopf); min-height: 0; font-size: calc(var(--knopf) / 2); padding: 0; background: var(--grund); }
+#stufe { font-size: min(3.4rem, 6.6 * var(--h)); line-height: 1; }
+#keil { display: flex; }
 #keil button { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border-radius: 8px; display: grid; place-items: center; }
-#keil i { display: block; width: 62%; max-width: 18px; aspect-ratio: 1; background: var(--linie); border-radius: 50%; transition: background .15s; }
+#keil i { display: block; width: 62%; max-width: 1.4rem; aspect-ratio: 1; background: var(--linie); border-radius: 50%; transition: background .15s; }
 #keil .an i { background: var(--text); }
 #keil [aria-pressed=true] i { background: var(--akzent); }
 #keil .ziel i { background: none; box-shadow: inset 0 0 0 3px var(--akzent); }
-.aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.aktionen button { padding: 0 8px; }
+.aktionen { display: flex; gap: 12px; }
+.aktionen button { flex: 1; padding: 0 8px; }
 
-#intervall { margin-top: 24px; }
+#intervall { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-top: var(--luft); }
 #intervall .kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-#phase { font-size: clamp(1.5rem, 8vw, 1.9rem); line-height: 1.2; }
-#restzeit { font-size: clamp(2.6rem, 13.5vw, 3.3rem); line-height: .9; }
-#ablauf { margin-top: 14px; }
-#danach { color: var(--leise); line-height: 1.4; padding-top: 10px; }
-.mitIntervall #verlauf, .mitIntervall .skala { display: none; }
-.mitIntervall .leistung { --watt: clamp(5rem, 26vw, 8rem); }
+#phase { font-size: min(8vw, 5 * var(--h)); line-height: 1.2; }
+#restzeit { font-size: min(13.5vw, 9 * var(--h)); line-height: .9; }
+#ablauf { margin: calc(var(--luft) * .7) 0; }
+#danach { color: var(--leise); line-height: 1.35; }
+.mitIntervall #verlaufFeld, .mitIntervall .skala { display: none; }
+.mitIntervall .leistung { --watt: min(24vw, 14 * var(--h)); }
 
-#fahrten ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 12px; }
-#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: 28px; }
+/* ---------- Intervalle ---------- */
+.unten { display: grid; gap: 10px; }
+#intervalle .unten { position: sticky; bottom: var(--leiste); padding: 24px 0 4px; margin-top: auto; background: linear-gradient(transparent, var(--grund) 24px); }
+#intervalle { flex: 1; flex-direction: column; display: flex; }
+fieldset { border: 0; padding: 0; min-width: 0; margin-top: 18px; }
+fieldset:disabled { opacity: .45; }
+legend { color: var(--leise); padding: 0 0 10px; }
+#programme { display: grid; gap: 10px; }
+#programme label, .wahl label { display: block; background: var(--flaeche); border: 2px solid transparent; border-radius: 22px; padding: 14px 16px; cursor: pointer; }
+#programme label:has(:checked) { border-color: var(--text); }
+.wahl label:has(:checked) { background: var(--text); color: var(--grund); }
+#programme label:has(:focus-visible), .wahl label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+#programme input, .wahl input { position: absolute; opacity: 0; pointer-events: none; }
+#programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+#programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.4; margin-top: 3px; }
+#programme .punkte { margin-top: 10px; }
+.wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wahl legend { grid-column: 1 / -1; }
+.wahl label { text-align: center; font-weight: 500; border-radius: 99px; padding: 12px 6px; }
+
+/* ---------- Fahrten ---------- */
+#summe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+#summe .zahl { font-size: 1.75rem; line-height: 1.1; }
+#leer { margin-top: 14px; }
+#fahrten ul { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 12px; }
+#fahrten li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: var(--flaeche); border-radius: var(--rund); }
 #fahrten li strong { font-weight: 600; }
 #fahrten li p { color: var(--leise); margin-top: 4px; line-height: 1.45; }
 #fahrten li button { background: var(--grund); flex: none; max-width: 45%; }
-h2 { font-size: clamp(1.3rem, 7vw, 1.9rem); line-height: 1.15; }
-dialog { margin: auto; width: min(440px, calc(100% - 24px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 32px; padding: 26px 22px 0; }
+
+/* ---------- Einstellungen ---------- */
+#einstellungen, #fahrten { width: 100%; max-width: 44rem; margin-inline: auto; }
+.karte { background: var(--flaeche); border-radius: var(--rund); padding: 4px 18px; }
+.zeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; padding: 12px 0; min-height: 68px; }
+.zeile + .zeile { border-top: 1px solid var(--linie); }
+.zeile > span { flex: 1 1 9rem; line-height: 1.35; }
+.zeile small { display: block; font-size: .9rem; color: var(--leise); }
+.zeile button { background: var(--grund); min-height: 44px; }
+label.zeile { cursor: pointer; flex-wrap: nowrap; }
+.schalter { appearance: none; -webkit-appearance: none; flex: none; width: 56px; height: 32px; margin: 0; border-radius: 99px; background: var(--linie); position: relative; cursor: pointer; transition: background .2s; }
+.schalter::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 24px; border-radius: 50%; background: #fff; transition: transform .2s, background .2s; }
+.schalter:checked { background: var(--text); }
+.schalter:checked::after { transform: translateX(24px); background: var(--grund); }
+.schalter:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Tab Bar im Stil von Liquid Glass ----------
+   Für Chrome und Bluefy. Die eigene App zeigt stattdessen die echte Leiste von iOS. */
+#leiste {
+  position: fixed; z-index: 4; left: 0; right: 0; bottom: var(--leisteUnten); margin: auto;
+  width: min(25rem, calc(100% - 32px)); height: var(--leisteHoehe); padding: 4px; display: flex; border-radius: 99px;
+  background: var(--glas); -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
+  box-shadow: 0 8px 28px var(--schatten), inset 0 1px 1px var(--kante), inset 0 0 0 1px rgb(128 128 128 / .22), inset 0 -6px 12px -8px var(--kante);
+}
+#leiste button { position: relative; flex: 1; min-width: 0; min-height: 0; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--leise); transition: color .2s; }
+#leiste [aria-current] { color: var(--text); }
+#leiste svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#linse { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 4); border-radius: 99px; background: var(--linse);
+  box-shadow: inset 0 1px 1px var(--kante), inset 0 -1px 1px rgb(128 128 128 / .2); transform: translateX(calc(var(--nr, 0) * 100%)); transition: transform .45s cubic-bezier(.3, 1.35, .5, 1); }
+.eigeneApp #leiste { display: none; }
+
+/* ---------- Abschluss ---------- */
+dialog { margin: auto; width: min(440px, calc(100% - 24px)); background: var(--flaeche); color: var(--text); border: 0; border-radius: 32px; padding: 26px 22px 22px; }
 dialog::backdrop { background: rgb(0 0 0 / .6); }
 dialog dl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 14px; margin: 22px 0 26px; }
 dialog dt { color: var(--leise); } dialog dd { font-size: 1.3rem; text-align: right; }
 dialog button { background: var(--grund); }
-.unten { position: sticky; bottom: 0; display: grid; gap: 10px; padding: 12px 0 22px; background: var(--flaeche); }
-fieldset { border: 0; padding: 0; min-width: 0; margin-top: 20px; }
-legend { color: var(--leise); padding: 0 0 10px; }
-#programme { display: grid; gap: 10px; }
-#programme label, #haerte label { display: block; background: var(--grund); border: 2px solid transparent; border-radius: 22px; padding: 14px 16px; cursor: pointer; }
-#programme label:has(:checked) { border-color: var(--text); }
-#haerte label:has(:checked) { background: var(--text); color: var(--grund); }
-#programme label:has(:focus-visible), #haerte label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
-#programme input, #haerte input { position: absolute; opacity: 0; pointer-events: none; }
-#programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
-#programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.4; margin-top: 3px; }
-#programme .punkte { margin-top: 12px; }
-#haerte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-#haerte legend { grid-column: 1 / -1; }
-#haerte label { text-align: center; font-weight: 500; border-radius: 99px; padding: 11px 8px; }
-.tonwahl { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; min-height: 44px; cursor: pointer; }
-.tonwahl input { width: 22px; height: 22px; accent-color: var(--text); }
 
-/* Querformat: links die Leistung, rechts Werte und Bedienung. */
-@media (orientation: landscape) and (min-width: 640px) {
-  header { flex-wrap: nowrap; } .knoepfe { order: 0; width: auto; flex-wrap: nowrap; }
-  main { grid-template-columns: 1.15fr 1fr; column-gap: 48px; }
-  .leistung { grid-row: span 3; display: flex; flex-direction: column; }
-  .leistung { --watt: clamp(6rem, 20vw, 17rem); }
-  #verlauf, #intervall { margin-top: auto; }
-  dialog { width: min(47rem, calc(100% - 24px)); }
-  .unten { grid-auto-flow: column; grid-auto-columns: 1fr; }
+/* iPad und Computer: alles wächst mit, damit man es vom Velo aus gut liest. */
+@media (min-width: 700px) and (min-height: 640px) {
+  :root { --leisteHoehe: 68px; }
+  html { font-size: clamp(18px, 2.4vmin, 24px); }
+  body { padding-top: max(28px, env(safe-area-inset-top)); padding-left: max(36px, env(safe-area-inset-left)); padding-right: max(36px, env(safe-area-inset-right)); }
+  .leistung .einheit, .mitPuls .leistung .einheit { font-size: 1.4rem; }
+  #leiste button { font-size: 13px; } #leiste svg { width: 27px; height: 27px; }
+  h2 { font-size: 2.2rem; } dialog { width: 28rem; }
   #programme { grid-template-columns: 1fr 1fr; }
-  #programme label { display: flex; flex-direction: column; } #programme .punkte { margin-top: auto; padding-top: 12px; }
-  dialog dl { grid-template-columns: 1fr auto 1fr auto; column-gap: 28px; }
+}
+/* Kleines iPhone mit Intervalltraining: hier wird es am engsten. */
+@media (orientation: portrait) and (max-height: 820px) {
+  .mitIntervall #status { display: none; }
+  .mitIntervall .leistung { --watt: min(20vw, 11 * var(--h)); }
+  .mitIntervall .werte > .gross { padding-block: 1.1vh; }
+}
+/* Querformat: links die Leistung, rechts Werte und Bedienung. */
+@media (orientation: landscape) and (min-width: 560px) {
+  #training { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 56px); }
+  .leistung { grid-row: span 3; }
+  .leistung { --watt: min(17vw, 34 * var(--h)); }
+  .mitPuls .leistung { --watt: min(13.5vw, 34 * var(--h)); }
+  .mitIntervall .leistung { --watt: min(13.5vw, 25 * var(--h)); }
+  #phase { font-size: min(3.6vw, 8 * var(--h)); } #restzeit { font-size: min(7vw, 15 * var(--h)); }
+  .widerstand { align-self: center; --knopf: clamp(44px, 12 * var(--h), 5rem); padding-block: min(1.3rem, 2.5 * var(--h)); }
+  .werte .gross .zahl { font-size: min(3.3rem, 10.5 * var(--h)); } .werte .zahl { font-size: min(1.8rem, 7 * var(--h)); } #stufe { font-size: min(3.6rem, 9 * var(--h)); }
+  #programme { grid-template-columns: 1fr 1fr; }
+  #programme label { display: flex; flex-direction: column; } #programme .punkte { margin-top: auto; padding-top: 10px; }
+  .unten { grid-auto-flow: column; grid-auto-columns: 1fr; }
 }
 /* iPhone quer */
 @media (orientation: landscape) and (max-height: 480px) {
-  body { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-  button { min-height: 44px; } main { row-gap: 8px; column-gap: 32px; }
-  .leistung { --watt: clamp(5rem, min(20vw, 34vh), 10rem); } #pulsKnopf { top: 0; }
-  .werte { gap: 6px 12px; } .werte .zahl { font-size: 1.35rem; } .werte .name { font-size: .85rem; }
-  .werte > .gross { padding: 8px 14px; border-radius: 20px; } .werte .gross .zahl { font-size: 2rem; }
-  .widerstand { padding: 8px 12px 2px; border-radius: 20px; } .regler > button { height: 44px; } #stufe { font-size: 1.8rem; }
-  #keil { margin-top: 0; } #keil button { min-height: 34px; }
-  .mitIntervall .leistung { --watt: clamp(4rem, 24vh, 6rem); } #restzeit { font-size: 2.6rem; } #danach { padding-top: 6px; }
-  dialog { border-radius: 24px; padding: 18px 20px 0; } dialog dl { gap: 10px 28px; margin: 14px 0 8px; } .unten { padding: 8px 0 14px; }
+  :root { --leisteHoehe: 46px; --leisteUnten: max(6px, env(safe-area-inset-bottom) - 12px); --leiste: calc(var(--leisteHoehe) + var(--leisteUnten) + 8px); --rund: 20px; }
+  body { padding-top: max(8px, env(safe-area-inset-top)); }
+  #leiste { width: min(33rem, calc(100% - 32px)); } #leiste button { flex-direction: row; gap: 6px; font-size: 12px; } #leiste svg { width: 20px; height: 20px; }
+  button { min-height: 44px; } .name, #status { font-size: .85rem; } .skala { font-size: .78rem; padding-top: 3px; }
+  .leistung .einheit, .mitPuls .leistung .einheit { font-size: 1.1rem; } #danach { font-size: .9rem; }
+  .werte { row-gap: 5px; } #keil button { min-height: 34px; } .widerstand { padding-block: 5px 2px; }
+  dialog { width: min(47rem, calc(100% - 24px)); border-radius: 24px; padding: 16px 20px 14px; }
+  dialog dl { grid-template-columns: 1fr auto 1fr auto; gap: 8px 28px; margin: 12px 0; }
 }
-@media (orientation: landscape) and (max-height: 480px) and (max-width: 799px) { .werte .gross .name { font-size: .75rem; } }
-/* iPad und Computer: alles wächst mit, damit man es vom Velo aus gut liest. */
-@media (min-width: 700px) and (min-height: 640px) {
-  html { font-size: clamp(18px, 2.5vmin, 24px); }
-  body { max-width: 1500px; gap: 1.4rem; padding: max(28px, env(safe-area-inset-top)) max(36px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(36px, env(safe-area-inset-left)); }
-  button { min-height: 3rem; }
-  .werte > .gross { padding: 1.3rem 1.4rem; } .werte .gross .zahl { font-size: 3.2rem; } .werte .zahl { font-size: 1.8rem; }
-  .widerstand { padding: 1.3rem; } #stufe { font-size: 3.6rem; }
-  .regler { grid-template-columns: 5rem 1fr 5rem; } .regler > button { width: 5rem; height: 5rem; font-size: 2.6rem; }
-  #keil { margin-top: .8rem; } #keil button { min-height: 3rem; } #keil i { max-width: 1.6rem; }
-  #phase { font-size: 2.4rem; } #restzeit { font-size: 4.4rem; }
-  .tonwahl input { width: 1.4rem; height: 1.4rem; }
-}
-@media (orientation: landscape) and (min-width: 700px) and (min-height: 640px) {
-  .mitIntervall .leistung { --watt: min(18vw, 30vh); }
-}
-@media (orientation: portrait) and (min-width: 700px) and (min-height: 640px) {
-  .leistung { --watt: min(38vw, 17vh); } dialog { width: 28rem; }
-  .mitIntervall .leistung { --watt: 13vh; }
-}
-@media (orientation: portrait) and (max-width: 699px) and (max-height: 920px) {
-  body { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); } button { min-height: 46px; } main { gap: 11px; }
-  .leistung { --watt: clamp(5.5rem, 28vw, 14rem); } #verlauf { margin-top: 10px; } #intervall { margin-top: 12px; } #ablauf { margin-top: 10px; } #danach { padding-top: 6px; }
-  .werte { row-gap: 9px; } .werte > .gross { padding: 10px 18px; border-radius: 24px; } .werte .gross .zahl { font-size: 2.5rem; }
-  .widerstand { padding: 10px 14px 6px; } .regler > button { height: 56px; width: 56px; } .regler { grid-template-columns: 56px 1fr 56px; } #stufe { font-size: 2.4rem; }
-  #keil { margin-top: 0; }
-}
-/* iPhone mit etwas mehr Höhe: die wichtigen Zahlen wieder grösser. */
-@media (orientation: portrait) and (max-width: 699px) and (min-height: 801px) and (max-height: 920px) {
-  .werte > .gross { padding-block: 14px; } .werte .gross .zahl { font-size: 3.1rem; } #stufe { font-size: 2.8rem; }
+@media (max-width: 360px), (orientation: landscape) and (max-height: 480px) and (max-width: 799px) {
+  .werte > .gross { padding-inline: 12px; } .werte .gross .name { font-size: .76rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media (max-width: 360px) { .werte > .gross { padding-inline: 12px; } .werte .gross .zahl { font-size: 2.5rem; } .werte .gross .name { font-size: .78rem; } }
+@media (prefers-reduced-transparency: reduce) { #leiste { background: var(--flaeche); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>
 </head>
 <body>
-<header>
-  <p id="status" role="status">Nicht verbunden</p>
-  <div class="knoepfe" id="startknoepfe">
-    <button class="haupt" id="verbinden">Hometrainer verbinden</button>
-    <button id="andereSuche" hidden></button>
-    <button id="demo">Demo ansehen</button>
-  </div>
-  <button id="zuFahrten">Fahrten</button>
-</header>
-<p id="meldung" role="alert" hidden></p>
+<div id="meldung" role="alert" hidden><p id="meldungText"></p><button id="meldungZu">Schliessen</button></div>
 
 <main id="training">
   <section class="leistung">
+    <p id="status" role="status">Nicht verbunden</p>
     <div class="spitze">
       <div><p class="name">Leistung</p><p><span class="zahl" id="watt">0</span> <span class="einheit">W</span></p></div>
       <div id="pulsfeld" hidden><p class="name">Puls</p><p><span class="zahl" id="puls">–</span> <span class="einheit">/min</span></p></div>
-      <button id="pulsKnopf">Puls verbinden</button>
     </div>
-    <svg class="punkte" id="verlauf" role="img" aria-label="Leistung der letzten fünf Minuten"></svg>
+    <div id="verlaufFeld"><svg class="punkte" id="verlauf" role="img" aria-label="Leistung der letzten fünf Minuten"></svg></div>
     <p class="skala"><span>letzte 5 Minuten</span><span id="skalaMax">Skala bis 100 W</span></p>
     <div id="intervall" hidden>
       <div class="kopf">
@@ -237,16 +281,56 @@ legend { color: var(--leise); padding: 0 0 10px; }
     <div id="keil" role="group" aria-label="Widerstandsstufe wählen"></div>
   </section>
   <div class="aktionen">
-    <button id="intervallKnopf">Intervalle wählen</button>
-    <button id="beenden" disabled>Fahrt beenden</button>
+    <button class="haupt" id="verbinden">Hometrainer verbinden</button>
+    <button id="beenden" hidden disabled>Fahrt beenden</button>
   </div>
 </main>
 
-<section id="fahrten" hidden>
+<main id="intervalle" hidden>
+  <h2>Intervalle</h2>
+  <fieldset id="haerte" class="wahl"><legend>Belastung</legend></fieldset>
+  <fieldset id="programme"><legend>Programm</legend></fieldset>
+  <div class="unten">
+    <button class="haupt" id="intervallStart">Training übernehmen</button>
+    <button id="intervallStopp" hidden></button>
+  </div>
+</main>
+
+<main id="fahrten" hidden>
   <h2>Fahrten</h2>
-  <p class="name" id="leer">Noch keine Fahrten gespeichert.</p>
+  <p class="name" id="leer">Noch keine Fahrten gespeichert. Beende eine Fahrt im Training und speichere sie, dann erscheint sie hier.</p>
+  <div id="summe">
+    <div><p class="zahl" id="summeAnzahl"></p><p class="name">Fahrten</p></div>
+    <div><p class="zahl" id="summeKm"></p><p class="name">km</p></div>
+    <div><p class="zahl" id="summeZeit"></p><p class="name">Stunden</p></div>
+  </div>
   <ul id="liste"></ul>
-</section>
+</main>
+
+<main id="einstellungen" hidden>
+  <h2>Einstellungen</h2>
+  <h3>Geräte</h3>
+  <div class="karte">
+    <div class="zeile"><span>Hometrainer<small id="veloStatus">Nicht verbunden</small></span><button id="veloKnopf">Verbinden</button><button id="andereSuche" hidden></button></div>
+    <div class="zeile"><span>Pulsmesser<small id="pulsStatus">Nicht verbunden</small></span><button id="pulsKnopf">Verbinden</button></div>
+    <div class="zeile"><span>Demo<small>Alle Anzeigen ohne Hometrainer ausprobieren</small></span><button id="demo">Starten</button></div>
+  </div>
+  <h3 id="farbeTitel">Darstellung</h3>
+  <div id="farbe" class="wahl" role="radiogroup" aria-labelledby="farbeTitel"></div>
+  <h3>Training</h3>
+  <div class="karte">
+    <label class="zeile"><span>Ton vor jedem Wechsel<small>Signal bei Intervallen</small></span><input class="schalter" type="checkbox" id="ton"></label>
+    <label class="zeile"><span>Bildschirm anlassen<small>Solange der Hometrainer verbunden ist</small></span><input class="schalter" type="checkbox" id="wach"></label>
+  </div>
+</main>
+
+<nav id="leiste" aria-label="Bereiche">
+  <span id="linse"></span>
+  <button data-reiter="training" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 18.4a9 9 0 1 1 12.8 0M12 13l4-4.5"/><circle cx="12" cy="13.5" r="1.2"/></svg>Training</button>
+  <button data-reiter="intervalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-5M8 19V6M12 19v-5M16 19V6M20 19v-5"/></svg>Intervalle</button>
+  <button data-reiter="fahrten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Fahrten</button>
+  <button data-reiter="einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Einstellungen</button>
+</nav>
 
 <dialog id="abschluss" aria-labelledby="abschlussTitel">
   <h2 id="abschlussTitel">Fahrt beenden?</h2>
@@ -255,17 +339,6 @@ legend { color: var(--leise); padding: 0 0 10px; }
     <button class="haupt" id="speichern">Fahrt speichern</button>
     <button id="weiter">Weiterfahren</button>
     <button id="verwerfen">Fahrt verwerfen</button>
-  </div>
-</dialog>
-
-<dialog id="auswahl" aria-labelledby="auswahlTitel">
-  <h2 id="auswahlTitel">Intervalltraining</h2>
-  <fieldset id="programme"><legend>Programm</legend></fieldset>
-  <fieldset id="haerte"><legend>Belastung</legend></fieldset>
-  <label class="tonwahl"><input type="checkbox" id="ton"> Ton vor jedem Wechsel</label>
-  <div class="unten">
-    <button class="haupt" id="intervallStart">Training übernehmen</button>
-    <button id="auswahlZu">Abbrechen</button>
   </div>
 </dialog>
 
@@ -455,7 +528,7 @@ function aufDaten(v) {
   jetztWatt = tritt ? Math.max(0, w.watt || 0) : 0;
 
   if (tritt) {
-    if (!fahrt.start) { fahrt.start = Date.now(); $("beenden").disabled = false; }
+    if (!fahrt.start) { fahrt.start = Date.now(); zeigeVerbindung(); }
     fahrt.sek += dt; fahrt.wattSek += jetztWatt * dt; fahrt.umdrehungen += w.rpm / 60 * dt;
     fahrt.maxWatt = Math.max(fahrt.maxWatt, jetztWatt);
     const puls = jetztPuls();
@@ -507,8 +580,11 @@ function zeichnePunkte(svg, saeulen, reihen, raster) {
     p.setAttribute("class", klasse); p.setAttribute("d", d); return p;
   }));
 }
-const SAEULEN = 50, SEK_JE_SAEULE = 6, REIHEN = 10;   // fünf Minuten
+const SAEULEN = 50, SEK_JE_SAEULE = 6;   // fünf Minuten
 function zeichneVerlauf() {
+  const feld = $("verlaufFeld"), platz = Math.floor(feld.clientHeight / (feld.clientWidth / SAEULEN));
+  if (!feld.clientWidth) return;           // anderer Reiter oder Intervalltraining
+  const REIHEN = Math.min(24, Math.max(3, platz));
   const hoch = Math.max(100, Math.ceil(Math.max(0, ...verlauf) / 50) * 50), saeulen = [];
   for (let i = 0; i < verlauf.length; i += SEK_JE_SAEULE) {
     const teil = verlauf.slice(i, i + SEK_JE_SAEULE), watt = teil.reduce((a, b) => a + b, 0) / teil.length;
@@ -518,6 +594,7 @@ function zeichneVerlauf() {
   zeichnePunkte($("verlauf"), saeulen, REIHEN, true);
   $("skalaMax").textContent = "Skala bis " + hoch + " W";
 }
+new ResizeObserver(() => zeichneVerlauf()).observe($("verlaufFeld"));
 setInterval(() => {
   zeigeIntervall(); zeigePuls();
   if (!quelle) return;
@@ -541,34 +618,45 @@ function jetztPuls() {
 function zeigePuls() {
   const puls = jetztPuls(), da = !!pulsmesser?.bereit || puls > 0;
   document.body.classList.toggle("mitPuls", da);
-  $("pulsfeld").hidden = !da; $("pulsKnopf").hidden = da;
+  $("pulsfeld").hidden = !da;
   $("puls").textContent = puls || "–";
 }
-let pulsAlle = false;
+let pulsAlle = false, pulsArt = "";           // pulsArt: "", "verbindet", "sucht" oder "verbunden"
+function zeigePulsmesser(art) {
+  pulsArt = art;
+  $("pulsStatus").textContent = art === "verbunden" ? "Verbunden mit " + (pulsmesser.geraet.name || "Pulsmesser")
+    : art === "sucht" ? "Verbindung verloren, verbinde neu …" : art === "verbindet" ? "Verbinde …" : "Nicht verbunden";
+  $("pulsKnopf").textContent = art === "verbunden" || art === "sucht" ? "Trennen" : "Verbinden";
+  $("pulsKnopf").disabled = art === "verbindet";
+  zeigePuls();
+}
+// Hometrainer und Pulsmesser können dasselbe Gerät sein, wenn aus Versehen das falsche gewählt wurde.
+function trenneGeraet(g, anderes) {
+  if (g?.geraet && g.geraet.id !== anderes?.geraet?.id) try { g.geraet.gatt.disconnect(); } catch { /* schon getrennt */ }
+}
 $("pulsKnopf").onclick = async () => {
+  if (pulsArt) {                           // verbunden oder am Suchen: trennen
+    const alt = pulsmesser;
+    alt.gewollt = alt.bereit = false; pulsmesser = null; trenneGeraet(alt, quelle);
+    return zeigePulsmesser("");
+  }
   if (!navigator.bluetooth) return melde(KEIN_BLUETOOTH);
-  if (pulsmesser) pulsmesser.gewollt = false;
-  const knopf = $("pulsKnopf");
   const neu = pulsmesser = new Pulsmesser(
     v => { if (pulsmesser === neu) { pulsWert = lesePuls(v); pulsPaket = performance.now(); zeigePuls(); } },
     art => {
       if (pulsmesser !== neu) return;
       neu.bereit = art === "verbunden";
-      knopf.textContent = art === "sucht" ? "Puls neu suchen" : "Puls verbinden";
-      if (art === "getrennt") { pulsmesser = null; melde("Der Pulsmesser ist nicht mehr verbunden. Die Fahrt läuft ohne Puls weiter."); }
-      zeigePuls();
+      if (art === "getrennt") { pulsmesser = null; melde("Der Pulsmesser ist nicht mehr verbunden. Die Fahrt läuft ohne Puls weiter. Neu verbinden kannst du ihn in den Einstellungen."); }
+      zeigePulsmesser(art === "getrennt" ? "" : art);
     });
-  melde(""); knopf.disabled = true; knopf.textContent = "Verbinde …";
+  melde(""); zeigePulsmesser("verbindet");
   try { await neu.verbinden(istApple || pulsAlle); }
   catch (f) {
     neu.gewollt = neu.bereit = false; pulsmesser = null; pulsAlle = true;   // nächstes Mal ohne Filter suchen
-    // Wurde aus Versehen der Hometrainer gewählt, bleibt dessen Verbindung bestehen.
-    if (neu.geraet && neu.geraet.id !== quelle?.geraet?.id) try { neu.geraet.gatt.disconnect(); } catch { /* schon getrennt */ }
-    knopf.textContent = "Puls verbinden"; zeigePuls();
+    trenneGeraet(neu, quelle); zeigePulsmesser("");
     melde(!neu.geraet ? "Kein Pulsmesser ausgewählt. Fehlt er in der Liste? Zieh den Brustgurt an oder schalte auf der Uhr «Herzfrequenz senden» ein und versuche es nochmals. (Grund: " + fehlertext(f) + ")"
       : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt. Schritt «" + neu.schritt + "»: " + fehlertext(f));
   }
-  knopf.disabled = false;
 };
 
 /* ---------- Widerstand ---------- */
@@ -679,8 +767,10 @@ function zeigeIntervall() {
   const a = abschnitt();
   document.body.classList.toggle("mitIntervall", !!a);
   $("intervall").hidden = !a;
-  $("intervallKnopf").textContent = !a ? "Intervalle wählen" : a.fertig ? "Intervalle schliessen"
-    : stoppFrage ? "Wirklich stoppen?" : "Intervalle stoppen";
+  const laufend = !!a && !a.fertig;
+  $("programme").disabled = $("haerte").disabled = $("intervallStart").hidden = laufend;
+  $("intervallStopp").hidden = !a;
+  $("intervallStopp").textContent = a?.fertig ? "Intervalle schliessen" : stoppFrage ? "Wirklich stoppen?" : "Intervalle stoppen";
   if (!a) return;
   const setze = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
   const teile = a.p.teile, plan = teile.map(t => [t[0], t[1], stufeFuer(t)]);
@@ -730,10 +820,9 @@ PROGRAMME.forEach((p, i) => {
 });
 HAERTEN.forEach(([name, wert]) => { const l = radio("haerte", wert, (wahl.haerte ?? 0) === wert); l.append(name); $("haerte").append(l); });
 $("ton").checked = speicher.lies("ton", true);
-$("ton").onchange = () => speicher.schreib("ton", $("ton").checked);
+$("ton").onchange = () => { speicher.schreib("ton", $("ton").checked); tonBereit(); piep(990, .35); };
 
-$("intervallKnopf").onclick = () => {
-  if (!fahrt.intervall) return $("auswahl").showModal();
+$("intervallStopp").onclick = () => {
   if (!abschnitt()?.fertig && !stoppFrage) {   // gegen versehentliches Tippen beim Fahren
     stoppFrage = setTimeout(() => { stoppFrage = 0; zeigeIntervall(); }, 4000);
     return zeigeIntervall();
@@ -741,33 +830,48 @@ $("intervallKnopf").onclick = () => {
   clearTimeout(stoppFrage); stoppFrage = 0;
   delete fahrt.intervall; gesetzt = -1; zeigeIntervall();
 };
-$("auswahlZu").onclick = () => $("auswahl").close();
 $("intervallStart").onclick = () => {
   const id = document.querySelector("[name=programm]:checked").value, haerte = Number(document.querySelector("[name=haerte]:checked").value);
   speicher.schreib("intervallwahl", { id, haerte });
   fahrt.intervall = { id, name: PROGRAMME.find(p => p.id === id).name, sek: 0, korrektur: { belastung: haerte } };
   gesetzt = -1; versuche = 0; letzterPiep = 0;
-  $("auswahl").close(); zeigeIntervall();
+  zeigeIntervall(); zeigeReiter("training");
 };
 
 /* ---------- Verbindung ---------- */
 const KEIN_BLUETOOTH = "Dieser Browser unterstützt kein Bluetooth. Nimm auf dem MacBook Chrome und auf iPhone und iPad die App Bluefy.";
-function melde(t) { $("meldung").textContent = t; $("meldung").hidden = !t; }
+function melde(t) { $("meldungText").textContent = t; $("meldung").hidden = !t; }
+$("meldungZu").onclick = () => melde("");
+function setzeStatus(t) { $("status").textContent = $("veloStatus").textContent = t; }
+let verbindet = false;
+function zeigeVerbindung() {
+  const echt = !!quelle && !istDemo && !verbindet;
+  $("verbinden").hidden = !!quelle && !verbindet;
+  $("beenden").hidden = verbindet || (!quelle && !fahrt.start);
+  $("beenden").disabled = !fahrt.start;
+  $("verbinden").disabled = $("veloKnopf").disabled = $("andereSuche").disabled = verbindet;
+  $("veloKnopf").textContent = echt ? "Trennen" : "Verbinden";
+  if (echt) $("andereSuche").hidden = true;
+  $("demo").textContent = istDemo ? "Beenden" : "Starten";
+  $("demo").disabled = !istDemo && (!!quelle || !!fahrt.start);   // eine echte Fahrt nicht überschreiben
+}
 function aufStatus(art, name) {
   if (art === "verbunden") {
     gesetzt = -1; versuche = 0;            // Stufe des laufenden Intervalls neu senden
-    $("status").textContent = name === "Demo" ? "Demo, ohne Hometrainer" : "Verbunden mit " + name;
-    $("startknoepfe").hidden = name !== "Demo"; $("demo").hidden = $("andereSuche").hidden = true; bildschirmAn();
-  } else if (art === "sucht") $("status").textContent = "Verbindung verloren, verbinde neu …";
+    verbindet = false;
+    setzeStatus(name === "Demo" ? "Demo, ohne Hometrainer" : "Verbunden mit " + name);
+    zeigeVerbindung(); bildschirmAn();
+  } else if (art === "sucht") setzeStatus("Verbindung verloren, verbinde neu …");
   else trennen("Verbindung verloren. Tritt kurz in die Pedale und verbinde neu. Deine Fahrt bleibt erhalten.");
 }
 function trennen(text) {
   quelle?.stopp?.(); quelle = null; letzte = null; veloPuls = 0; letztesPaket = 0; stufe = ziel = null; gesetzt = -1; zeigeStufe(); zeigeIntervall(); zeigePuls();
-  $("status").textContent = "Nicht verbunden"; $("startknoepfe").hidden = false; $("demo").hidden = !!fahrt.start;
+  jetztWatt = kmhAnzeige = 0; $("watt").textContent = $("rpm").textContent = "0"; $("kmh").textContent = "0.0";
+  verbindet = false; setzeStatus("Nicht verbunden"); zeigeVerbindung(); bildschirmAus();
   melde(text || "");
 }
 function leeren() {
-  fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; $("beenden").disabled = true; zeigeSummen(); zeichneVerlauf();
+  fahrt = neueFahrt(); gesetzt = -1; zeigeIntervall(); verlauf = []; zeigeVerbindung(); zeigeSummen(); zeichneVerlauf();
 }
 // Bluefy zeigt mit Filter manche Geräte nicht an, darum auf iPhone und iPad zuerst alle auflisten.
 // Ein iPad gibt sich als Mac aus, hat aber einen Touchscreen.
@@ -775,29 +879,71 @@ function leeren() {
 const istApple = !window.eigeneApp && (/iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 let alleGeraete = istApple;
 $("verbinden").onclick = () => verbinde();
+$("veloKnopf").onclick = () => {
+  if (!quelle || istDemo) return verbinde();
+  const alt = quelle;
+  alt.gewollt = false; trenneGeraet(alt, pulsmesser); trennen();
+};
 $("andereSuche").onclick = () => { alleGeraete = !alleGeraete; verbinde(); };
 async function verbinde() {
   if (!navigator.bluetooth) return melde(KEIN_BLUETOOTH);
-  if (istDemo) { trennen(); leeren(); istDemo = false; }
-  melde(""); $("verbinden").disabled = true; $("status").textContent = "Verbinde …";
+  if (istDemo) demoEnde();
+  melde(""); verbindet = true; setzeStatus("Verbinde …");
   const neu = new Hometrainer(aufDaten, aufStatus);
-  quelle = neu;
-  $("andereSuche").disabled = true;
+  quelle = neu; zeigeVerbindung();
   try { await neu.verbinden(alleGeraete); }
   catch (f) {
     neu.gewollt = false; try { neu.geraet?.gatt.disconnect(); } catch { /* schon getrennt */ }
     trennen(!neu.geraet ? "Kein Hometrainer ausgewählt. Fehlt er in der Liste? Trenne ihn zuerst von anderen Geräten, zum Beispiel vom MacBook, und tritt ein paar Sekunden in die Pedale. Suche dann nochmals. (Grund: " + fehlertext(f) + ")"
       : "Verbinden mit " + (neu.geraet.name || "dem Gerät") + " hat nicht geklappt. Schritt «" + neu.schritt + "»: " + fehlertext(f));
     $("andereSuche").textContent = alleGeraete ? "Nur Domyos suchen" : "Alle Geräte anzeigen";
-    $("andereSuche").hidden = false; $("demo").hidden = true;
+    $("andereSuche").hidden = false;
   }
-  $("verbinden").disabled = $("andereSuche").disabled = false;
 }
-$("demo").onclick = () => { istDemo = true; quelle = new Demo(aufDaten, aufStatus); quelle.verbinden(); };
+function demoEnde() { istDemo = false; trennen(); leeren(); }
+$("demo").onclick = () => {
+  if (istDemo) return demoEnde();
+  istDemo = true; quelle = new Demo(aufDaten, aufStatus); quelle.verbinden(); zeigeReiter("training");
+};
 
 let sperre = null;
-async function bildschirmAn() { try { sperre = await navigator.wakeLock?.request("screen"); } catch { /* nicht unterstützt */ } }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && quelle) bildschirmAn(); });
+async function bildschirmAn() {
+  if (!quelle || !speicher.lies("wach", true)) return;
+  try { sperre = await navigator.wakeLock?.request("screen"); } catch { /* nicht unterstützt */ }
+}
+function bildschirmAus() { sperre?.release().catch(() => {}); sperre = null; }
+$("wach").checked = speicher.lies("wach", true);
+$("wach").onchange = () => { speicher.schreib("wach", $("wach").checked); if ($("wach").checked) bildschirmAn(); else bildschirmAus(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) bildschirmAn(); });
+
+/* ---------- Darstellung ---------- */
+[["Automatisch", "auto"], ["Hell", "hell"], ["Dunkel", "dunkel"]].forEach(([name, wert]) => {
+  const l = radio("farbe", wert, speicher.lies("farbe", "auto") === wert);
+  l.append(name); l.firstChild.onchange = () => { speicher.schreib("farbe", wert); faerbe(); };
+  $("farbe").append(l);
+});
+
+/* ---------- Reiter ---------- */
+const REITER = ["training", "intervalle", "fahrten", "einstellungen"];
+function zeigeReiter(name) {
+  REITER.forEach((r, i) => {
+    $(r).hidden = r !== name;
+    const knopf = document.querySelector("[data-reiter=" + r + "]");
+    if (r === name) { knopf.setAttribute("aria-current", "page"); $("leiste").style.setProperty("--nr", i); }
+    else knopf.removeAttribute("aria-current");
+  });
+  if (name === "fahrten") zeigeFahrten();
+  if (name === "training") zeichneVerlauf();
+  scrollTo(0, 0);
+  window.eigeneApp?.sende({ art: "reiter", name });
+}
+document.querySelectorAll("[data-reiter]").forEach(b => b.onclick = () => zeigeReiter(b.dataset.reiter));
+// In der eigenen App liegt die Tab Bar von iOS über der Seite. Sie meldet Tippen und ihre Höhe.
+if (window.eigeneApp) {
+  document.documentElement.classList.add("eigeneApp");
+  window.eigeneApp.reiter = zeigeReiter;
+  window.eigeneApp.leiste = hoehe => document.documentElement.style.setProperty("--leiste", hoehe + "px");
+}
 
 /* ---------- Abschluss und Liste ---------- */
 const bilanz = f => [
@@ -813,17 +959,22 @@ $("beenden").onclick = () => {
   }));
   $("speichern").hidden = istDemo;
   $("abschluss").showModal();
+  window.eigeneApp?.sende({ art: "leiste", sichtbar: false });
 };
+$("abschluss").addEventListener("close", () => window.eigeneApp?.sende({ art: "leiste", sichtbar: true }));
 $("weiter").onclick = () => $("abschluss").close();
 $("verwerfen").onclick = () => { $("abschluss").close(); if (!istDemo) speicher.schreib("entwurf", null); leeren(); };
 $("speichern").onclick = () => {
   $("abschluss").close();
   if (!speicher.schreib("fahrten", [fahrt, ...speicher.lies("fahrten", [])])) return melde("Die Fahrt konnte nicht gespeichert werden. Der Browser erlaubt keinen Speicher.");
-  speicher.schreib("entwurf", null); leeren();
+  speicher.schreib("entwurf", null); leeren(); zeigeReiter("fahrten");
 };
 function zeigeFahrten() {
   const alle = speicher.lies("fahrten", []);
-  $("leer").hidden = alle.length > 0;
+  $("leer").hidden = alle.length > 0; $("summe").hidden = !alle.length;
+  $("summeAnzahl").textContent = alle.length;
+  $("summeKm").textContent = (alle.reduce((m, f) => m + f.meter, 0) / 1000).toFixed(1);
+  $("summeZeit").textContent = (alle.reduce((s, f) => s + f.sek, 0) / 3600).toFixed(1);
   $("liste").replaceChildren(...alle.map((f, i) => {
     const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("strong"), p = document.createElement("p"), x = document.createElement("button");
     b.textContent = new Date(f.start).toLocaleString("de-CH", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -836,19 +987,13 @@ function zeigeFahrten() {
     d.append(b, p); li.append(d, x); return li;
   }));
 }
-$("zuFahrten").onclick = () => {
-  const offen = $("fahrten").hidden;
-  $("fahrten").hidden = !offen; $("training").hidden = offen;
-  $("zuFahrten").textContent = offen ? "Zum Training" : "Fahrten";
-  if (offen) zeigeFahrten();
-};
-
 // Wurde die Seite mitten in der Fahrt geschlossen, die Fahrt fortsetzen.
 const entwurf = speicher.lies("entwurf", null);
 if (entwurf?.start) {
-  fahrt = entwurf; $("beenden").disabled = false; $("demo").hidden = true; zeigeSummen();
+  fahrt = entwurf; zeigeSummen();
   melde("Eine nicht beendete Fahrt wurde wiederhergestellt. Verbinde neu, um weiterzufahren, oder beende sie.");
 }
+zeigeVerbindung();
 zeigeStufe();
 zeichneVerlauf();
 zeigeIntervall();

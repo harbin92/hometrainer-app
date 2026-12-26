@@ -54,6 +54,8 @@
 
   // Wird von Bluetooth.swift aufgerufen.
   window.eigeneApp = {
+    // Nachricht der Seite an die App, zum Beispiel ein Wechsel des Reiters.
+    sende(nachricht) { sende(nachricht).catch(() => {}); },
     wert(id, merkmal, daten) {
       const m = merkmale.get(id + "|" + merkmal);
       if (!m) return;
