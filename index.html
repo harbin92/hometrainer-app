@@ -136,15 +136,23 @@ h3 { font-size: .95rem; font-weight: 400; color: var(--leise); margin: 26px 0 10
 fieldset { border: 0; padding: 0; min-width: 0; margin-top: 18px; }
 fieldset:disabled { opacity: .45; }
 legend { color: var(--leise); padding: 0 0 10px; }
-#programme { display: grid; gap: 10px; }
-#programme label, .wahl label { display: block; background: var(--flaeche); border: 2px solid transparent; border-radius: 22px; padding: 14px 16px; cursor: pointer; }
-#programme label:has(:checked) { border-color: var(--text); }
+#programme { display: grid; gap: 10px; align-items: start; }
+.programm { background: var(--flaeche); border: 2px solid transparent; border-radius: 22px; }
+.programm:has(:checked) { border-color: var(--text); }
+.programm > label { display: block; padding: 14px 16px; cursor: pointer; }
+.wahl label { display: block; background: var(--flaeche); border: 2px solid transparent; cursor: pointer; }
 .wahl label:has(:checked) { background: var(--text); color: var(--grund); }
-#programme label:has(:focus-visible), .wahl label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+.programm:has(:focus-visible:checked), .wahl label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
 #programme input, .wahl input { position: absolute; opacity: 0; pointer-events: none; }
 #programme .titel { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
 #programme small { display: block; color: var(--leise); font-size: .9rem; line-height: 1.4; margin-top: 3px; }
 #programme .punkte { margin-top: 10px; }
+.anpassen { padding: 0 16px 14px; }
+.feld { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 0; border-top: 1px solid var(--linie); }
+.feld > span:first-child { flex: 1; line-height: 1.25; }
+.feld button { flex: none; width: 44px; min-height: 44px; padding: 0; font-size: 1.4rem; line-height: 1; background: var(--grund); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.feld output { flex: none; width: 3.6rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.anpassen .standard { width: 100%; margin-top: 8px; background: var(--grund); }
 .wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .wahl legend { grid-column: 1 / -1; }
 .wahl label { text-align: center; font-weight: 500; border-radius: 99px; padding: 12px 6px; }
@@ -223,7 +231,6 @@ dialog button { background: var(--grund); }
   .widerstand { align-self: center; --knopf: clamp(44px, 12 * var(--h), 5rem); padding-block: min(1.3rem, 2.5 * var(--h)); }
   .werte .gross .zahl { font-size: min(3.3rem, 10.5 * var(--h)); } .werte .zahl { font-size: min(1.8rem, 7 * var(--h)); } #stufe { font-size: min(3.6rem, 9 * var(--h)); }
   #programme { grid-template-columns: 1fr 1fr; }
-  #programme label { display: flex; flex-direction: column; } #programme .punkte { margin-top: auto; padding-top: 10px; }
   .unten { grid-auto-flow: column; grid-auto-columns: 1fr; }
 }
 /* iPhone quer */
@@ -240,6 +247,7 @@ dialog button { background: var(--grund); }
 @media (max-width: 360px), (orientation: landscape) and (max-height: 480px) and (max-width: 799px) {
   .werte > .gross { padding-inline: 12px; } .werte .gross .name { font-size: .76rem; }
 }
+@media (max-width: 360px) { .programm > label, .anpassen { padding-inline: 12px; } .feld { gap: 2px; } .feld > span:first-child { font-size: .88rem; } .feld output { width: 2.9rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { #leiste { background: var(--flaeche); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>
@@ -288,7 +296,6 @@ dialog button { background: var(--grund); }
 
 <main id="intervalle" hidden>
   <h2>Intervalle</h2>
-  <fieldset id="haerte" class="wahl"><legend>Belastung</legend></fieldset>
   <fieldset id="programme"><legend>Programm</legend></fieldset>
   <div class="unten">
     <button class="haupt" id="intervallStart">Training übernehmen</button>
@@ -696,25 +703,54 @@ $("minus").onclick = () => waehleStufe((ziel ?? stufe) - 1);
 $("plus").onclick = () => waehleStufe((ziel ?? stufe) + 1);
 
 /* ---------- Intervalltraining ---------- */
-// Ein Abschnitt ist [Art, Sekunden, Stufe]. Die Stufen gelten für «Mittel».
+// Ein Abschnitt ist [Art, Sekunden, Stufe]. Jedes Programm baut seine Abschnitte aus Werten, die man selbst einstellen kann.
 const ARTEN = { einfahren: "Einfahren", belastung: "Belastung", erholung: "Erholung", ausfahren: "Ausfahren" };
-const HAERTEN = [["Leicht", -2], ["Mittel", 0], ["Streng", 2]];
-const wiederhole = (n, ...teile) => Array.from({ length: n }, () => teile).flat().slice(0, -1);  // ohne letzte Erholung
+const alsDauer = s => s % 60 === 0 ? s / 60 + (s === 60 ? " Minute" : " Minuten") : s < 120 ? s + " Sekunden" : alsZeit(s) + " Minuten";
+const mal = (w, schnell) => w.runden + " × " + alsDauer(w.schnell) + " " + schnell + (w.runden > 1 ? ", dazwischen " + alsDauer(w.locker) + " locker" : "");
+const wechsel = w => [["belastung", w.schnell, w.stufeSchnell], ["erholung", w.locker, w.stufeLocker]];
+// Ein Feld ist [Schlüssel, Beschriftung, Standardwert]. Die Art des Werts steht in WERTARTEN.
+const LOCKER = ["stufeLocker", "Widerstand locker", 3];
 const PROGRAMME = [
-  { id: "einstieg", name: "Einstieg", text: "6 × 1 Minute zügig, dazwischen 2 Minuten locker",
-    teile: [["einfahren", 300, 3], ...wiederhole(6, ["belastung", 60, 7], ["erholung", 120, 3]), ["ausfahren", 240, 2]] },
-  { id: "3030", name: "30/30", text: "10 × 30 Sekunden schnell, 30 Sekunden locker",
-    teile: [["einfahren", 300, 3], ...wiederhole(10, ["belastung", 30, 9], ["erholung", 30, 3]), ["ausfahren", 300, 2]] },
-  { id: "pyramide", name: "Pyramide", text: "1, 2, 3, 2 und 1 Minute Belastung",
-    teile: [["einfahren", 300, 3], ["belastung", 60, 8], ["erholung", 60, 3], ["belastung", 120, 8], ["erholung", 120, 3],
-      ["belastung", 180, 8], ["erholung", 120, 3], ["belastung", 120, 8], ["erholung", 60, 3], ["belastung", 60, 8], ["ausfahren", 300, 2]] },
-  { id: "huegel", name: "Hügel", text: "3 Anstiege, der Widerstand steigt alle 2 Minuten",
-    teile: [["einfahren", 300, 3], ...wiederhole(3, ["belastung", 120, 6], ["belastung", 120, 8], ["belastung", 120, 10], ["erholung", 120, 3]), ["ausfahren", 300, 2]] },
-  { id: "4x4", name: "4 × 4", text: "4 × 4 Minuten kräftig, dazwischen 3 Minuten locker",
-    teile: [["einfahren", 480, 3], ...wiederhole(4, ["belastung", 240, 8], ["erholung", 180, 3]), ["ausfahren", 300, 2]] },
+  { id: "einstieg", name: () => "Einstieg", text: w => mal(w, "zügig"), runde: wechsel,
+    felder: [["runden", "Wiederholungen", 6], ["schnell", "Schnell", 60], ["locker", "Locker", 120],
+      ["stufeSchnell", "Widerstand schnell", 7], LOCKER, ["einfahren", "Einfahren", 300], ["ausfahren", "Ausfahren", 240]] },
+  { id: "3030", name: w => w.schnell + "/" + w.locker, text: w => mal(w, "schnell"), runde: wechsel,
+    felder: [["runden", "Wiederholungen", 10], ["schnell", "Schnell", 30], ["locker", "Locker", 30],
+      ["stufeSchnell", "Widerstand schnell", 9], LOCKER, ["einfahren", "Einfahren", 300], ["ausfahren", "Ausfahren", 300]] },
+  { id: "pyramide", name: () => "Pyramide",
+    text: w => (w.runden > 1 ? w.runden + " × " : "") + [w.aussen, w.mitte, w.spitze, w.mitte, w.aussen].map(alsZeit).join(", ") + " schnell, dazwischen " + alsDauer(w.locker) + " locker",
+    runde: w => [w.aussen, w.mitte, w.spitze, w.mitte, w.aussen].flatMap(schnell => wechsel({ ...w, schnell })),
+    felder: [["runden", "Wiederholungen", 1], ["aussen", "Schnell, Anfang und Ende", 60], ["mitte", "Schnell, Mitte", 120], ["spitze", "Schnell, Spitze", 180], ["locker", "Locker", 90],
+      ["stufeSchnell", "Widerstand schnell", 8], LOCKER, ["einfahren", "Einfahren", 300], ["ausfahren", "Ausfahren", 300]] },
+  { id: "huegel", name: () => "Hügel", text: w => w.runden + (w.runden > 1 ? " Anstiege" : " Anstieg") + " mit 3 Stufen zu je " + alsDauer(w.schnell),
+    runde: w => [...[w.stufeUnten, Math.round((w.stufeUnten + w.stufeOben) / 2), w.stufeOben].map(s => ["belastung", w.schnell, s]), ["erholung", w.locker, w.stufeLocker]],
+    felder: [["runden", "Anstiege", 3], ["schnell", "Zeit pro Stufe", 120], ["locker", "Locker", 120],
+      ["stufeUnten", "Widerstand unten", 6], ["stufeOben", "Widerstand oben", 10], LOCKER, ["einfahren", "Einfahren", 300], ["ausfahren", "Ausfahren", 300]] },
+  { id: "4x4", name: w => w.runden + " × " + (w.schnell % 60 ? alsZeit(w.schnell) : w.schnell / 60), text: w => mal(w, "kräftig"), runde: wechsel,
+    felder: [["runden", "Wiederholungen", 4], ["schnell", "Schnell", 240], ["locker", "Locker", 180],
+      ["stufeSchnell", "Widerstand schnell", 8], LOCKER, ["einfahren", "Einfahren", 480], ["ausfahren", "Ausfahren", 300]] },
 ];
-const dauer = p => p.teile.reduce((summe, t) => summe + t[1], 0);
-const programm = () => PROGRAMME.find(p => p.id === fahrt.intervall?.id);
+// Zeiten: bis 1 Minute in 5er-Schritten, bis 3 Minuten in 15er-, darüber in 30er-Schritten.
+const WERTARTEN = {
+  runden: { min: 1, max: 40, schritt: () => 1, zeige: String },
+  stufe: { min: MIN, max: MAX, schritt: () => 1, zeige: String },
+  rahmen: { min: 0, max: 1800, schritt: () => 60, zeige: alsZeit },
+  zeit: { min: 10, max: 1200, schritt: (s, plus) => { const x = plus ? s : s - 1; return x < 60 ? 5 : x < 180 ? 15 : 30; }, zeige: alsZeit },
+};
+const wertart = k => WERTARTEN[k === "runden" ? k : k.startsWith("stufe") ? "stufe" : k.endsWith("fahren") ? "rahmen" : "zeit"];
+const standard = p => Object.fromEntries(p.felder.map(([k, , wert]) => [k, wert]));
+function baue(p, w) {
+  const runden = Array.from({ length: w.runden }, () => p.runde(w)).flat().slice(0, -1);   // ohne letzte Erholung
+  return { name: p.name(w), teile: [["einfahren", w.einfahren, 3], ...runden, ["ausfahren", w.ausfahren, 2]].filter(t => t[1] > 0) };
+}
+const dauer = teile => teile.reduce((summe, t) => summe + t[1], 0);
+// Das laufende Training trägt seine Abschnitte selbst. Fahrten aus älteren Versionen kennen nur das Programm.
+function programm() {
+  const v = fahrt.intervall;
+  if (!v || v.teile) return v;
+  const p = PROGRAMME.find(p => p.id === v.id);
+  return p && Object.assign(v, baue(p, standard(p)));
+}
 
 // Wo steht das Training? Gezählt wird nur die Zeit, in der getreten wird.
 function abschnitt() {
@@ -754,13 +790,22 @@ function merkeKorrektur(s) {
   fahrt.intervall.korrektur[a.art] = s - a.p.teile[a.i][2];
 }
 
-// Eine Säule steht für 30 Sekunden, «jetzt» ist die laufende Säule.
-const SEK_JE_PUNKT = 30;
+// Eine Säule steht für 30 Sekunden, bei kurzen Abschnitten für weniger, bei langen Trainings für mehr.
+// Jeder Abschnitt hat mindestens eine Säule. «jetzt» ist die laufende.
+function rastere(teile) {
+  const alle = dauer(teile), raster = Math.min(Math.max(Math.min(30, ...teile.map(t => t[1])), alle / 75), alle / 30);
+  return teile.map(t => Math.max(1, Math.round(t[1] / raster)));
+}
 function zeichneProfil(svg, teile, flach, jetzt = -1) {
-  const breite = teile.reduce((summe, t) => summe + t[1], 0) / SEK_JE_PUNKT, reihen = Math.round(breite / flach);
+  const breiten = rastere(teile), reihen = Math.round(breiten.reduce((a, b) => a + b, 0) / flach);
   const hoch = Math.max(12, ...teile.map(t => t[2]));
-  const saeulen = teile.flatMap(([art, sek, s]) => Array(sek / SEK_JE_PUNKT).fill([Math.max(1, Math.round(s / hoch * reihen)), art]));
+  const saeulen = teile.flatMap(([art, , s], i) => Array(breiten[i]).fill([Math.max(1, Math.round(s / hoch * reihen)), art]));
   zeichnePunkte(svg, saeulen.map((s, i) => i === jetzt ? [reihen, "jetzt"] : i < jetzt ? [s[0], "vorbei"] : s), reihen);
+}
+// Nummer der laufenden Säule
+function saeuleJetzt(a) {
+  const breiten = rastere(a.p.teile), davor = breiten.slice(0, a.i).reduce((x, y) => x + y, 0);
+  return a.fertig ? davor : davor + Math.min(breiten[a.i] - 1, Math.floor((1 - a.rest / a.p.teile[a.i][1]) * breiten[a.i]));
 }
 let gezeichnet = "", stoppFrage = 0;
 function zeigeIntervall() {
@@ -768,13 +813,13 @@ function zeigeIntervall() {
   document.body.classList.toggle("mitIntervall", !!a);
   $("intervall").hidden = !a;
   const laufend = !!a && !a.fertig;
-  $("programme").disabled = $("haerte").disabled = $("intervallStart").hidden = laufend;
+  $("programme").disabled = $("intervallStart").hidden = laufend;
   $("intervallStopp").hidden = !a;
   $("intervallStopp").textContent = a?.fertig ? "Intervalle schliessen" : stoppFrage ? "Wirklich stoppen?" : "Intervalle stoppen";
   if (!a) return;
   const setze = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
   const teile = a.p.teile, plan = teile.map(t => [t[0], t[1], stufeFuer(t)]);
-  const jetzt = Math.floor(fahrt.intervall.sek / SEK_JE_PUNKT), stand = JSON.stringify([plan, jetzt]);
+  const jetzt = saeuleJetzt(a), stand = JSON.stringify([plan, jetzt]);
   if (gezeichnet !== stand) { gezeichnet = stand; zeichneProfil($("ablauf"), plan, 7, jetzt); }
   if (a.fertig) {
     setze("runde", a.p.name); setze("phase", "Geschafft!"); setze("restzeit", "");
@@ -807,18 +852,69 @@ function radio(gruppe, wert, gewaehlt) {
   const l = document.createElement("label"), i = document.createElement("input");
   i.type = "radio"; i.name = gruppe; i.value = wert; i.checked = gewaehlt; l.append(i); return l;
 }
+// Die eigenen Werte bleiben je Programm gespeichert: { id, werte: { "3030": { runden: 20, … } } }
 const wahl = speicher.lies("intervallwahl", {});
-PROGRAMME.forEach((p, i) => {
-  const l = radio("programm", p.id, wahl.id ? wahl.id === p.id : i === 0);
-  const titel = document.createElement("span"), name = document.createElement("span"), min = document.createElement("span");
-  const text = document.createElement("small"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  titel.className = "titel"; name.textContent = p.name; min.textContent = Math.round(dauer(p) / 60) + " min"; titel.append(name, min);
-  text.textContent = p.text;
+wahl.werte ??= {};
+if (!PROGRAMME.some(p => p.id === wahl.id)) wahl.id = PROGRAMME[0].id;
+function werteVon(p) {
+  const w = standard(p), eigene = wahl.werte[p.id] || {};
+  for (const k in w) if (Number.isFinite(eigene[k])) w[k] = Math.min(wertart(k).max, Math.max(wertart(k).min, eigene[k]));
+  return w;
+}
+const element = (art, klasse, text) => { const e = document.createElement(art); if (klasse) e.className = klasse; if (text) e.textContent = text; return e; };
+// Knopf, der beim Gedrückthalten weiterzählt. «tu» gibt false zurück, wenn die Grenze erreicht ist.
+function zaehlknopf(zeichen, name, tu) {
+  const b = element("button", "", zeichen);
+  let uhr = 0, gehalten = false;
+  const los = () => { clearTimeout(uhr); uhr = 0; };
+  const weiter = () => { gehalten = true; uhr = tu() ? setTimeout(weiter, 110) : 0; };
+  b.type = "button"; b.setAttribute("aria-label", name);
+  b.onpointerdown = e => { gehalten = false; los(); if (e.button === 0) uhr = setTimeout(weiter, 450); };
+  b.onpointerleave = b.onpointercancel = los;
+  addEventListener("pointerup", los);
+  b.oncontextmenu = e => e.preventDefault();
+  b.onclick = e => { los(); if (!gehalten || e.detail === 0) tu(); gehalten = false; };
+  return b;
+}
+const karten = PROGRAMME.map(p => {
+  const karte = element("div", "programm"), l = radio("programm", p.id, wahl.id === p.id);
+  const titel = element("span", "titel"), name = element("span"), min = element("span"), text = element("small");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), anpassen = element("div", "anpassen");
   svg.setAttribute("class", "punkte"); svg.setAttribute("aria-hidden", "true");
-  zeichneProfil(svg, p.teile, 9);
-  l.append(titel, text, svg); $("programme").append(l);
+  titel.append(name, min); l.append(titel, text, svg);
+  const aendere = (k, wert) => { wahl.werte[p.id] = { ...werteVon(p), [k]: wert }; speicher.schreib("intervallwahl", wahl); zeige(); };
+  const felder = p.felder.map(([k, beschriftung]) => {
+    const art = wertart(k), feld = element("div", "feld"), wert = element("output");
+    const um = plus => () => {
+      const alt = werteVon(p)[k], neu = Math.min(art.max, Math.max(art.min, alt + (plus ? 1 : -1) * art.schritt(alt, plus)));
+      if (neu !== alt) aendere(k, neu);
+      return neu !== alt && neu > art.min && neu < art.max;
+    };
+    const minus = zaehlknopf("−", beschriftung + " verringern", um(false)), plus = zaehlknopf("+", beschriftung + " erhöhen", um(true));
+    feld.append(element("span", "", beschriftung), minus, wert, plus); anpassen.append(feld);
+    return w => { wert.textContent = art.zeige(w[k]); minus.disabled = w[k] <= art.min; plus.disabled = w[k] >= art.max; };
+  });
+  const zurueck = element("button", "standard", "Auf Standard zurücksetzen");
+  zurueck.type = "button";
+  zurueck.onclick = () => { delete wahl.werte[p.id]; speicher.schreib("intervallwahl", wahl); zeige(); };
+  anpassen.append(zurueck);
+  function zeige() {
+    const w = werteVon(p), { name: n, teile } = baue(p, w), start = standard(p);
+    name.textContent = n; min.textContent = Math.round(dauer(teile) / 60) + " min"; text.textContent = p.text(w);
+    zeichneProfil(svg, teile, 9);
+    felder.forEach(f => f(w));
+    zurueck.hidden = Object.keys(w).every(k => w[k] === start[k]);
+  }
+  l.firstChild.onchange = () => {
+    const vorher = karte.getBoundingClientRect().top;
+    wahl.id = p.id; speicher.schreib("intervallwahl", wahl); oeffneKarte();
+    scrollBy(0, karte.getBoundingClientRect().top - vorher);   // die angetippte Karte bleibt an ihrem Platz
+  };
+  zeige(); karte.append(l, anpassen); $("programme").append(karte);
+  return { p, anpassen };
 });
-HAERTEN.forEach(([name, wert]) => { const l = radio("haerte", wert, (wahl.haerte ?? 0) === wert); l.append(name); $("haerte").append(l); });
+function oeffneKarte() { karten.forEach(k => k.anpassen.hidden = k.p.id !== wahl.id); }
+oeffneKarte();
 $("ton").checked = speicher.lies("ton", true);
 $("ton").onchange = () => { speicher.schreib("ton", $("ton").checked); tonBereit(); piep(990, .35); };
 
@@ -831,9 +927,8 @@ $("intervallStopp").onclick = () => {
   delete fahrt.intervall; gesetzt = -1; zeigeIntervall();
 };
 $("intervallStart").onclick = () => {
-  const id = document.querySelector("[name=programm]:checked").value, haerte = Number(document.querySelector("[name=haerte]:checked").value);
-  speicher.schreib("intervallwahl", { id, haerte });
-  fahrt.intervall = { id, name: PROGRAMME.find(p => p.id === id).name, sek: 0, korrektur: { belastung: haerte } };
+  const p = PROGRAMME.find(p => p.id === wahl.id);
+  fahrt.intervall = { id: p.id, ...baue(p, werteVon(p)), sek: 0, korrektur: {} };
   gesetzt = -1; versuche = 0; letzterPiep = 0;
   zeigeIntervall(); zeigeReiter("training");
 };
