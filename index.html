@@ -766,7 +766,8 @@ function leeren() {
 }
 // Bluefy zeigt mit Filter manche Geräte nicht an, darum auf iPhone und iPad zuerst alle auflisten.
 // Ein iPad gibt sich als Mac aus, hat aber einen Touchscreen.
-const istApple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+// In der eigenen App (Ordner «ios») funktioniert der Filter.
+const istApple = !window.eigeneApp && (/iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 let alleGeraete = istApple;
 $("verbinden").onclick = () => verbinde();
 $("andereSuche").onclick = () => { alleGeraete = !alleGeraete; verbinde(); };

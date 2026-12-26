@@ -1,0 +1,44 @@
+# Prüft, ob sich die iPhone- und iPad-App bauen lässt, und macht Bildschirmfotos im Simulator.
+name: iOS-App prüfen
+on:
+  pull_request:
+    paths: ["ios/**", "index.html", ".github/workflows/ios.yml"]
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Hometrainer.xcodeproj -scheme Hometrainer -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/b" CODE_SIGNING_ALLOWED=NO build
+      - name: Bildschirmfotos
+        run: |
+          mkdir -p bilder
+          foto() {
+            id=$(xcrun simctl list devices available | grep "$1" | head -1 | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl ui "$id" appearance "$3"
+            xcrun simctl install "$id" "$RUNNER_TEMP/b/Build/Products/Debug-iphonesimulator/Hometrainer.app"
+            xcrun simctl launch "$id" io.github.harbin92.hometrainer -demo
+            sleep 25
+            xcrun simctl io "$id" screenshot "bilder/$2.png"
+            xcrun simctl shutdown "$id"
+          }
+          foto "iPhone 17 Pro (" iphone dark
+          foto "iPad Pro 11" ipad light
+      # Claude kann die Bilddateien nicht herunterladen, das Protokoll aber lesen.
+      - name: Bilder klein ins Protokoll schreiben
+        run: |
+          for b in iphone ipad; do
+            sips -Z 1300 -s format jpeg -s formatOptions 60 "bilder/$b.png" --out "$RUNNER_TEMP/$b.jpg" > /dev/null
+            base64 -i "$RUNNER_TEMP/$b.jpg" | fold -w 4000 | sed "s/^/BILD $b /"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilder
+          path: bilder
